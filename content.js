@@ -3,7 +3,7 @@
    Use direct MP4 / JPG URLs or paths to files uploaded to the repository.
    Do not add passwords, private keys or personal data you do not want public. */
 window.AZ_CONTENT = {
-  portrait: '', // e.g. 'portrait.jpg'
+  portrait: 'portrait.jpg', // e.g. 'portrait.jpg'
   years: '8+',
   completed: '600+',
   available: true,
