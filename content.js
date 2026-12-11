@@ -30,6 +30,16 @@ window.AZ_CONTENT = {
     {"category":"food","title":"Menu Visuals","ar":"استعراض المنيو والمؤثرات البصرية","client":"Al Gamal — Egypt (الجمل - مصر)","role":"Videography & Video Editing","roleAr":"تصوير ومونتاج","video":"project-118242.mp4","poster":"project-118242.jpg","aspect":"9/16","featured":false},
     {"category":"food","title":"Pastry & Cheese Commercial","ar":"إعلان فطائر وجبنة","client":"Al Gamal — Egypt (الجمل - مصر)","role":"Videography & Video Editing","roleAr":"تصوير ومونتاج","video":"project-118290.mp4","poster":"project-118290.jpg","aspect":"9/16","featured":false},
     {"category":"food","title":"Sandwich Commercial","ar":"إعلان ساندوتشات","client":"Al Gamal — Egypt (الجمل - مصر)","role":"Videography & Video Editing","roleAr":"تصوير ومونتاج","video":"project-118289.mp4","poster":"project-118289.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Gym Workout","ar":"تمارين الجيم","client":"","role":"","roleAr":"","video":"project-118176.mp4","poster":"project-118176.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Cinematic Fitness","ar":"فيديو رياضي سينمائي","client":"","role":"","roleAr":"","video":"project-118186.mp4","poster":"project-118186.jpg","aspect":"16/9","featured":false},
+    {"category":"sports","title":"Athletic Training","ar":"تدريب اللياقة البدنية","client":"","role":"","roleAr":"","video":"project-118224.mp4","poster":"project-118224.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Youth Boxing Training","ar":"تدريب الملاكمة للناشئين","client":"","role":"","roleAr":"","video":"project-118263.mp4","poster":"project-118263.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"The Camp — Karate Training","ar":"تدريبات الكاراتيه","client":"The Camp Academy","role":"","roleAr":"","video":"project-118278.mp4","poster":"project-118278.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Karate Championship","ar":"بطولة كاراتيه","client":"","role":"","roleAr":"","video":"project-118138.mp4","poster":"project-118138.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Gym Community Event","ar":"فعالية رياضية داخل الجيم","client":"","role":"","roleAr":"","video":"project-118260.mp4","poster":"project-118260.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"January 2025 — Training Recap","ar":"ملخص تدريبات يناير 2025","client":"","role":"","roleAr":"","video":"project-118254.mp4","poster":"project-118254.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Strength Training","ar":"تمارين القوة","client":"","role":"","roleAr":"","video":"project-118253.mp4","poster":"project-118253.jpg","aspect":"9/16","featured":false},
+    {"category":"sports","title":"Padel Up — Creative Promo","ar":"إعلان إبداعي للبادل","client":"Padel Up","role":"","roleAr":"","video":"project-118256.mp4","poster":"project-118256.jpg","aspect":"9/16","featured":false},
     // Copy one line per real project; use category IDs: food, education, medical, sports, fashion, real-estate, weddings, ai.
     // {category:'food', title:'Project title', ar:'اسم المشروع', client:'Brand', role:'Editing', roleAr:'المونتاج', video:'project.mp4', poster:'project.jpg', featured:true},
   ]
