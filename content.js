@@ -18,6 +18,7 @@ window.AZ_CONTENT = {
     // {name: 'Client name', company: 'Brand / role', en: 'Approved client quote.', ar: 'الترجمة العربية المعتمدة.'},
   ],
   projects: [
+    {category:'food', title:'Al Gamal — Coffee Commercial', ar:'إعلان مشروبات', client:'Al Gamal Rukn El Nile — Egypt (الجمل ركن النيل - مصر)', role:'Videography & Video Editing', roleAr:'تصوير ومونتاج', video:'food-01.mp4', poster:'food-01.jpg', aspect:'9/16', featured:true},
     {category:'real-estate', title:'The Camp Academy — Location Showcase', ar:'فيديو توضيحي لموقع أكاديمية ذا كامب', client:'The Camp Academy — Kuwait (أكاديمية ذا كامب - الكويت)', role:'Video Editing & Motion Graphics', roleAr:'مونتاج وموشن جرافيك', video:'real-estate-01.mp4', poster:'real-estate-01.jpg', featured:true},
     // Copy one line per real project; use category IDs: food, education, medical, sports, fashion, real-estate, weddings, ai.
     // {category:'food', title:'Project title', ar:'اسم المشروع', client:'Brand', role:'Editing', roleAr:'المونتاج', video:'project.mp4', poster:'project.jpg', featured:true},
