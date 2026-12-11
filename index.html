@@ -113,6 +113,21 @@
 #az-bot[data-mood="proud"] #az-bot-cheeks{opacity:.6}
 #az-bot[data-mood="proud"] #az-bot-link{box-shadow:0 0 18px #e2548b65}
 @media(prefers-reduced-motion:reduce){#az-bot[data-mood="dizzy"] #az-bot-link,#az-bot.az-dragging[data-mood="dizzy"] #az-bot-link{animation:none!important}#az-bot.az-coasting,#az-bot.az-returning{transition:none!important}}
+
+/* AZ 3.1 — blur dismissal, silent edge peek and confident return */
+#az-bot-close{position:absolute;right:-5px;top:-7px;z-index:2;width:25px;height:25px;border:1px solid #a54b70;background:#291b25;color:#f7d8e5;border-radius:50%;font-size:17px;display:grid;place-items:center;line-height:1;box-shadow:0 2px 7px #0005}
+#az-bot.az-peeking #az-bot-close,#az-bot.az-dragging #az-bot-close,#az-bot.az-flight #az-bot-close,#az-bot.az-blur-away #az-bot-close{visibility:hidden;pointer-events:none}
+#az-bot.az-blur-away{opacity:0;filter:blur(11px);transform:translate3d(0,-14px,0) scale(.85);transition:opacity .4s ease,filter .4s ease,transform .4s ease;pointer-events:none;animation:none}
+#az-bot.az-peeking{transition:left .45s cubic-bezier(.2,.7,.25,1),opacity .35s ease,filter .35s ease;transform:none;animation:none}
+#az-bot.az-peeking #az-bot-link{animation:none;cursor:grab}
+#az-bot.az-peeking #az-bot-message{display:none!important}
+#az-bot.az-peeking.az-dragging{transition:none!important}
+#az-bot.az-wake #az-bot-message{animation:azWakeBubble .28s ease both}
+#az-bot[data-mood="confident"] #az-bot-link{animation:azConfident .65s ease both;box-shadow:0 0 20px #ed7ca89c}
+#az-bot[data-mood="confident"] #az-bot-eye{animation:none}
+@keyframes azWakeBubble{from{opacity:0;transform:translateY(4px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes azConfident{0%{transform:scale(.92) rotate(-6deg)}55%{transform:scale(1.09) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){#az-bot.az-blur-away,#az-bot.az-peeking,#az-bot.az-wake #az-bot-message,#az-bot[data-mood="confident"] #az-bot-link{animation:none!important;transition:none!important;transform:none!important}}
 </style></head>
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
@@ -132,11 +147,12 @@
 
 <aside id="az-bot" aria-label="Project contact / التواصل بشأن المشاريع" hidden>
   <div id="az-bot-message">
-    <button id="az-bot-close" type="button" aria-label="Dismiss greeting / إغلاق الترحيب">×</button>
+    
     <span class="az-bot-name">AZ BOT / YOUR CREATIVE GUIDE</span><strong id="az-bot-en" aria-live="polite">Hey! Need help with your next project?</strong>
     <span id="az-bot-ar" class="ar" lang="ar" dir="rtl">أهلًا! محتاج مساعدة في مشروعك الجاي؟</span>
 
 </div>
+  <button id="az-bot-close" type="button" aria-label="Hide mascot / إخفاء التميمة">×</button>
   <button type="button" id="az-bot-link" aria-label="Drag to move, hold to open WhatsApp / اسحب للتحريك، اضغط مطولًا لفتح واتساب" title="Drag me · Hold for WhatsApp / اسحبني · اضغط مطولًا للواتساب">
     <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <path d="M28 12V7" stroke="#ed93ad" stroke-width="2"/><circle cx="28" cy="5" r="3" fill="#ed93ad"/>
@@ -149,7 +165,7 @@
     </svg>
   </button>
 </aside>
-<script src="content.js?v=3.0"></script>
+<script src="content.js?v=3.1"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -248,7 +264,9 @@ Object.assign(words,{
  recovery:[['Phew… back to work!','الحمد لله… نرجع للشغل!']]
 });
 
+words.reactivate=[['I knew you’d miss my help!','كنت عارف إنك مش هتستغنى عن مساعدتي!']];
 const moods={
+ confident:['M32 26l6-2','M24 37q4 4 8-1','M31 20l8-3'],
  proud:['M31 27q4-6 8 0','M24 36q4 4 8 0','M31 20l8-1'],
  neutral:['M32 28q2.5-5 5 0','M25 37q3 3 6 0',''],
  happy:['M31 28q4-7 8 0','M24 36q4 6 8 0','M31 20q4-2 8 0'],
@@ -258,7 +276,7 @@ const moods={
  shy:['M32 29q3 3 6 0','M26 38q2 1 4 0','M31 23l7 2']
 };
 let visit=0;try{visit=(Number(localStorage.getItem('az-bot-visit'))||0)%300;localStorage.setItem('az-bot-visit',String(visit+1))}catch{}
-let quiet=0,shown=false,flight=false,flightStart=0,lastFlight=-Infinity,press=null,keyPress=false,keyReady=false,dragging=false,returning=false,relocating=false,manual=false,position={x:0,y:0},drift=0,frame=0,lastY=window.scrollY||0,lastFrame=performance.now(),lastTalk=0,lastInput=Date.now(),lastStage='',pendingStage=null,downDistance=0,idleSent=false,holdTimer=0,hideTimer=0,idleTimer=0,settleTimer=0,showTimer=0,motionTimer=0,returnTimer=0,sectionTimer=0,quietTimer=0,tipTimer=0,tipBudget=0;
+let quiet=0,shown=false,flight=false,flightStart=0,lastFlight=-Infinity,press=null,keyPress=false,keyReady=false,dragging=false,returning=false,relocating=false,manual=false,position={x:0,y:0},drift=0,frame=0,lastY=window.scrollY||0,lastFrame=performance.now(),lastTalk=0,lastInput=Date.now(),lastStage='',pendingStage=null,downDistance=0,idleSent=false,holdTimer=0,hideTimer=0,idleTimer=0,settleTimer=0,showTimer=0,motionTimer=0,returnTimer=0,sectionTimer=0,quietTimer=0,tipTimer=0,tipBudget=0,peeking=false,peekSide='left',wakeTimer=0,hidePhase=0;
 const counts={};
 const yPos=()=>Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
 const busy=()=>document.hidden||player?.open;
@@ -269,11 +287,11 @@ function place(x,y){manual=true;position.x=Math.max(8,Math.min(Math.max(8,innerW
 function homeY(){return Math.max(8,Math.min(innerHeight-64,innerHeight<451?80:Math.max(100,Math.min(280,innerHeight*.31))))}
 function setDrift(v){const t=manual?position.y:bot.offsetTop;drift=Math.max(-Math.min(95,innerHeight*.12,Math.max(0,t-8)),Math.min(30,Math.max(0,innerHeight-t-64),v));bot.style.setProperty('--az-drift',drift+'px');orient()}
 function motion(cls){bot.classList.remove('az-drop','az-up');clearTimeout(motionTimer);if(reduced.matches)return;void bot.offsetWidth;bot.classList.add(cls);motionTimer=setTimeout(()=>bot.classList.remove(cls),760)}
-function speak(kind,mood='happy',force=false,duration=4200){if(busy()||flight||(!force&&Date.now()-lastTalk<2200))return false;if(quiet&& !['shy','hold','hint','drag','dizzy','home'].includes(kind))return false;if(!words[kind])return false;
+function speak(kind,mood='happy',force=false,duration=4200){if(busy()||flight||(!force&&Date.now()-lastTalk<2200))return false;if(quiet||peeking||relocating)return false;if(!words[kind])return false;
 const n=counts[kind]||0;counts[kind]=n+1;const line=words[kind][(visit+n)%words[kind].length];en.textContent=line[0];ar.textContent=line[1];face(mood);msg.hidden=false;orient();lastTalk=Date.now();clearTimeout(hideTimer);
 if(duration>0)hideTimer=setTimeout(()=>{if(!dragging&&!press&&!keyPress&&!msg.matches(':focus-within')){msg.hidden=true;face(quiet?'shy':'neutral')}},duration);return true}
-function stopMotion(){clearTimeout(settleTimer);clearTimeout(motionTimer);clearTimeout(idleTimer);clearTimeout(returnTimer);clearTimeout(sectionTimer);clearTimeout(tipTimer);flight=false;returning=false;pendingStage=null;bot.classList.remove('az-flight','az-drop','az-up','az-returning','az-coasting')}
-function queueTip(delay=6200){clearTimeout(tipTimer);if(quiet||tipBudget>=3)return;tipTimer=setTimeout(()=>{if(quiet||busy()||press||keyPress||flight||returning||relocating||Date.now()-lastInput<2500)return;const current=stage();if(current==='contact')return;if(speak('value','proud',true,5800))tipBudget++},delay)}
+function stopMotion(){clearTimeout(settleTimer);clearTimeout(motionTimer);clearTimeout(idleTimer);clearTimeout(returnTimer);clearTimeout(sectionTimer);clearTimeout(tipTimer);clearTimeout(wakeTimer);flight=false;returning=false;pendingStage=null;bot.classList.remove('az-flight','az-drop','az-up','az-returning','az-coasting')}
+function queueTip(delay=6200){clearTimeout(tipTimer);if(quiet||peeking||relocating||tipBudget>=3)return;tipTimer=setTimeout(()=>{if(quiet||busy()||press||keyPress||flight||returning||relocating||Date.now()-lastInput<2500)return;const current=stage();if(current==='contact')return;if(speak('value','proud',true,5800))tipBudget++},delay)}
 function armIdle(){clearTimeout(idleTimer);if(!shown||quiet||press||keyPress||returning||flight||busy()||idleSent||!['welcome','showreel','work','clients'].includes(stage()))return;idleTimer=setTimeout(()=>{if(!busy()&&!press&&!flight&&!returning&&!quiet){if(Date.now()-lastInput<4900){armIdle();return}if(speak('idle','focus',true)){idleSent=true;queueTip(8000)}}},Math.max(400,5000-(Date.now()-lastInput)))}
 function reveal(){if(shown||busy())return;shown=true;clearTimeout(showTimer);bot.hidden=false;lastY=yPos();lastFrame=performance.now();lastStage=stage();lastInput=Date.now();setDrift(0);motion('az-drop');speak(lastStage,'happy',true);armIdle();queueTip(11500)}
 function queueSection(section,up){clearTimeout(tipTimer);if(quiet||press||returning||flight||relocating)return;pendingStage={section,up};clearTimeout(sectionTimer);sectionTimer=setTimeout(()=>{if(!pendingStage||quiet||press||returning||flight||relocating||busy())return;const p=pendingStage;pendingStage=null;if(stage()!==p.section)return;speak((p.up?'up-':'')+p.section,p.up?'surprise':(p.section==='about'||p.section==='work'?'proud':'focus'),true,5200);if(p.up)motion('az-up');queueTip(8500)},Math.max(200,3500-(Date.now()-lastTalk)))}
@@ -287,7 +305,7 @@ if(dy>0){downDistance+=dy;setDrift(drift-Math.min(dy*.25,24));if((dy>=100||(dy/d
 else{downDistance=0;setDrift(drift-Math.min(-dy*.22,24))}
 if(changed)queueSection(current,dy<0);settle();armIdle()}
 function clearHold(){clearTimeout(holdTimer);bot.classList.remove('az-holding')}
-function startHold(){clearHold();holdTimer=setTimeout(()=>{if((press&&!press.moved)||keyPress){if(press)press.ready=true;else keyReady=true;bot.classList.add('az-holding');speak('hold','happy',true,0)}},700)}
+function startHold(){clearHold();if(quiet||peeking||relocating)return;holdTimer=setTimeout(()=>{if((press&&!press.moved)||keyPress){if(press)press.ready=true;else keyReady=true;bot.classList.add('az-holding');speak('hold','happy',true,0)}},700)}
 function openChat(){window.location.assign(url.href)}
 function returnHome(p){
  returning=true;clearTimeout(hideTimer);clearTimeout(tipTimer);
@@ -304,19 +322,48 @@ function returnHome(p){
   },reduced.matches?20:1080)
  },reduced.matches?(p.dizzy?1600:20):rest)
 }
-link.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||busy()||relocating)return;e.preventDefault();const r=bot.getBoundingClientRect();stopMotion();clearTimeout(hideTimer);bot.classList.add('az-dragging');drift=0;bot.style.setProperty('--az-drift','0px');place(r.left,r.top);press={id:e.pointerId,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,t:performance.now(),vx:0,vy:0,distance:0,moved:false,ready:false,dizzy:false};try{link.setPointerCapture(e.pointerId)}catch{}startHold()});
-link.addEventListener('pointermove',e=>{if(!press||press.id!==e.pointerId)return;const p=press;if(!p.moved&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)return;if(!p.moved){p.moved=true;p.ready=false;clearHold();dragging=true;speak('drag','happy',true,0)}
-const t=performance.now(),dx=e.clientX-p.px,dy=e.clientY-p.py,dt=Math.max(12,t-p.t),speed=Math.hypot(dx,dy)/dt;p.distance+=Math.hypot(dx,dy);if(Math.hypot(dx,dy)>1){p.vx=.2*p.vx+.8*dx/dt;p.vy=.2*p.vy+.8*dy/dt;}p.px=e.clientX;p.py=e.clientY;p.t=t;place(e.clientX-p.ox,e.clientY-p.oy);
-if(!p.dizzy&&(speed>1.25||p.distance>innerWidth*1.25)){p.dizzy=true;speak('dizzy','dizzy',true,0)}});
-function endPress(e,cancel=false){if(!press||e.pointerId!==press.id)return;const p=press;press=null;clearHold();dragging=false;bot.classList.remove('az-dragging');try{if(link.hasPointerCapture(e.pointerId))link.releasePointerCapture(e.pointerId)}catch{}lastInput=Date.now();lastY=yPos();lastFrame=performance.now();if(!cancel&&!p.moved&&p.ready){openChat();return}
-if(p.moved&&!cancel){returnHome(p);return}if(!cancel)speak('hint','neutral',true);else{msg.hidden=true;face('neutral')}armIdle()}
-link.addEventListener('pointerup',e=>endPress(e));link.addEventListener('pointercancel',e=>endPress(e,true));link.addEventListener('lostpointercapture',e=>endPress(e,true));link.addEventListener('contextmenu',e=>e.preventDefault());link.addEventListener('click',e=>{e.preventDefault();if(e.detail===0&&!keyPress&&!returning)speak('hint','neutral',true)});
-link.addEventListener('keydown',e=>{if(![' ','Enter'].includes(e.key))return;e.preventDefault();if(e.repeat||keyPress)return;keyPress=true;keyReady=false;startHold()});link.addEventListener('keyup',e=>{if(![' ','Enter'].includes(e.key)||!keyPress)return;e.preventDefault();keyPress=false;clearHold();if(keyReady){keyReady=false;openChat()}else speak('hint','neutral',true)});link.addEventListener('blur',()=>{if(keyPress){keyPress=false;keyReady=false;clearHold()}});
-get('az-bot-close').addEventListener('click',()=>{quiet++;stopMotion();clearTimeout(hideTimer);clearTimeout(quietTimer);msg.hidden=true;setDrift(0);if(quiet>1){face('shy');return}relocating=true;bot.classList.add('az-shy-away');quietTimer=setTimeout(()=>{place(12,homeY());bot.classList.remove('az-shy-away');relocating=false;speak('shy','shy',true,4200)},reduced.matches?20:520)});
+function putPeek(side){manual=true;position.x=side==='left'?-28:innerWidth-28;position.y=homeY();bot.style.left=position.x+'px';bot.style.top=position.y+'px';bot.style.right='auto';drift=0;bot.style.setProperty('--az-drift','0px');msg.hidden=true;face('shy');}
+function restorePeek(){if(!quiet)return;peeking=true;relocating=false;hidePhase=0;bot.hidden=false;bot.classList.add('az-peeking');bot.classList.remove('az-dragging');putPeek(peekSide);bot.classList.remove('az-blur-away');link.setAttribute('aria-label','Pull the robot back / اسحب الروبوت لبرا');link.title='Pull me back / اسحبني لبرا'}
+function wakeFromPeek(){if(!quiet||!peeking)return;quiet=0;peeking=false;relocating=false;hidePhase=0;bot.classList.remove('az-peeking','az-blur-away');bot.classList.add('az-wake');link.setAttribute('aria-label','Drag to move, hold to open WhatsApp / اسحب للتحريك، اضغط مطولًا لفتح واتساب');link.title='Drag me · Hold for WhatsApp / اسحبني · اضغط مطولًا للواتساب';tipBudget=0;idleSent=false;lastInput=Date.now();lastStage=stage();lastY=yPos();
+ speak('reactivate','confident',true,0);clearTimeout(wakeTimer);wakeTimer=setTimeout(()=>{bot.classList.remove('az-wake');if(quiet||busy()||press||keyPress||returning||flight)return;const current=stage();lastStage=current;speak(current,'proud',true,5500);queueTip(7600)},1500)}
+link.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||busy()||relocating||press)return;
+ e.preventDefault();const r=bot.getBoundingClientRect();const fromPeek=peeking;stopMotion();clearTimeout(hideTimer);bot.classList.add('az-dragging');drift=0;bot.style.setProperty('--az-drift','0px');
+ if(!fromPeek)place(r.left,r.top);
+ press={id:e.pointerId,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,t:performance.now(),vx:0,vy:0,distance:0,moved:false,ready:false,dizzy:false,fromPeek,side:peekSide,extracted:false};
+ try{link.setPointerCapture(e.pointerId)}catch{}if(!fromPeek)startHold()
+});
+link.addEventListener('pointermove',e=>{
+ if(!press||press.id!==e.pointerId)return;const p=press;
+ if(p.fromPeek){
+  const inward=(e.clientX-p.x)*(p.side==='left'?1:-1);
+  if(!p.extracted&&inward<22)return;
+  p.extracted=true;p.moved=true;dragging=true;
+  place(e.clientX-p.ox,e.clientY-p.oy);return
+ }
+ if(!p.moved&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)return;
+ if(!p.moved){p.moved=true;p.ready=false;clearHold();dragging=true;speak('drag','happy',true,0)}
+ const t=performance.now(),dx=e.clientX-p.px,dy=e.clientY-p.py,dt=Math.max(12,t-p.t),speed=Math.hypot(dx,dy)/dt;p.distance+=Math.hypot(dx,dy);if(Math.hypot(dx,dy)>1){p.vx=.2*p.vx+.8*dx/dt;p.vy=.2*p.vy+.8*dy/dt;}p.px=e.clientX;p.py=e.clientY;p.t=t;place(e.clientX-p.ox,e.clientY-p.oy);
+ if(!p.dizzy&&(speed>1.25||p.distance>innerWidth*1.25)){p.dizzy=true;speak('dizzy','dizzy',true,0)}
+});
+function endPress(e,cancel=false){if(!press||e.pointerId!==press.id)return;const p=press;press=null;clearHold();dragging=false;bot.classList.remove('az-dragging');try{if(link.hasPointerCapture(e.pointerId))link.releasePointerCapture(e.pointerId)}catch{}lastInput=Date.now();lastY=yPos();lastFrame=performance.now();
+ if(p.fromPeek){if(!cancel&&p.extracted)wakeFromPeek();else restorePeek();return}
+ if(!cancel&&!p.moved&&p.ready){openChat();return}
+ if(p.moved&&!cancel){returnHome(p);return}if(!cancel)speak('hint','neutral',true);else{msg.hidden=true;face('neutral')}armIdle()
+}
+link.addEventListener('pointerup',e=>endPress(e));link.addEventListener('pointercancel',e=>endPress(e,true));link.addEventListener('lostpointercapture',e=>endPress(e,true));link.addEventListener('contextmenu',e=>e.preventDefault());link.addEventListener('click',e=>{e.preventDefault();if(e.detail===0&&!keyPress&&!returning&&!quiet)speak('hint','neutral',true)});
+link.addEventListener('keydown',e=>{if(![' ','Enter'].includes(e.key))return;e.preventDefault();if(e.repeat||keyPress)return;if(peeking){place(peekSide==='left'?12:innerWidth-72,homeY());wakeFromPeek();return}if(quiet)return;keyPress=true;keyReady=false;startHold()});link.addEventListener('keyup',e=>{if(![' ','Enter'].includes(e.key)||!keyPress)return;e.preventDefault();keyPress=false;clearHold();if(keyReady){keyReady=false;openChat()}else speak('hint','neutral',true)});link.addEventListener('blur',()=>{if(keyPress){keyPress=false;keyReady=false;clearHold()}});
+get('az-bot-close').addEventListener('click',()=>{
+ if(quiet||relocating||press)return;
+ const rect=bot.getBoundingClientRect();peekSide=rect.left+rect.width/2>=innerWidth/2?'left':'right';
+ stopMotion();clearTimeout(hideTimer);clearTimeout(quietTimer);clearHold();quiet=1;relocating=true;peeking=false;hidePhase=1;pendingStage=null;
+ bot.classList.remove('az-wake');msg.hidden=true;setDrift(0);bot.classList.add('az-blur-away');
+ quietTimer=setTimeout(()=>{hidePhase=2;bot.hidden=true;quietTimer=setTimeout(restorePeek,3500)},reduced.matches?20:420);
+});
 function input(){lastInput=Date.now();armIdle()}
-window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;scroll()})},{passive:true});window.addEventListener('resize',()=>{if(manual)place(position.x,position.y);else orient()});document.addEventListener('pointerdown',input,{passive:true});document.addEventListener('keydown',input);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMotion();clearTimeout(hideTimer);clearTimeout(quietTimer);relocating=false;bot.classList.remove('az-shy-away');clearHold();msg.hidden=true;face(quiet?'shy':'neutral')}else{if(!shown)reveal();lastY=yPos();lastStage=stage();input()}});
-if(player)new MutationObserver(()=>{bot.style.visibility=player.open?'hidden':'';if(player.open){stopMotion();clearTimeout(hideTimer);clearTimeout(quietTimer);relocating=false;bot.classList.remove('az-shy-away');msg.hidden=true;face('neutral')}else{if(!shown)reveal();lastY=yPos();lastStage=stage();input()}}).observe(player,{attributes:true,attributeFilter:['open']});
+window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;scroll()})},{passive:true});window.addEventListener('resize',()=>{if(peeking&&!press)putPeek(peekSide);else if(manual)place(position.x,position.y);else orient()});document.addEventListener('pointerdown',input,{passive:true});document.addEventListener('keydown',input);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMotion();clearTimeout(hideTimer);clearHold();msg.hidden=true;if(!quiet){bot.classList.remove('az-wake');face('neutral')}}else{if(!shown)reveal();if(peeking)putPeek(peekSide);lastY=yPos();lastStage=stage();input()}});
+if(player)new MutationObserver(()=>{bot.style.visibility=player.open?'hidden':'';if(player.open){stopMotion();clearTimeout(hideTimer);msg.hidden=true;if(!quiet){bot.classList.remove('az-wake');face('neutral')}}else{if(!shown)reveal();if(peeking)putPeek(peekSide);lastY=yPos();lastStage=stage();input()}}).observe(player,{attributes:true,attributeFilter:['open']});
 showTimer=setTimeout(reveal,1800);if(yPos()>=60)reveal();
 })();
 </script>
