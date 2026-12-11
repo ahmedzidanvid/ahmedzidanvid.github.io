@@ -103,6 +103,16 @@
 @keyframes azSpiral{to{transform:rotate(360deg)}}
 @keyframes azShy{0%{transform:scale(.76) translateX(-12px)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#az-bot.az-returning,#az-bot.az-coasting,#az-bot.az-shy-away,#az-bot[data-mood] #az-bot-link,#az-bot-spiral{animation:none!important;transition:none!important;transform:none!important}}
+
+/* AZ 3.0 — eased inertia, longer recovery and creative guide */
+#az-bot.az-coasting{transition:left .65s cubic-bezier(.12,.65,.22,1),top .65s cubic-bezier(.12,.65,.22,1)}
+#az-bot.az-returning{transition:left 1.05s cubic-bezier(.25,.65,.25,1),top 1.05s cubic-bezier(.25,.65,.25,1),transform .35s ease,opacity .25s}
+#az-bot[data-mood="dizzy"] #az-bot-link{animation:azWoozy 1.15s ease-in-out infinite}
+#az-bot.az-dragging[data-mood="dizzy"] #az-bot-link{animation:azWoozy 1.15s ease-in-out infinite}
+@keyframes azWoozy{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#az-bot[data-mood="proud"] #az-bot-cheeks{opacity:.6}
+#az-bot[data-mood="proud"] #az-bot-link{box-shadow:0 0 18px #e2548b65}
+@media(prefers-reduced-motion:reduce){#az-bot[data-mood="dizzy"] #az-bot-link,#az-bot.az-dragging[data-mood="dizzy"] #az-bot-link{animation:none!important}#az-bot.az-coasting,#az-bot.az-returning{transition:none!important}}
 </style></head>
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
@@ -139,7 +149,7 @@
     </svg>
   </button>
 </aside>
-<script src="content.js?v=2.9"></script>
+<script src="content.js?v=3.0"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -215,7 +225,31 @@ const words={
  hint:[['Hold me for WhatsApp.','اضغط عليا مطولًا للواتساب.']],
  hold:[['Let’s go to WhatsApp!','يلا بينا على واتساب!']]
 };
+
+Object.assign(words,{
+ welcome:[['Welcome! I’m AZ Bot.','نورت! أنا AZ Bot.'],['8+ years of creative experience.','أكتر من 8 سنين خبرة إبداعية.'],['Explore Ahmed’s visual world.','اكتشف عالم أحمد البصري.']],
+ showreel:[['A quick look at Ahmed’s style.','نظرة سريعة على ستايل أحمد.'],['One reel. Many creative approaches.','شوريل واحد بأفكار وأساليب مختلفة.'],['Look for rhythm, framing and story.','ركز في الإيقاع والكادر والحكاية.']],
+ work:[['Pick the category that fits your brand.','اختار المجال المناسب لبراندك.'],['600+ projects completed.','أكتر من 600 مشروع مكتمل.'],['Food, education, healthcare and more.','فود وتعليم وطب ومجالات تانية.'],['From fashion to sports and real estate.','من الفاشون للرياضة والعقارات.'],['Different industries, different visual styles.','كل مجال ليه أسلوب بصري يناسبه.'],['Your brief deserves its own visual identity.','مشروعك يستاهل هوية بصرية خاصة بيه.']],
+ clients:[['Experience in Egypt and the Gulf.','خبرة في مصر والخليج.'],['Remote collaboration is part of his workflow.','التعاون عن بُعد جزء من شغله.'],['Experience with brands in Saudi Arabia and Kuwait.','خبرة مع براندات في السعودية والكويت.']],
+ reviews:[['Client feedback matters.','رأي العميل مهم جدًا.'],['This is where client stories belong.','هنا مكان تجارب العملاء.'],['Good work starts with listening.','الشغل الكويس بيبدأ بفهم العميل.']],
+ tools:[['Premiere Pro for the edit.','بريمير للمونتاج.'],['After Effects for motion and VFX.','أفتر إيفيكت للموشن والمؤثرات.'],['Photoshop for visual assets.','فوتوشوب لتجهيز العناصر البصرية.'],['Real footage meets creative AI tools.','تصوير حقيقي مع أدوات AI إبداعية.'],['Tools serve the idea, not the other way around.','الأدوات بتخدم الفكرة، مش العكس.']],
+ about:[['8+ years in creative work.','أكتر من 8 سنين في الشغل الإبداعي.'],['Over 6 years of video editing experience.','أكتر من 6 سنين خبرة في المونتاج.'],['A videographer and editor in one.','مصور ومونتير في نفس الشخص.'],['From concept to the final cut.','من الفكرة لحد النسخة النهائية.'],['Visual storytelling comes first.','الحكاية البصرية هي الأساس.']],
+ contact:[['Have a brief? Let’s discuss it.','عندك بريف؟ خلينا نتناقش فيه.'],['Let’s find the right style for your project.','نحدد مع بعض الستايل المناسب لمشروعك.'],['Egypt or abroad? We can work remotely.','في مصر أو بره؟ نقدر نشتغل عن بُعد.'],['Hold me if you want to chat.','اضغط عليا مطولًا لو حابب تتواصل.']],
+ 'up-welcome':[['Back to base!','رجعنا لنقطة البداية!'],['Missed Ahmed already?','وحشك أحمد بالسرعة دي؟']],
+ 'up-showreel':[['Rewind! One more take?','رجع اللقطة! تيك كمان؟'],['The editor approves this replay.','المونتير موافق على الإعادة دي.']],
+ 'up-work':[['Another look? There are many styles here.','بصة تانية؟ هنا ستايلات كتير.'],['Changing genres again?','هنغير نوع الشغل تاني؟']],
+ 'up-clients':[['Back to the client list!','رجعنا لقائمة العملاء!'],['From Egypt to the Gulf, remember?','من مصر للخليج، فاكر؟']],
+ 'up-reviews':[['Checking the reviews again?','بنراجع الآراء تاني؟'],['Feedback gets a second take too.','الريفيوهات ليها تيك تاني برضو.']],
+ 'up-tools':[['Back to my favorite gadgets!','رجعنا للعدة بتاعتي!'],['Yes, I’m a robot who likes editing.','أيوه أنا روبوت بيحب المونتاج.']],
+ 'up-about':[['Ahmed again? Good choice!','أحمد تاني؟ اختيار موفق!'],['Eight years didn’t happen overnight.','تمان سنين مجوش في يوم وليلة.']],
+ 'up-contact':[['Forgot to say hi?','نسينا نقول أهلا؟'],['Still here if you need me.','لسه هنا لو احتجتني.']],
+ idle:[['Not sure where to start? Try your industry.','مش عارف تبدأ منين؟ اختار مجالك.'],['Client stories are further down.','آراء العملاء تحت.'],['A good video starts with a clear idea.','الفيديو الكويس بيبدأ بفكرة واضحة.']],
+ value:[['600+ projects, across different industries.','أكتر من 600 مشروع في مجالات مختلفة.'],['8+ creative years, one goal: stronger visuals.','أكتر من 8 سنين إبداع بهدف صورة أقوى.'],['Filming, editing and creative ideas in one workflow.','تصوير ومونتاج وأفكار إبداعية في شغل واحد.'],['Sports content needs rhythm and energy.','المحتوى الرياضي محتاج إيقاع وطاقة.'],['Fashion is about details and visual identity.','الفاشون بيعتمد على التفاصيل والهوية البصرية.'],['Educational videos need clarity, not just effects.','الفيديو التعليمي محتاج وضوح مش مجرد مؤثرات.'],['AI can enhance a concept, not replace it.','الـ AI بيطور الفكرة، مش بيحل محلها.'],['Real estate visuals should make spaces feel real.','فيديو العقارات لازم يخليك تحس بالمكان.'],['Experience with Saudi and Kuwaiti markets.','خبرة في السوق السعودي والكويتي.'],['Good editing respects the brand’s own voice.','المونتاج الكويس بيحافظ على شخصية البراند.'],['Need cinematic or fast-paced? Style follows the brief.','سينمائي ولا سريع؟ الستايل حسب البريف.'],['Let the idea guide the edit.','خلي الفكرة تقود المونتاج.']],
+ recovery:[['Phew… back to work!','الحمد لله… نرجع للشغل!']]
+});
+
 const moods={
+ proud:['M31 27q4-6 8 0','M24 36q4 4 8 0','M31 20l8-1'],
  neutral:['M32 28q2.5-5 5 0','M25 37q3 3 6 0',''],
  happy:['M31 28q4-7 8 0','M24 36q4 6 8 0','M31 20q4-2 8 0'],
  focus:['M32 25h6','M26 37h5','M31 21l8 1'],
@@ -224,7 +258,7 @@ const moods={
  shy:['M32 29q3 3 6 0','M26 38q2 1 4 0','M31 23l7 2']
 };
 let visit=0;try{visit=(Number(localStorage.getItem('az-bot-visit'))||0)%300;localStorage.setItem('az-bot-visit',String(visit+1))}catch{}
-let quiet=0,shown=false,flight=false,flightStart=0,lastFlight=-Infinity,press=null,keyPress=false,keyReady=false,dragging=false,returning=false,relocating=false,manual=false,position={x:0,y:0},drift=0,frame=0,lastY=window.scrollY||0,lastFrame=performance.now(),lastTalk=0,lastInput=Date.now(),lastStage='',pendingStage=null,downDistance=0,idleSent=false,holdTimer=0,hideTimer=0,idleTimer=0,settleTimer=0,showTimer=0,motionTimer=0,returnTimer=0,sectionTimer=0,quietTimer=0;
+let quiet=0,shown=false,flight=false,flightStart=0,lastFlight=-Infinity,press=null,keyPress=false,keyReady=false,dragging=false,returning=false,relocating=false,manual=false,position={x:0,y:0},drift=0,frame=0,lastY=window.scrollY||0,lastFrame=performance.now(),lastTalk=0,lastInput=Date.now(),lastStage='',pendingStage=null,downDistance=0,idleSent=false,holdTimer=0,hideTimer=0,idleTimer=0,settleTimer=0,showTimer=0,motionTimer=0,returnTimer=0,sectionTimer=0,quietTimer=0,tipTimer=0,tipBudget=0;
 const counts={};
 const yPos=()=>Math.max(0,window.scrollY||document.documentElement.scrollTop||0);
 const busy=()=>document.hidden||player?.open;
@@ -238,10 +272,11 @@ function motion(cls){bot.classList.remove('az-drop','az-up');clearTimeout(motion
 function speak(kind,mood='happy',force=false,duration=4200){if(busy()||flight||(!force&&Date.now()-lastTalk<2200))return false;if(quiet&& !['shy','hold','hint','drag','dizzy','home'].includes(kind))return false;if(!words[kind])return false;
 const n=counts[kind]||0;counts[kind]=n+1;const line=words[kind][(visit+n)%words[kind].length];en.textContent=line[0];ar.textContent=line[1];face(mood);msg.hidden=false;orient();lastTalk=Date.now();clearTimeout(hideTimer);
 if(duration>0)hideTimer=setTimeout(()=>{if(!dragging&&!press&&!keyPress&&!msg.matches(':focus-within')){msg.hidden=true;face(quiet?'shy':'neutral')}},duration);return true}
-function stopMotion(){clearTimeout(settleTimer);clearTimeout(motionTimer);clearTimeout(idleTimer);clearTimeout(returnTimer);clearTimeout(sectionTimer);flight=false;returning=false;pendingStage=null;bot.classList.remove('az-flight','az-drop','az-up','az-returning','az-coasting')}
-function armIdle(){clearTimeout(idleTimer);if(!shown||quiet||press||keyPress||returning||flight||busy()||idleSent||!['welcome','showreel','work','clients'].includes(stage()))return;idleTimer=setTimeout(()=>{if(!busy()&&!press&&!flight&&!returning&&!quiet){if(Date.now()-lastInput<4900){armIdle();return}if(speak('idle','focus',true))idleSent=true}},Math.max(400,5000-(Date.now()-lastInput)))}
-function reveal(){if(shown||busy())return;shown=true;clearTimeout(showTimer);bot.hidden=false;lastY=yPos();lastFrame=performance.now();lastStage=stage();lastInput=Date.now();setDrift(0);motion('az-drop');speak(lastStage,'happy',true);armIdle()}
-function queueSection(section,up){if(quiet||press||returning||flight||relocating)return;pendingStage={section,up};clearTimeout(sectionTimer);sectionTimer=setTimeout(()=>{if(!pendingStage||quiet||press||returning||flight||relocating||busy())return;const p=pendingStage;pendingStage=null;if(stage()!==p.section)return;speak((p.up?'up-':'')+p.section,p.up?'surprise':'focus',true,4500);if(p.up)motion('az-up')},Math.max(160,2300-(Date.now()-lastTalk)))}
+function stopMotion(){clearTimeout(settleTimer);clearTimeout(motionTimer);clearTimeout(idleTimer);clearTimeout(returnTimer);clearTimeout(sectionTimer);clearTimeout(tipTimer);flight=false;returning=false;pendingStage=null;bot.classList.remove('az-flight','az-drop','az-up','az-returning','az-coasting')}
+function queueTip(delay=6200){clearTimeout(tipTimer);if(quiet||tipBudget>=3)return;tipTimer=setTimeout(()=>{if(quiet||busy()||press||keyPress||flight||returning||relocating||Date.now()-lastInput<2500)return;const current=stage();if(current==='contact')return;if(speak('value','proud',true,5800))tipBudget++},delay)}
+function armIdle(){clearTimeout(idleTimer);if(!shown||quiet||press||keyPress||returning||flight||busy()||idleSent||!['welcome','showreel','work','clients'].includes(stage()))return;idleTimer=setTimeout(()=>{if(!busy()&&!press&&!flight&&!returning&&!quiet){if(Date.now()-lastInput<4900){armIdle();return}if(speak('idle','focus',true)){idleSent=true;queueTip(8000)}}},Math.max(400,5000-(Date.now()-lastInput)))}
+function reveal(){if(shown||busy())return;shown=true;clearTimeout(showTimer);bot.hidden=false;lastY=yPos();lastFrame=performance.now();lastStage=stage();lastInput=Date.now();setDrift(0);motion('az-drop');speak(lastStage,'happy',true);armIdle();queueTip(11500)}
+function queueSection(section,up){clearTimeout(tipTimer);if(quiet||press||returning||flight||relocating)return;pendingStage={section,up};clearTimeout(sectionTimer);sectionTimer=setTimeout(()=>{if(!pendingStage||quiet||press||returning||flight||relocating||busy())return;const p=pendingStage;pendingStage=null;if(stage()!==p.section)return;speak((p.up?'up-':'')+p.section,p.up?'surprise':(p.section==='about'||p.section==='work'?'proud':'focus'),true,5200);if(p.up)motion('az-up');queueTip(8500)},Math.max(200,3500-(Date.now()-lastTalk)))}
 function land(){if(!flight)return;flight=false;bot.classList.remove('az-flight');setDrift(0);lastFlight=Date.now();if(busy())return;motion('az-drop');speak('catchup','surprise',true,3500);lastInput=Date.now();queueSection(stage(),false);armIdle()}
 function scheduleLand(){clearTimeout(settleTimer);settleTimer=setTimeout(land,Math.max(190,340-(Date.now()-flightStart)))}
 function launch(){if(quiet||press||returning||relocating||flight||busy())return;clearTimeout(sectionTimer);pendingStage=null;clearTimeout(hideTimer);clearTimeout(motionTimer);flight=true;flightStart=Date.now();lastFlight=flightStart;msg.hidden=true;face('surprise');bot.classList.remove('az-drop','az-up');if(!reduced.matches)bot.classList.add('az-flight');scheduleLand()}
@@ -254,12 +289,24 @@ if(changed)queueSection(current,dy<0);settle();armIdle()}
 function clearHold(){clearTimeout(holdTimer);bot.classList.remove('az-holding')}
 function startHold(){clearHold();holdTimer=setTimeout(()=>{if((press&&!press.moved)||keyPress){if(press)press.ready=true;else keyReady=true;bot.classList.add('az-holding');speak('hold','happy',true,0)}},700)}
 function openChat(){window.location.assign(url.href)}
-function returnHome(p){returning=true;const age=performance.now()-p.t,factor=age<120?Math.min(1,85/Math.max(1,Math.hypot(p.vx*100,p.vy*100))):0;
-bot.classList.add('az-coasting');place(position.x+p.vx*100*factor,position.y+p.vy*100*factor);
-returnTimer=setTimeout(()=>{bot.classList.remove('az-coasting');bot.classList.add('az-returning');place(innerWidth-72,homeY());returnTimer=setTimeout(()=>{returning=false;bot.classList.remove('az-returning');speak('home','happy',true,5200);lastInput=Date.now();lastStage=stage();armIdle()},reduced.matches?20:680)},reduced.matches?20:310)}
+function returnHome(p){
+ returning=true;clearTimeout(hideTimer);clearTimeout(tipTimer);
+ const age=performance.now()-p.t, magnitude=Math.hypot(p.vx,p.vy),coast=magnitude>0.035&&age<450?Math.min(78,Math.max(12,magnitude*80))*Math.max(.25,1-age/500):0;
+ const vx=magnitude?p.vx/magnitude:0,vy=magnitude?p.vy/magnitude:0;
+ if(!reduced.matches){bot.classList.add('az-coasting');void bot.offsetWidth;place(position.x+vx*coast,position.y+vy*coast)}
+ // Keep the dizzy face and text unchanged during the coast and recovery.
+ const rest=p.dizzy?2350:700;
+ returnTimer=setTimeout(()=>{
+  bot.classList.remove('az-coasting');bot.classList.add('az-returning');void bot.offsetWidth;place(quiet?12:innerWidth-72,homeY());
+  returnTimer=setTimeout(()=>{
+   returning=false;bot.classList.remove('az-returning');speak('home','happy',true,4700);lastInput=Date.now();lastStage=stage();
+   if(!quiet){clearTimeout(tipTimer);tipTimer=setTimeout(()=>{if(!busy()&&!press&&!returning&&!flight&&!quiet){speak(stage(),'proud',true,5200);queueTip(7500)}},5100)}
+  },reduced.matches?20:1080)
+ },reduced.matches?(p.dizzy?1600:20):rest)
+}
 link.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||busy()||relocating)return;e.preventDefault();const r=bot.getBoundingClientRect();stopMotion();clearTimeout(hideTimer);bot.classList.add('az-dragging');drift=0;bot.style.setProperty('--az-drift','0px');place(r.left,r.top);press={id:e.pointerId,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,t:performance.now(),vx:0,vy:0,distance:0,moved:false,ready:false,dizzy:false};try{link.setPointerCapture(e.pointerId)}catch{}startHold()});
 link.addEventListener('pointermove',e=>{if(!press||press.id!==e.pointerId)return;const p=press;if(!p.moved&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)return;if(!p.moved){p.moved=true;p.ready=false;clearHold();dragging=true;speak('drag','happy',true,0)}
-const t=performance.now(),dx=e.clientX-p.px,dy=e.clientY-p.py,dt=Math.max(12,t-p.t),speed=Math.hypot(dx,dy)/dt;p.distance+=Math.hypot(dx,dy);p.vx=.35*p.vx+.65*dx/dt;p.vy=.35*p.vy+.65*dy/dt;p.px=e.clientX;p.py=e.clientY;p.t=t;place(e.clientX-p.ox,e.clientY-p.oy);
+const t=performance.now(),dx=e.clientX-p.px,dy=e.clientY-p.py,dt=Math.max(12,t-p.t),speed=Math.hypot(dx,dy)/dt;p.distance+=Math.hypot(dx,dy);if(Math.hypot(dx,dy)>1){p.vx=.2*p.vx+.8*dx/dt;p.vy=.2*p.vy+.8*dy/dt;}p.px=e.clientX;p.py=e.clientY;p.t=t;place(e.clientX-p.ox,e.clientY-p.oy);
 if(!p.dizzy&&(speed>1.25||p.distance>innerWidth*1.25)){p.dizzy=true;speak('dizzy','dizzy',true,0)}});
 function endPress(e,cancel=false){if(!press||e.pointerId!==press.id)return;const p=press;press=null;clearHold();dragging=false;bot.classList.remove('az-dragging');try{if(link.hasPointerCapture(e.pointerId))link.releasePointerCapture(e.pointerId)}catch{}lastInput=Date.now();lastY=yPos();lastFrame=performance.now();if(!cancel&&!p.moved&&p.ready){openChat();return}
 if(p.moved&&!cancel){returnHome(p);return}if(!cancel)speak('hint','neutral',true);else{msg.hidden=true;face('neutral')}armIdle()}
