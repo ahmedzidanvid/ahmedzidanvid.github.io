@@ -317,7 +317,7 @@ function countText(id){return String(matching(id).length).padStart(2,'0')+' / PR
 function makeProject(p){
  const a=el('article','project'),b=el('button','thumb');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));
  if(typeof p.aspect==='string'&&/^\d+\s*\/\s*\d+$/.test(p.aspect))b.style.aspectRatio=p.aspect;
- const img=el('img');img.alt='';img.hidden=true;img.loading='lazy';poster(img,p.poster);b.append(img,el('span','playmini','▶'));b.onclick=()=>openVideo(p);
+ const img=el('img');img.alt=p.title||'Project thumbnail';img.loading='eager';img.decoding='async';img.width=720;img.height=1280;img.style.opacity='0';b.append(img,el('span','playmini','▶'));const posterUrl=safe(p.poster);if(posterUrl){img.onload=()=>{img.style.opacity='1'};img.onerror=()=>{img.style.opacity='0'};img.src=posterUrl;}else img.hidden=true;b.onclick=()=>openVideo(p);
  const h=el('h3','',p.title||'Project');if(p.ar)h.append(ar(p.ar));const d=el('p','',[p.client,p.role].filter(Boolean).join(' / '));if(p.roleAr)d.append(ar(p.roleAr));a.append(b,h,d);return a
 }
 function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id);if(list.length)list.forEach(p=>grid.append(makeProject(p)));else grid.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));host.append(grid)}
