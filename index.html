@@ -201,6 +201,43 @@
 @media(max-width:650px){.category-folder>.category{min-height:120px}.category-folder.is-open>.category{min-height:84px}.folder-panel{padding:10px}.folder-panel .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.folder-subgrid{grid-template-columns:1fr}.folder-panel .project h3{font-size:13px}}
 @media(max-width:320px){.folder-panel .gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.folder-panel{animation:none}.folder-arrow{transition:none}}
+
+/* AZ 3.8 — cinematic portfolio gallery overlay */
+#workGallery{position:fixed;inset:0;margin:auto;width:min(1080px,calc(100% - 24px));max-width:none;max-height:min(88dvh,900px);padding:0;border:1px solid #a14c6c;border-radius:15px;background:#1b141a;color:var(--ink);box-shadow:0 22px 90px #000b,0 0 30px #d34d8030;overflow:auto;overscroll-behavior:contain;scrollbar-color:#a14c6c #1b141a}
+#workGallery[open]{animation:azGalleryOpen .36s cubic-bezier(.18,.7,.25,1) both}
+#workGallery::backdrop{background:#100b12ba;backdrop-filter:blur(13px);animation:azGalleryBackdrop .36s ease both}
+#workGallery.az-gallery-closing{animation:azGalleryClose .25s ease both;pointer-events:none}
+#workGallery.az-gallery-closing::backdrop{animation:azGalleryBackdropOut .25s ease both}
+.gallery-modal-head{position:sticky;top:0;z-index:4;background:#211720f5;backdrop-filter:blur(12px);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px;border-bottom:1px solid #633247}
+.gallery-modal-head h2{font-size:clamp(23px,4vw,34px);line-height:1.1;margin:7px 0 3px;letter-spacing:-.04em}
+.gallery-modal-head .ar{text-align:left}
+.gallery-modal-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+#galleryClose{width:42px;height:42px;border-radius:8px;border-color:#a14c6c;color:#f6d2e0}
+#galleryBack{min-height:42px;border-radius:8px;padding:7px 11px}
+#galleryBody{padding:22px;min-height:150px}
+#galleryBody .gallery{grid-template-columns:repeat(auto-fill,minmax(150px,220px));justify-content:start;gap:17px;margin:14px 0 0}
+#galleryBody .project{border:1px solid #533247;border-radius:9px;padding:8px;background:#231820}
+#galleryBody .thumb{aspect-ratio:9/16;border-radius:6px;background:#110d11}
+#galleryBody .thumb img{object-fit:contain}
+#galleryBody .project h3,#galleryBody .project p{overflow-wrap:anywhere}
+#galleryBody .gallery-group+.gallery-group{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+#galleryBody .gallery-group h3.group-title{font-size:18px;margin:0 0 6px}
+#galleryBody .folder-subgrid{margin-top:12px}
+#galleryBody .gallery-subchoice{width:100%;min-height:100px;text-align:left;border:1px solid #744057;background:linear-gradient(130deg,#39212f,#21151d);padding:15px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#galleryBody .gallery-subchoice .ar{text-align:left;margin-top:5px}
+#galleryBody .gallery-subchoice:hover{border-color:#ed93ad}
+#galleryGuide{padding:10px 22px;background:#2c1d27;border-bottom:1px solid #533247;font-size:12px;color:#eed1df;display:flex;gap:9px;align-items:center}
+#galleryGuide .ar{text-align:left;margin-top:3px;font-size:11px}
+#galleryGuideMark{flex:none;width:27px;height:27px;border:1px solid #b45d81;border-radius:8px;display:grid;place-items:center;font:10px var(--mono);color:#f3a5c3}
+#categories .category{width:100%}
+#categories .category[aria-expanded=true]{border-color:#ed93ad}
+@keyframes azGalleryOpen{from{opacity:0;transform:translateY(19px) scale(.97);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes azGalleryClose{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(12px) scale(.985);filter:blur(5px)}}
+@keyframes azGalleryBackdrop{from{opacity:0;backdrop-filter:blur(0px)}to{opacity:1;backdrop-filter:blur(13px)}}
+@keyframes azGalleryBackdropOut{from{opacity:1;backdrop-filter:blur(13px)}to{opacity:0;backdrop-filter:blur(0px)}}
+@media(max-width:650px){#workGallery{width:calc(100% - 16px);max-height:92dvh;border-radius:12px}.gallery-modal-head{padding:13px;gap:8px}#galleryBody{padding:12px}#galleryBody .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#galleryBody .project h3{font-size:13px}#galleryGuide{padding:8px 12px}#galleryBody .folder-subgrid{grid-template-columns:1fr}}
+@media(max-width:320px){#galleryBody .gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#workGallery[open],#workGallery.az-gallery-closing,#workGallery::backdrop,#workGallery.az-gallery-closing::backdrop{animation:none!important}}
 </style></head>
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
@@ -209,13 +246,14 @@
 <div class="livebar" aria-label="World clocks and session duration"><div class="clock"><div class="label">EGYPT / CAIRO</div><time id="cairo">--:--:--</time><span class="ar" lang="ar">مصر · القاهرة</span></div><div class="clock"><div class="label">KSA / RIYADH</div><time id="riyadh">--:--:--</time><span class="ar" lang="ar">السعودية · الرياض</span></div><div class="clock"><div class="label">GMT / UTC+0</div><time id="gmt">--:--:--</time><span class="ar" lang="ar">توقيت جرينتش</span></div><div class="clock session"><div class="label">SESSION / ELAPSED</div><time id="session">00:00:00</time><span class="ar" lang="ar">مدة الزيارة</span></div></div>
 <div class="stats"><div class="stat"><strong id="years">8+</strong><span class="mono">Years of experience</span><span class="ar" lang="ar">سنوات الخبرة</span></div><div class="stat"><strong id="completed">600+</strong><span class="mono">Completed projects</span><span class="ar" lang="ar">مشروع مكتمل</span></div><div class="stat"><strong id="visits">—</strong><span class="mono">Site visits</span><span class="ar" id="visitsAr" lang="ar">زيارات الموقع · غير مفعّل</span></div></div></section>
 <section class="reveal" aria-label="Showreel"><div class="reel"><img id="reelPoster" alt="" hidden><div class="reelhead mono"><span><span class="dot"></span> MASTER / SHOWREEL</span><span>AZ — 01</span></div><div class="reelcenter"><button class="play" id="reelPlay" aria-label="Play showreel / تشغيل الفيديو">▶</button><div class="reelword">SHOWREEL<span class="ar" lang="ar">مختارات من أعمالي</span><span id="reelStatus" class="mono muted" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.08em">VIDEO COMING SOON / قريبًا</span></div></div><div class="reelfoot mono"><span>PICTURE / SOUND / MOTION</span><span>25 FPS</span></div></div><div class="timeline" id="timeline" aria-hidden="true"></div></section>
-<section id="work" class="section reveal"><div class="sectionhead"><div><div class="mono rose">02 / THE WORK</div><h2>Selected work<span class="rose">.</span></h2><span class="ar" lang="ar">مختارات من الأعمال والمشاريع</span></div><button id="allProjects" class="filter" aria-pressed="false">Expand all<span class="ar" lang="ar">عرض كل الأقسام</span></button></div><div class="category-grid" id="categories"></div></section>
+<section id="work" class="section reveal"><div class="sectionhead"><div><div class="mono rose">02 / THE WORK</div><h2>Selected work<span class="rose">.</span></h2><span class="ar" lang="ar">مختارات من الأعمال والمشاريع</span></div><button id="allProjects" class="filter" aria-haspopup="dialog" aria-controls="workGallery">All work<span class="ar" lang="ar">كل الأعمال</span></button></div><div class="category-grid" id="categories"></div></section>
 <section id="clients" class="section reveal"><div class="sectionhead"><div><div class="mono rose">03 / COLLABORATIONS</div><h2>Selected clients<span class="rose">.</span></h2><span class="ar" lang="ar">عملاء وشركاء مختارون</span></div></div><div class="client-grid" id="clientGrid"></div></section>
 <section id="reviews" class="section reveal"><div class="sectionhead"><div><div class="mono rose">04 / IN THEIR WORDS</div><h2>Client stories<span class="rose">.</span></h2><span class="ar" lang="ar">آراء وتجارب العملاء</span></div><button class="filter" id="pauseReviews" hidden aria-pressed="false">Pause<span class="ar" lang="ar">إيقاف الحركة</span></button></div><div class="reviews-window" id="reviewsWindow"><div class="reviews-track" id="reviewsTrack"></div></div></section>
 <section class="section reveal" id="tools"><div class="sectionhead"><div><div class="mono rose">05 / CREATIVE TOOLKIT</div><h2>Tools of the trade<span class="rose">.</span></h2><span class="ar" lang="ar">أدوات العمل الإبداعي</span></div></div><div class="toolkit"><div class="tool"><b>Pr</b><div>Premiere Pro<span class="ar" lang="ar">المونتاج</span></div></div><div class="tool"><b>Ae</b><div>After Effects<span class="ar" lang="ar">المؤثرات والموشن</span></div></div><div class="tool"><b>Ps</b><div>Photoshop<span class="ar" lang="ar">معالجة الصور</span></div></div><div class="tool"><b>AI</b><div>AI Visuals<span class="ar" lang="ar">تقنيات بصرية ذكية</span></div></div></div></section>
 <section class="section reveal" id="about"><div class="sectionhead"><div><div class="mono rose">06 / BEHIND THE FRAME</div><h2>About me<span class="rose">.</span></h2><span class="ar" lang="ar">نبذة عني</span></div></div><div class="about-grid"><p>I'm Ahmed Zidan, a videographer and video editor based in Egypt. My work spans commercial content, sports, fashion, real estate and creative post-production. I bring together storytelling, rhythm, camera work and emerging visual tools to create videos tailored to each brand and audience. I collaborate remotely across markets, including Egypt and the Gulf.</p><p lang="ar">أنا أحمد زيدان، مصور ومونتير فيديو من مصر. يمتد عملي إلى الإعلانات والمحتوى الرياضي والأزياء والعقارات وما بعد الإنتاج الإبداعي. أجمع بين السرد البصري والإيقاع والتصوير والأدوات الحديثة لصناعة فيديوهات تناسب هوية كل علامة تجارية وجمهورها. أتعاون عن بُعد مع عملاء في أسواق مختلفة، من بينها مصر والخليج.</p></div></section>
 <section id="contact" class="section contact reveal"><div class="mono rose">07 / NEXT PROJECT</div><h2>Let's create<br><span>together.</span></h2><span class="ar" lang="ar" style="text-align:left;font-size:18px">لنصنع شيئًا مميزًا معًا.</span><p>Have a project in mind? Let's talk about your next video.<span class="ar" lang="ar">هل لديك مشروع في ذهنك؟ لنتحدث عن فيديوك القادم.</span></p><div class="actions" id="contactLinks"></div><p id="contactPending" class="mono muted">CONTACT DETAILS COMING SOON<span class="ar" lang="ar">وسائل التواصل قريبًا</span></p></section>
 <footer class="footer mono muted"><span>© <span id="year"></span> AHMED ZIDAN<span class="ar" lang="ar">جميع الحقوق محفوظة</span></span><span id="updated" hidden></span><a href="#top">BACK TO TOP ↑<span class="ar" lang="ar">العودة للأعلى</span></a></footer></main>
+<dialog id="workGallery" aria-labelledby="galleryTitle"><div class="gallery-modal-head"><div><div class="mono rose" id="galleryCount"></div><h2 id="galleryTitle"></h2><span class="ar" id="galleryAr" lang="ar"></span></div><div class="gallery-modal-actions"><button type="button" class="filter" id="galleryBack" hidden>‹ Back<span class="ar" lang="ar">رجوع</span></button><button type="button" class="close" id="galleryClose" aria-label="Close gallery / إغلاق المعرض">×</button></div></div><div id="galleryGuide" hidden><span id="galleryGuideMark" aria-hidden="true">AZ</span><div><span id="galleryGuideEn"></span><span class="ar" lang="ar" id="galleryGuideAr"></span></div></div><div id="galleryBody"></div></dialog>
 <dialog id="player" class="dialog" aria-labelledby="playerTitle"><div class="dialoghead"><div><h2 id="playerTitle"></h2><span id="playerAr" class="ar" lang="ar" style="text-align:left"></span></div><button class="close" id="closePlayer" aria-label="Close / إغلاق">×</button></div><video id="video" controls playsinline preload="metadata" hidden></video><div id="notice" class="notice" hidden></div><div class="meter" id="meter" aria-label="Audio level / مستوى الصوت" hidden></div><div class="dialogfoot" id="playerFoot"></div></dialog>
 
 <aside id="az-bot" aria-label="Project contact / التواصل بشأن المشاريع" hidden>
@@ -240,7 +278,7 @@
   </button>
 <span id="az-bot-grip" aria-hidden="true">›</span><span id="az-bot-reaction" aria-hidden="true"></span>
 </aside>
-<script src="content.js?v=3.7"></script>
+<script src="content.js?v=3.8"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -256,12 +294,13 @@ for(let i=0;i<24;i++)$('#timeline').append(el('span'));
 let start=Date.now();try{const s=Number(sessionStorage.getItem('az-start'));if(s>0&&s<=start)start=s;else sessionStorage.setItem('az-start',String(start))}catch{}
 const fmt=zone=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const zones=[['cairo',fmt('Africa/Cairo')],['riyadh',fmt('Asia/Riyadh')],['gmt',fmt('UTC')]];const pad=n=>String(n).padStart(2,'0');const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')};function tick(){const now=new Date();zones.forEach(([id,f])=>$('#'+id).textContent=f.format(now));$('#session').textContent=hms(now-start)}tick();setInterval(tick,250);function tc(){const ms=Math.max(0,Date.now()-start);$('#timecode').textContent=hms(ms)+':'+pad(Math.floor(ms%1000/40))}tc();setInterval(tc,reduced?1000:40);
 
+
 const cats=[['commercial','Commercials','الإعلانات التجارية'],['sports','Sports & Fitness','الرياضة واللياقة البدنية'],['fashion','Fashion','الأزياء والموضة'],['real-estate','Real Estate','التسويق العقاري'],['weddings','Wedding Films','أفلام الزفاف'],['ai','AI & VFX','الذكاء الاصطناعي والمؤثرات البصرية']];
 const subs=[['food','Food & Beverage','المطاعم والمشروبات'],['education','Education','المحتوى التعليمي'],['medical','Medical & Healthcare','المحتوى الطبي والصحي']];
-const subids=subs.map(x=>x[0]),folders=new Map(),subfolders=new Map(),allButton=$('#allProjects');
-let expandedAll=false;
+const subids=subs.map(x=>x[0]),labels=new Map([...cats,...subs,['all','All work','كل الأعمال']].map(x=>[x[0],x]));
+const modal=$('#workGallery'),body=$('#galleryBody'),allButton=$('#allProjects'),buttons=new Map();let galleryId='all',galleryOrigin=null,closeTimer=0,closing=false,previousOverflow='';
 function empty(en,arab){const n=el('div','empty',en);n.append(ar(arab));return n}
-function matching(id){return projects.filter(p=>id==='commercial'?subids.includes(p.category):p.category===id).sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))}
+function matching(id){return projects.filter(p=>id==='all'||(id==='commercial'?subids.includes(p.category):p.category===id)).sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))}
 function countText(id){return String(matching(id).length).padStart(2,'0')+' / PROJECTS'}
 function makeProject(p){
  const a=el('article','project'),b=el('button','thumb');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));
@@ -269,53 +308,40 @@ function makeProject(p){
  const img=el('img');img.alt='';img.hidden=true;img.loading='lazy';poster(img,p.poster);b.append(img,el('span','playmini','▶'));b.onclick=()=>openVideo(p);
  const h=el('h3','',p.title||'Project');if(p.ar)h.append(ar(p.ar));const d=el('p','',[p.client,p.role].filter(Boolean).join(' / '));if(p.roleAr)d.append(ar(p.roleAr));a.append(b,h,d);return a
 }
-function renderFolder(folder){
- if(folder.rendered||folder.id==='commercial')return;folder.rendered=true;
- const list=matching(folder.id),meta=el('div','folder-meta');meta.append(el('span','',countText(folder.id)),ar('المشاريع المعروضة'));
- const gallery=el('div','gallery');if(list.length)list.forEach(p=>gallery.append(makeProject(p)));else gallery.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));
- folder.panel.append(meta,gallery)
-}
-function folderState(folder,open){
- folder.open=open;folder.wrapper.classList.toggle('is-open',open);folder.button.setAttribute('aria-expanded',String(open));folder.button.setAttribute('aria-pressed',String(open));folder.panel.hidden=!open;if(open)renderFolder(folder)
-}
+function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id);if(list.length)list.forEach(p=>grid.append(makeProject(p)));else grid.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));host.append(grid)}
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
-function updateAll(){
- expandedAll=[...folders.values(),...subfolders.values()].every(f=>f.open);
- allButton.setAttribute('aria-pressed',String(expandedAll));allButton.replaceChildren(document.createTextNode(expandedAll?'Collapse all':'Expand all'),ar(expandedAll?'إغلاق كل الأقسام':'عرض كل الأقسام'))
+function renderGallery(id){
+ if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id);
+ $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
+ if(id==='commercial'){
+  const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
+   const b=el('button','gallery-subchoice'),label=el('div');b.type='button';label.append(el('strong','',sen),ar(sar),el('span','mono muted',countText(sid)));b.append(label,el('span','folder-arrow','›'));b.onclick=()=>{renderGallery(sid);$('#galleryBack').focus({preventScroll:true});notify(sid)};grid.append(b)
+  }body.append(grid)
+ }else if(id==='all'){
+  const groups=[...subs,...cats.filter(x=>x[0]!=='commercial')].filter(x=>matching(x[0]).length);
+  if(!groups.length)body.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));
+  else for(const [gid,gen,gar] of groups){const group=el('section','gallery-group'),h=el('h3','group-title',gen);h.append(ar(gar));group.append(h);appendGallery(group,gid);body.append(group)}
+ }else appendGallery(body,id);
+ for(const [key,b] of buttons){const active=key===id||(key==='commercial'&&subids.includes(id));b.setAttribute('aria-expanded',String(active));b.setAttribute('aria-pressed',String(active))}
+ modal.scrollTop=0
 }
-function keepVisible(button){
- requestAnimationFrame(()=>{const r=button.getBoundingClientRect(),header=document.querySelector('.header'),top=(header?.getBoundingClientRect().bottom||0)+8;if(r.top<top||r.top>innerHeight*.75)button.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'})})
+function openGallery(id,trigger){
+ if(closing)return;if(!modal.open){galleryOrigin=trigger;previousOverflow=document.body.style.overflow;renderGallery(id);modal.showModal();document.body.style.overflow='hidden';$('#galleryClose').focus({preventScroll:true})}else renderGallery(id);notify(id)
 }
-function choose(id){
- if(subfolders.has(id)){
-  const folder=subfolders.get(id),open=!folder.open;
-  for(const item of subfolders.values())folderState(item,item===folder&&open);
-  folderState(folders.get('commercial'),true);updateAll();if(open){notify(id);keepVisible(folder.button)}return
- }
- const folder=folders.get(id);if(!folder)return;const open=!folder.open;
- for(const item of folders.values())folderState(item,item===folder&&open);
- if(id!=='commercial'||!open)for(const item of subfolders.values())folderState(item,false);
- updateAll();if(open){notify(id);keepVisible(folder.button)}
+function closeGallery(){
+ if(!modal.open||closing)return;closing=true;modal.classList.add('az-gallery-closing');clearTimeout(closeTimer);closeTimer=setTimeout(()=>modal.close(),reduced?0:260)
 }
-function buildFolder(id,en,arab,index,isSub=false){
- const wrapper=el('div',isSub?'folder-sub':'category-folder'),button=el('button',isSub?'filter':'category'+(id==='commercial'?' commercial':''));
- button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','az-folder-'+id);
- const panel=el('div','folder-panel');panel.id='az-folder-'+id;panel.hidden=true;
- const arrow=el('span','folder-arrow','⌄');arrow.setAttribute('aria-hidden','true');
- if(isSub){const label=el('div','',en);label.append(ar(arab),el('span','mono muted',countText(id)));button.append(label,arrow)}
- else{const top=el('span','top');top.append(el('span','',String(index+1).padStart(2,'0')+' / '+countText(id)),arrow);const label=el('div');label.append(el('strong','',en),ar(arab));button.append(top,label)}
- button.onclick=()=>choose(id);wrapper.append(button,panel);
- const folder={id,wrapper,button,panel,open:false,rendered:false};(isSub?subfolders:folders).set(id,folder);return folder
-}
+modal.addEventListener('cancel',e=>{e.preventDefault();closeGallery()});
+modal.addEventListener('click',e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeGallery()});
+modal.addEventListener('close',()=>{clearTimeout(closeTimer);closing=false;modal.classList.remove('az-gallery-closing');document.body.style.overflow=previousOverflow;for(const b of buttons.values()){b.setAttribute('aria-expanded','false');b.setAttribute('aria-pressed','false')}$('#galleryGuide').hidden=true;galleryOrigin?.focus({preventScroll:true});galleryOrigin=null});
+$('#galleryClose').onclick=closeGallery;
+$('#galleryBack').onclick=()=>{renderGallery('commercial');$('#galleryClose').focus({preventScroll:true});notify('commercial')};
 cats.forEach(([id,en,arab],i)=>{
- const folder=buildFolder(id,en,arab,i);$('#categories').append(folder.wrapper);
- if(id==='commercial'){const grid=el('div','folder-subgrid');subs.forEach(([sid,sen,sar],j)=>grid.append(buildFolder(sid,sen,sar,j,true).wrapper));folder.panel.append(grid)}
+ const b=el('button','category'+(id==='commercial'?' commercial':''));b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','workGallery');b.setAttribute('aria-expanded','false');b.setAttribute('aria-pressed','false');
+ const top=el('span','top');top.append(el('span','',String(i+1).padStart(2,'0')+' / '+countText(id)),el('span','folder-arrow','↗'));const label=el('div');label.append(el('strong','',en),ar(arab));b.append(top,label);b.onclick=()=>openGallery(id,b);$('#categories').append(b);buttons.set(id,b)
 });
-allButton.onclick=()=>{
- const open=!expandedAll;for(const f of folders.values())folderState(f,open);for(const f of subfolders.values())folderState(f,open);updateAll();if(open)notify('all')
-};
-updateAll();
-
+allButton.onclick=()=>openGallery('all',allButton);
 const clients=Array.isArray(c.clients)?c.clients:[];if(!clients.length)$('#clientGrid').append(empty('Client list coming soon.','قائمة العملاء قريبًا.'));else clients.forEach(x=>{const n=el('div','client',x.name||'');if(x.logo){const im=el('img');im.alt=x.name||'Client';im.hidden=true;poster(im,x.logo,()=>{n.replaceChildren(im)});}$('#clientGrid').append(n)});
 const reviews=Array.isArray(c.reviews)?c.reviews:[];const rt=$('#reviewsTrack');const rw=$('#reviewsWindow');function review(x){const n=el('article','review');const p=el('p','',x.en||'');if(x.ar)p.append(ar(x.ar));n.append(el('div','quote','“'),p,el('strong','',x.name||''),el('small','',x.company||''));return n}
 if(!reviews.length){rw.replaceChildren(empty('Client testimonials coming soon.','آراء العملاء قريبًا.'))}else{const group=el('div');group.style.cssText='display:flex;gap:12px;padding-right:12px;flex:none';reviews.forEach(x=>group.append(review(x)));rt.style.gap='0';rt.append(group);if(reviews.length>1&&!reduced){function reviewLayout(){const canScroll=group.scrollWidth>rw.clientWidth;if(canScroll&&!rt.classList.contains('moving')){const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');rt.append(clone);rt.classList.add('moving');rt.style.setProperty('--duration',Math.max(24,reviews.length*7)+'s');$('#pauseReviews').hidden=false}else if(!canScroll&&rt.classList.contains('moving')){rt.lastElementChild.remove();rt.classList.remove('moving');$('#pauseReviews').hidden=true}}requestAnimationFrame(reviewLayout);window.addEventListener('resize',reviewLayout);$('#pauseReviews').onclick=()=>{const paused=rw.classList.toggle('paused');$('#pauseReviews').setAttribute('aria-pressed',String(paused));$('#pauseReviews').replaceChildren(document.createTextNode(paused?'Resume':'Pause'),ar(paused?'استئناف الحركة':'إيقاف الحركة'))}}else rw.style.overflowX='auto'}
@@ -323,7 +349,7 @@ const d=$('#player'),v=$('#video'),notice=$('#notice'),meter=$('#meter');let cur
 function hideMeter(){cancelAnimationFrame(raf);meter.hidden=true}
 function noVideo(en='Video coming soon.',arab='الفيديو قريبًا.'){v.hidden=true;notice.hidden=false;notice.replaceChildren(document.createTextNode(en),ar(arab));hideMeter()}
 function openVideo(p){current=p;previousFocus=document.activeElement;$('#playerTitle').textContent=p.title||'Showreel';$('#playerAr').textContent=p.ar||'مختارات الأعمال';$('#playerFoot').textContent=[p.client,p.role,p.roleAr].filter(Boolean).join(' / ');notice.hidden=true;v.hidden=false;d.showModal();document.body.style.overflow='hidden';const u=safe(p.video);if(!u){noVideo();return}v.src=u;v.load();v.play().catch(()=>{})}
-$('#reelPlay').onclick=()=>openVideo({...c.showreel,title:'Showreel',ar:'مختارات من أعمالي'});$('#closePlayer').onclick=()=>d.close();v.addEventListener('error',()=>{if(current&&d.open)noVideo('Video could not be loaded.','تعذر تحميل الفيديو.')});d.addEventListener('close',()=>{current=null;v.pause();v.removeAttribute('src');v.load();hideMeter();document.body.style.overflow='';previousFocus?.focus()});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+$('#reelPlay').onclick=()=>openVideo({...c.showreel,title:'Showreel',ar:'مختارات من أعمالي'});$('#closePlayer').onclick=()=>d.close();v.addEventListener('error',()=>{if(current&&d.open)noVideo('Video could not be loaded.','تعذر تحميل الفيديو.')});d.addEventListener('close',()=>{current=null;v.pause();v.removeAttribute('src');v.load();hideMeter();document.body.style.overflow=$('#workGallery').open?'hidden':'';previousFocus?.focus({preventScroll:true})});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
 // Real audio analyser for same-origin video only. Keep external media playback independent.
 // A MediaElementAudioSource cannot be detached, so no analyser is attached when mixed-origin projects are configured.
 const mediaPaths=[c.showreel?.video,...projects.map(p=>p.video)].filter(Boolean);const localOnly=mediaPaths.length>0&&mediaPaths.every(p=>{try{return new URL(p,location.href).origin===location.origin&&location.protocol!=='file:'}catch{return false}});
@@ -441,7 +467,7 @@ function homeY(){return Math.max(8,Math.min(innerHeight-64,innerHeight<451?80:Ma
 function setDrift(v){const t=manual?position.y:bot.offsetTop;drift=Math.max(-Math.min(95,innerHeight*.12,Math.max(0,t-8)),Math.min(30,Math.max(0,innerHeight-t-64),v));bot.style.setProperty('--az-drift',drift+'px');orient()}
 function motion(cls){bot.classList.remove('az-drop','az-up');clearTimeout(motionTimer);if(reduced.matches)return;void bot.offsetWidth;bot.classList.add(cls);motionTimer=setTimeout(()=>bot.classList.remove(cls),760)}
 function speak(kind,mood='happy',force=false,duration=4200){if(busy()||flight||(!force&&Date.now()-lastTalk<2200))return false;if(quiet||peeking||relocating||(silent&&!['hold','reactivate'].includes(kind)))return false;stopReaction();if(!words[kind])return false;
-const n=counts[kind]||0;counts[kind]=n+1;const line=words[kind][(visit+n)%words[kind].length];en.textContent=line[0];ar.textContent=line[1];face(mood);msg.hidden=false;orient();lastTalk=Date.now();clearTimeout(hideTimer);
+const n=counts[kind]||0;counts[kind]=n+1;const line=words[kind][(visit+n)%words[kind].length];en.textContent=line[0];ar.textContent=line[1];if(kind.startsWith('category-')&&get('workGallery')?.open){get('galleryGuideEn').textContent=line[0];get('galleryGuideAr').textContent=line[1];get('galleryGuide').hidden=false;}face(mood);msg.hidden=false;orient();lastTalk=Date.now();clearTimeout(hideTimer);
 if(duration>0)hideTimer=setTimeout(()=>{if(!dragging&&!press&&!keyPress&&!msg.matches(':focus-within')){msg.hidden=true;face(quiet?'shy':'neutral')}},duration);return true}
 function stopMotion(){clearTimeout(categoryTimer);clearTimeout(moveTimer);bot.classList.remove('az-moving');stopReaction();clearTimeout(settleTimer);clearTimeout(motionTimer);clearTimeout(idleTimer);clearTimeout(returnTimer);clearTimeout(sectionTimer);clearTimeout(tipTimer);clearTimeout(wakeTimer);flight=false;returning=false;pendingStage=null;bot.classList.remove('az-flight','az-drop','az-up','az-returning','az-coasting')}
 function queueTip(delay=6200){clearTimeout(tipTimer);if(silent||quiet||peeking||relocating||tipBudget>=3)return;tipTimer=setTimeout(()=>{if(silent||quiet||busy()||press||keyPress||flight||returning||relocating||Date.now()-lastInput<2500)return;const current=stage();if(current==='contact')return;if(Date.now()<categoryUntil){queueTip(categoryUntil-Date.now()+1200);return}const kind=current==='work'&&selectedCategory!=='all'?'category-'+selectedCategory:'value';if(speak(kind,'proud',true,5800))tipBudget++},delay)}
