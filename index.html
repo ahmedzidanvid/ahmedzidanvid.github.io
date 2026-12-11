@@ -66,7 +66,7 @@
     </svg>
   </a>
 </aside>
-<script src="content.js?v=2.2"></script>
+<script src="content.js?v=2.4"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -74,7 +74,7 @@ const ar=t=>{const n=el('span','ar',t);n.lang='ar';return n};
 const c=window.AZ_CONTENT||{};const projects=Array.isArray(c.projects)?c.projects:[];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{const u=new URL(value,location.href);return allowed.includes(u.protocol)?u.href:''}catch{return ''}}
 function poster(img,src,done){const u=safe(src);if(!u)return;img.onload=()=>{img.hidden=false;done?.()};img.onerror=()=>{img.hidden=true};img.src=u}
-poster($('#portrait'),c.portrait,()=>$('#portraitPlaceholder').hidden=true);poster($('#reelPoster'),c.showreel?.poster);
+poster($('#portrait'),c.portrait||'portrait.jpg?v=2.4',()=>$('#portraitPlaceholder').hidden=true);poster($('#reelPoster'),c.showreel?.poster);
 if(c.showreel?.video)$('#reelStatus').textContent='PRESS PLAY / اضغط للتشغيل';$('#years').textContent=c.years||'8+';$('#completed').textContent=c.completed||'600+';
 if(c.available===false){$('#status').textContent='CURRENTLY BOOKED';$('#statusAr').textContent='مشغول حاليًا';$('#statusDot').hidden=true}
 $('#year').textContent=new Date().getFullYear();if(c.updated){$('#updated').textContent='UPDATED / '+c.updated;$('#updated').append(ar('آخر تحديث'));$('#updated').hidden=false}
