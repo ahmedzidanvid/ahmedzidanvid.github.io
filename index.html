@@ -415,6 +415,21 @@ html.az-enter-animation .stats{animation-delay:.48s}
 /* AZ 5.0 — concise project descriptions */
 #galleryBody .project .project-description,.project .project-description{margin:9px 0 3px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
 .project-description .ar{font-size:11px;line-height:1.65;margin-top:4px;color:var(--muted);text-align:left}
+
+/* AZ 5.1 — silent motion backdrop, existing portfolio media only */
+.hero-grid{position:relative;isolation:isolate}
+.hero-grid>div{position:relative;z-index:1}
+#heroMotion{position:absolute;z-index:-1;inset:0 -16px;margin:0;overflow:hidden;pointer-events:none;border-radius:12px;opacity:0;transition:opacity .55s ease;mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 85%,transparent)}
+#heroMotion.is-active{opacity:1}
+#heroMotion video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:blur(7px) saturate(.75);transform:scale(1.05);opacity:0;transition:opacity .6s ease;background:transparent}
+#heroMotion video.is-visible{opacity:.39}
+#heroMotion:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 100%);background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 90%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 42%,color-mix(in srgb,var(--bg) 26%,transparent) 100%),linear-gradient(0deg,var(--bg),transparent 20%,transparent 82%,var(--bg));pointer-events:none}
+#heroMotionToggle{position:absolute;z-index:3;right:0;top:7px;display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);font-size:13px}
+#heroMotionToggle .mono{font-size:9px}
+#heroMotionToggle:hover{border-color:var(--rose);color:var(--ink)}
+:root[data-az-theme="white"] #heroMotion video.is-visible{opacity:.27}
+@media(max-width:650px){#heroMotion{inset:0 -9px}#heroMotion:after{background:linear-gradient(180deg,var(--bg),transparent 16%,color-mix(in srgb,var(--bg) 55%,transparent) 35%,color-mix(in srgb,var(--bg) 85%,transparent) 68%,var(--bg))}#heroMotionToggle{top:4px}}
+@media(prefers-reduced-motion:reduce){#heroMotion,#heroMotionToggle{display:none!important}}
 </style><script>try{const t=localStorage.getItem('az-theme');if(['burgundy','gold','white','black','blue'].includes(t))document.documentElement.dataset.azTheme=t}catch{}</script>
 <script>
 window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
@@ -433,7 +448,7 @@ window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><button id="azThemeButton" type="button" aria-label="Change theme / تغيير الألوان" title="Change theme / تغيير الألوان">◐<span class="ar" lang="ar">الألوان</span></button><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
 <main class="wrap" id="top">
-<section class="hero" aria-labelledby="name"><div class="slate mono"><span><span class="dot" id="statusDot"></span><span id="status">AVAILABLE FOR PROJECTS</span><span class="ar" lang="ar" id="statusAr">متاح للمشاريع</span></span><span class="muted">EGYPT / REMOTE<span class="ar" lang="ar">مصر / العمل عن بُعد</span></span></div><div class="hero-grid"><div><div class="mono rose">INDEPENDENT CREATIVE / 01<span class="ar" lang="ar" style="text-align:left">صانع محتوى بصري مستقل</span></div><h1 id="name">Ahmed<span>Zidan.</span></h1><div class="name-ar" lang="ar">أحمد زيدان</div><p class="role">Creative Director · Videographer &amp; Video Editor<span class="ar" lang="ar">مدير إبداعي · مصور ومونتير فيديو</span></p><p class="bio">Over 8 years of creative experience across creative direction, video production, editing, visual storytelling, motion graphics and AI-assisted visuals.<span class="ar" lang="ar">أكثر من 8 سنوات من الخبرة الإبداعية في التوجيه الإبداعي وإنتاج الفيديو والمونتاج والسرد البصري والموشن جرافيك والتقنيات البصرية المدعومة بالذكاء الاصطناعي.</span></p><div class="actions"><a class="btn primary" href="#work">Explore work ↘<span class="ar" lang="ar">استكشف الأعمال</span></a><a class="btn" href="#contact">Get in touch ↗<span class="ar" lang="ar">تواصل معي</span></a></div></div><div class="portrait-wrap"><div class="portrait"><img id="portrait" alt="Ahmed Zidan | أحمد زيدان" hidden onload="this.hidden=false;const p=document.getElementById('portraitPlaceholder');if(p)p.hidden=true" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://raw.githubusercontent.com/ahmedzidanvid/ahmedzidanvid.github.io/main/portrait.jpg'}else{this.hidden=true}" src="./portrait.jpg?v=2.5"><div class="portrait-placeholder" id="portraitPlaceholder"><b>AZ.</b><span class="mono">PORTRAIT PENDING</span><span class="ar" lang="ar">الصورة الشخصية قريبًا</span></div></div><div class="focus" aria-hidden="true"></div><div class="portrait-tag mono"><span class="dot"></span> LIVE TIMECODE <span id="timecode">00:00:00:00</span><span class="ar" lang="ar">كود زمني حي · 25 إطارًا/ث</span></div></div></div>
+<section class="hero" aria-labelledby="name"><div class="slate mono"><span><span class="dot" id="statusDot"></span><span id="status">AVAILABLE FOR PROJECTS</span><span class="ar" lang="ar" id="statusAr">متاح للمشاريع</span></span><span class="muted">EGYPT / REMOTE<span class="ar" lang="ar">مصر / العمل عن بُعد</span></span></div><div class="hero-grid"><div><div class="mono rose">INDEPENDENT CREATIVE / 01<span class="ar" lang="ar" style="text-align:left">صانع محتوى بصري مستقل</span></div><h1 id="name">Ahmed<span>Zidan.</span></h1><div class="name-ar" lang="ar">أحمد زيدان</div><p class="role">Creative Director · Videographer &amp; Video Editor<span class="ar" lang="ar">مدير إبداعي · مصور ومونتير فيديو</span></p><p class="bio">Over 8 years of creative experience across creative direction, video production, editing, visual storytelling, motion graphics and AI-assisted visuals.<span class="ar" lang="ar">أكثر من 8 سنوات من الخبرة الإبداعية في التوجيه الإبداعي وإنتاج الفيديو والمونتاج والسرد البصري والموشن جرافيك والتقنيات البصرية المدعومة بالذكاء الاصطناعي.</span></p><div class="actions"><a class="btn primary" href="#work">Explore work ↘<span class="ar" lang="ar">استكشف الأعمال</span></a><a class="btn" href="#contact">Get in touch ↗<span class="ar" lang="ar">تواصل معي</span></a></div></div><div class="portrait-wrap"><div class="portrait"><img id="portrait" alt="Ahmed Zidan | أحمد زيدان" hidden onload="this.hidden=false;const p=document.getElementById('portraitPlaceholder');if(p)p.hidden=true" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://raw.githubusercontent.com/ahmedzidanvid/ahmedzidanvid.github.io/main/portrait.jpg'}else{this.hidden=true}" src="./portrait.jpg?v=2.5"><div class="portrait-placeholder" id="portraitPlaceholder"><b>AZ.</b><span class="mono">PORTRAIT PENDING</span><span class="ar" lang="ar">الصورة الشخصية قريبًا</span></div></div><div class="focus" aria-hidden="true"></div><div class="portrait-tag mono"><span class="dot"></span> LIVE TIMECODE <span id="timecode">00:00:00:00</span><span class="ar" lang="ar">كود زمني حي · 25 إطارًا/ث</span></div></div><figure id="heroMotion" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture></video><video muted playsinline loop preload="none" disablepictureinpicture></video></figure><button id="heroMotionToggle" type="button" aria-label="Pause background motion / إيقاف حركة الخلفية" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="mono">MOTION</span></button></div>
 <div class="livebar" aria-label="World clocks and session duration"><div class="clock"><div class="label">EGYPT / CAIRO</div><time id="cairo">--:--:--</time><span class="ar" lang="ar">مصر · القاهرة</span></div><div class="clock"><div class="label">KSA / RIYADH</div><time id="riyadh">--:--:--</time><span class="ar" lang="ar">السعودية · الرياض</span></div><div class="clock"><div class="label">GMT / UTC+0</div><time id="gmt">--:--:--</time><span class="ar" lang="ar">توقيت جرينتش</span></div><div class="clock session"><div class="label">SESSION / ELAPSED</div><time id="session">00:00:00</time><span class="ar" lang="ar">مدة الزيارة</span></div></div>
 <div class="stats"><div class="stat"><strong id="years">8+</strong><span class="mono">Years of experience</span><span class="ar" lang="ar">سنوات الخبرة</span></div><div class="stat"><strong id="completed">600+</strong><span class="mono">Completed projects</span><span class="ar" lang="ar">مشروع مكتمل</span></div><div class="stat"><strong id="visits">—</strong><span class="mono">Site visits</span><span class="ar" id="visitsAr" lang="ar">في انتظار بيانات العداد</span></div></div></section>
 <section class="reveal" aria-label="Showreel"><div class="reel"><img id="reelPoster" alt="" hidden><div class="reelhead mono"><span><span class="dot"></span> MASTER / SHOWREEL</span><span>AZ — 01</span></div><div class="reelcenter"><button class="play" id="reelPlay" aria-label="Play showreel / تشغيل الفيديو">▶</button><div class="reelword">SHOWREEL<span class="ar" lang="ar">مختارات من أعمالي</span><span id="reelStatus" class="mono muted" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.08em">VIDEO COMING SOON / قريبًا</span></div></div><div class="reelfoot mono"><span>PICTURE / SOUND / MOTION</span><span>25 FPS</span></div></div><div class="timeline" id="timeline" aria-hidden="true"></div></section>
@@ -575,6 +590,62 @@ const expected=Array.isArray(backup.projects)?backup.projects:[],received=Array.
 const manifestOK=Array.isArray(external.projects)&&external.projects.every(p=>p&&typeof p.video==='string'&&typeof p.category==='string');
 const projects=manifestOK?received:expected;c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{const u=new URL(value,location.href);return allowed.includes(u.protocol)?u.href:''}catch{return ''}}
+
+/* Background playback is independent from the gallery player and analytics. */
+(function initHeroMotion(){
+ const host=$('#heroMotion'),toggle=$('#heroMotionToggle'),grid=$('.hero-grid');if(!host||!toggle||!grid)return;
+ const vids=[...host.querySelectorAll('video')],pool=[...new Set(projects.map(p=>safe(p.video)).filter(u=>{try{return new URL(u).origin===location.origin}catch{return false}}))];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(!pool.length||vids.length!==2)return;
+ let manualPause=false,visible=false,controller=null,last='',bag=[];
+ const dialogs=[...document.querySelectorAll('dialog')];
+ function allowed(){return !reduce.matches&&!connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType)}
+ function next(){if(!bag.length){bag=[...pool];for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag.length>1&&bag[0]===last)[bag[0],bag[1]]=[bag[1],bag[0]]}last=bag.shift();return last}
+ function clear(v){v.pause();v.classList.remove('is-visible');v.removeAttribute('src');v.load()}
+ function stop(){if(controller){controller.abort();controller=null}host.classList.remove('is-active');vids.forEach(clear)}
+ function wait(ms,signal){return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('stopped'));return}const id=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve()},ms);function abort(){clearTimeout(id);reject(Error('stopped'))}signal.addEventListener('abort',abort,{once:true})})}
+ function ready(v,condition,signal,timeout=10000){return new Promise((resolve,reject)=>{if(signal.aborted){reject(Error('stopped'));return}if(condition()){resolve();return}const events=['loadedmetadata','loadeddata','canplay','seeked','playing','timeupdate'];const t=setTimeout(()=>finish(Error('slow media')),timeout);function finish(err){clearTimeout(t);events.forEach(e=>v.removeEventListener(e,check));v.removeEventListener('error',failed);signal.removeEventListener('abort',aborted);err?reject(err):resolve()}function check(){if(condition())finish()}function failed(){finish(Error('media failed'))}function aborted(){finish(Error('stopped'))}events.forEach(e=>v.addEventListener(e,check));v.addEventListener('error',failed,{once:true});signal.addEventListener('abort',aborted,{once:true});check()})}
+ async function prepare(v,signal){
+  clear(v);v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.src=next();v.load();
+  await ready(v,()=>v.readyState>=1,signal);
+  const duration=v.duration;if(Number.isFinite(duration)&&duration>5){v.currentTime=Math.max(0,Math.min(duration-3.5,duration*(.12+Math.random()*.60)))}
+  await ready(v,()=>!v.seeking&&v.readyState>=2,signal);
+  if(signal.aborted)throw Error('stopped');
+ }
+ async function run(signal){
+  let active=null,slot=0,failures=0;
+  while(!signal.aborted){
+   const incoming=vids[slot];
+   try{
+    const prepared=prepare(incoming,signal);if(active){
+     // Catch early loading errors while the outgoing shot completes its hold.
+     const result=prepared.then(()=>true,()=>false);
+     await wait(3000,signal);active.pause();if(!await result)throw Error('next clip unavailable');
+    }else await prepared;
+    if(signal.aborted)return;
+    await incoming.play();if(signal.aborted)return;
+    host.classList.add('is-active');incoming.classList.add('is-visible');
+    if(active){active.classList.remove('is-visible');await wait(650,signal);clear(active)}
+    active=incoming;slot=1-slot;failures=0;
+   }catch(err){
+    if(signal.aborted)return;clear(incoming);failures++;
+    if(failures>=4){host.classList.remove('is-active');vids.forEach(clear);return}
+    await wait(1100,signal).catch(()=>{});
+   }
+  }
+ }
+ function sync(){toggle.hidden=!allowed();toggle.setAttribute('aria-pressed',String(manualPause));toggle.firstElementChild.textContent=manualPause?'▶':'Ⅱ';toggle.setAttribute('aria-label',manualPause?'Resume background motion / تشغيل حركة الخلفية':'Pause background motion / إيقاف حركة الخلفية');
+ const should=allowed()&&!manualPause&&visible&&!document.hidden&&window.AZ_WELCOME_ENTERED&&!dialogs.some(d=>d.open);
+ if(!should){if(controller)stop();return}if(!controller){const c=new AbortController();controller=c;run(c.signal).catch(()=>{}).finally(()=>{if(controller===c){controller=null;host.classList.remove('is-active');vids.forEach(clear)}})}
+ }
+ toggle.addEventListener('click',()=>{manualPause=!manualPause;sync()});
+ function measure(){const r=grid.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;sync()}
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync()},{threshold:0});io.observe(grid)}else window.addEventListener('scroll',measure,{passive:true});
+ const observer=new MutationObserver(sync);dialogs.forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}));
+ document.addEventListener('az:entered',sync);document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',measure);
+ reduce.addEventListener?.('change',sync);connection?.addEventListener?.('change',sync);measure();
+})();
+
 function poster(img,src,done){const u=safe(src);if(!u)return;img.onload=()=>{img.hidden=false;done?.()};img.onerror=()=>{img.hidden=true};img.src=u}
 if(c.portrait&&c.portrait!=='portrait.jpg')poster($('#portrait'),c.portrait,()=>$('#portraitPlaceholder').hidden=true);poster($('#reelPoster'),c.showreel?.poster);
 if(c.showreel?.video)$('#reelStatus').textContent='PRESS PLAY / اضغط للتشغيل';$('#years').textContent=c.years||'8+';$('#completed').textContent=c.completed||'600+';
@@ -602,7 +673,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id)
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.0';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.1';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
