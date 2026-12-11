@@ -279,8 +279,14 @@
 <span id="az-bot-grip" aria-hidden="true">›</span><span id="az-bot-reaction" aria-hidden="true"></span>
 </aside>
 <script>window.AZ_CONTENT_BACKUP={"portrait":"portrait.jpg","years":"8+","completed":"600+","available":true,"updated":"2026-12-11","showreel":{"video":"","poster":""},"contact":{"email":"","whatsapp":"https://wa.me/201011045672?text=Hi%20Ahmed!%20I%20would%20like%20to%20discuss%20a%20video%20project.","instagram":"","behance":"","linkedin":"","cv":""},"analytics":{"measurementId":"","publicCountUrl":""},"clients":[],"reviews":[],"projects":[{"category":"food","title":"Al Gamal — Coffee Commercial","ar":"إعلان مشروبات","client":"Al Gamal Rukn El Nile — Egypt (الجمل ركن النيل - مصر)","role":"Videography & Video Editing","roleAr":"تصوير ومونتاج","video":"food-01.mp4","poster":"food-01.jpg","aspect":"9/16","featured":true},{"category":"real-estate","title":"The Camp Academy — Location Showcase","ar":"فيديو توضيحي لموقع أكاديمية ذا كامب","client":"The Camp Academy — Kuwait (أكاديمية ذا كامب - الكويت)","role":"Video Editing & Motion Graphics","roleAr":"مونتاج وموشن جرافيك","video":"real-estate-01.mp4","poster":"real-estate-01.jpg","featured":true}]};</script>
-<script src="content.js?v=4.1-20261211"></script>
+
 <script>
+(function(){
+'use strict';
+let started=false,timeout;
+function boot(){
+ if(started)return;started=true;clearTimeout(timeout);
+ 
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
 const ar=t=>{const n=el('span','ar',t);n.lang='ar';return n};
@@ -288,8 +294,8 @@ const backup=window.AZ_CONTENT_BACKUP||{},external=window.AZ_CONTENT||{};
 const c={...backup,...external};
 // The embedded publication snapshot repairs a missing or older cached manifest.
 const expected=Array.isArray(backup.projects)?backup.projects:[],received=Array.isArray(external.projects)?external.projects:[];
-const byVideo=new Map(expected.map(p=>[p.video,p]));for(const p of received)if(p&&p.video)byVideo.set(p.video,p);
-const projects=[...byVideo.values()];c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const manifestOK=Array.isArray(external.projects)&&external.projects.every(p=>p&&typeof p.video==='string'&&typeof p.category==='string');
+const projects=manifestOK?received:expected;c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{const u=new URL(value,location.href);return allowed.includes(u.protocol)?u.href:''}catch{return ''}}
 function poster(img,src,done){const u=safe(src);if(!u)return;img.onload=()=>{img.hidden=false;done?.()};img.onerror=()=>{img.hidden=true};img.src=u}
 if(c.portrait&&c.portrait!=='portrait.jpg')poster($('#portrait'),c.portrait,()=>$('#portraitPlaceholder').hidden=true);poster($('#reelPoster'),c.showreel?.poster);
@@ -318,7 +324,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id)
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.1';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.2';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
@@ -349,7 +355,7 @@ cats.forEach(([id,en,arab],i)=>{
 });
 allButton.onclick=()=>openGallery('all',allButton);
 const requestedCategory=new URLSearchParams(location.search).get('category');
-if(labels.has(requestedCategory))window.addEventListener('load',()=>openGallery(requestedCategory,buttons.get(requestedCategory)||buttons.get('commercial')||allButton),{once:true});
+if(labels.has(requestedCategory))setTimeout(()=>openGallery(requestedCategory,buttons.get(requestedCategory)||buttons.get('commercial')||allButton),0);
 const clients=Array.isArray(c.clients)?c.clients:[];if(!clients.length)$('#clientGrid').append(empty('Client list coming soon.','قائمة العملاء قريبًا.'));else clients.forEach(x=>{const n=el('div','client',x.name||'');if(x.logo){const im=el('img');im.alt=x.name||'Client';im.hidden=true;poster(im,x.logo,()=>{n.replaceChildren(im)});}$('#clientGrid').append(n)});
 const reviews=Array.isArray(c.reviews)?c.reviews:[];const rt=$('#reviewsTrack');const rw=$('#reviewsWindow');function review(x){const n=el('article','review');const p=el('p','',x.en||'');if(x.ar)p.append(ar(x.ar));n.append(el('div','quote','“'),p,el('strong','',x.name||''),el('small','',x.company||''));return n}
 if(!reviews.length){rw.replaceChildren(empty('Client testimonials coming soon.','آراء العملاء قريبًا.'))}else{const group=el('div');group.style.cssText='display:flex;gap:12px;padding-right:12px;flex:none';reviews.forEach(x=>group.append(review(x)));rt.style.gap='0';rt.append(group);if(reviews.length>1&&!reduced){function reviewLayout(){const canScroll=group.scrollWidth>rw.clientWidth;if(canScroll&&!rt.classList.contains('moving')){const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');rt.append(clone);rt.classList.add('moving');rt.style.setProperty('--duration',Math.max(24,reviews.length*7)+'s');$('#pauseReviews').hidden=false}else if(!canScroll&&rt.classList.contains('moving')){rt.lastElementChild.remove();rt.classList.remove('moving');$('#pauseReviews').hidden=true}}requestAnimationFrame(reviewLayout);window.addEventListener('resize',reviewLayout);$('#pauseReviews').onclick=()=>{const paused=rw.classList.toggle('paused');$('#pauseReviews').setAttribute('aria-pressed',String(paused));$('#pauseReviews').replaceChildren(document.createTextNode(paused?'Resume':'Pause'),ar(paused?'استئناف الحركة':'إيقاف الحركة'))}}else rw.style.overflowX='auto'}
@@ -368,11 +374,8 @@ const endpoint=safe(c.analytics?.publicCountUrl,['https:']);if(endpoint)fetch(en
 const ga=c.analytics?.measurementId;if(/^G-[A-Z0-9]+$/.test(ga||'')){const banner=el('div','empty','Optional anonymous usage analytics / إحصائيات اختيارية');banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:40;background:#241820;margin:0;padding:12px';const yes=el('button','filter','Accept / قبول'),no=el('button','filter','Decline / رفض');banner.append(document.createElement('br'),yes,no);let choice;try{choice=localStorage.getItem('az-analytics')}catch{}function enable(){window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments)}gtag('js',new Date());gtag('config',ga);const s=el('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga);document.head.append(s)}function saveChoice(v){try{localStorage.setItem('az-analytics',v)}catch{}banner.remove();if(v==='yes')enable()}yes.onclick=()=>saveChoice('yes');no.onclick=()=>saveChoice('no');if(choice==='yes')enable();else if(choice!=='no')document.body.append(banner)}
 function scrollProgress(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'}window.addEventListener('scroll',scrollProgress,{passive:true});window.addEventListener('resize',scrollProgress);scrollProgress();
 if(!reduced){const intro=el('div','intro');intro.setAttribute('aria-hidden','true');const mark=el('b','','AZ');mark.append(el('span','','.'));intro.append(mark);try{if(!sessionStorage.getItem('az-intro')){document.body.append(intro);sessionStorage.setItem('az-intro','1');setTimeout(()=>intro.remove(),1200)}}catch{}if('IntersectionObserver'in window){document.body.classList.add('js-motion');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:0.06});document.querySelectorAll('.reveal').forEach(x=>io.observe(x))}}
-</script>
 
-
-
-<script>
+ 
 (function(){
 'use strict';
 const get=id=>document.getElementById(id),bot=get('az-bot'),msg=get('az-bot-message'),link=get('az-bot-link'),en=get('az-bot-en'),ar=get('az-bot-ar'),player=get('player'),eye=get('az-bot-eye'),mouth=get('az-bot-mouth'),brows=get('az-bot-brows');
@@ -575,9 +578,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMotion
 if(player)new MutationObserver(()=>{bot.style.visibility=player.open?'hidden':'';if(player.open){stopMotion();clearTimeout(reactionTimer);reactionTimer=0;clearTimeout(hideTimer);msg.hidden=true;if(!quiet){bot.classList.remove('az-wake');face('neutral')}}else{if(!shown)reveal();if(peeking)putPeek(peekSide);lastY=yPos();lastStage=stage();input()}}).observe(player,{attributes:true,attributeFilter:['open']});
 showTimer=setTimeout(reveal,1800);if(yPos()>=60)reveal();
 })();
-</script>
 
-<script>
+ 
 (function(){
 'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -619,6 +621,14 @@ document.addEventListener('click',event=>{
 },{capture:true});
 document.addEventListener('change',event=>{if(event.target instanceof Element&&event.target.matches('select,input[type="checkbox"],input[type="radio"]'))pulse(event.target)});
 window.addEventListener('scroll',refresh,{passive:true,capture:true});window.addEventListener('resize',refresh,{passive:true});
+})();
+
+}
+const manifest=document.createElement('script');
+manifest.src='./content.js?refresh='+Date.now();
+manifest.onload=boot;manifest.onerror=boot;
+timeout=setTimeout(()=>{manifest.remove();boot()},8000);
+document.head.append(manifest);
 })();
 </script>
 </body></html>
