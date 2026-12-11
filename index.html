@@ -13,7 +13,7 @@
 
 /* AZ Bot — accessible floating contact mascot */
 #az-bot[hidden],#az-bot-message[hidden]{display:none!important}
-#az-bot{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:flex-end;gap:10px;max-width:calc(100vw - 32px);animation:azBotIn .45s ease both}
+#az-bot{position:fixed;right:16px;bottom:16px;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;align-items:flex-end;gap:10px;max-width:calc(100vw - 32px);animation:azBotIn .45s ease both}
 #az-bot-message{position:relative;max-width:260px;min-width:0;padding:15px 30px 14px 14px;border:1px solid #754052;border-radius:16px 16px 4px 16px;background:#251820f5;box-shadow:0 8px 30px #0006;font-size:13px;line-height:1.5}
 #az-bot-message strong{display:block;color:#f7f0f2;font-size:13px}
 #az-bot-message .ar{text-align:right;font-size:12px;margin-top:5px;color:#d7b9c4}
@@ -66,7 +66,7 @@
     </svg>
   </a>
 </aside>
-<script src="content.js?v=2.1"></script>
+<script src="content.js?v=2.2"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -115,8 +115,12 @@ if(!reduced){const intro=el('div','intro');intro.setAttribute('aria-hidden','tru
   let dismissed=false;try{dismissed=sessionStorage.getItem('az-bot-dismissed')==='1'}catch{}
   msg.hidden=dismissed;
   document.getElementById('az-bot-close').addEventListener('click',()=>{msg.hidden=true;try{sessionStorage.setItem('az-bot-dismissed','1')}catch{}link.focus({preventScroll:true})});
-  function show(){if(window.scrollY>=Math.min(240,window.innerHeight*.35)){bot.hidden=false;window.removeEventListener('scroll',show)}}
-  window.addEventListener('scroll',show,{passive:true});show();
+  // Show on the first meaningful scroll, or after a short delay on touch/embedded browsers.
+  let shown=false;
+  function reveal(){if(shown)return;shown=true;bot.removeAttribute('hidden');window.removeEventListener('scroll',show,true);clearTimeout(fallback)}
+  function show(){const y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);if(y>=60)reveal()}
+  const fallback=window.setTimeout(reveal,3500);
+  window.addEventListener('scroll',show,{passive:true,capture:true});show();
 })();
 </script>
 </body></html>
