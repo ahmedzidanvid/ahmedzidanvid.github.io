@@ -421,7 +421,7 @@ window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
  window.AZ_FLUSH_TRACK=function(){if(typeof window.goatcounter?.count!=='function')return;for(const item of queue.splice(0)){try{window.goatcounter.count(item)}catch{}}};
  document.addEventListener('az:category-selected',e=>{const id=e.detail?.id;window.AZ_TRACK('category-'+id,'Gallery: '+id)});
  document.addEventListener('az:entered',()=>window.AZ_TRACK('enter-portfolio','Enter portfolio'));
- document.addEventListener('click',e=>{const el=e.target instanceof Element?e.target:null;const theme=el?.closest('.az-theme-choice');if(theme)window.AZ_TRACK('theme-'+theme.dataset.theme,'Theme: '+theme.dataset.theme);const a=el?.closest('a[href]');if(a){try{if(a.dataset.azSocial&&a.dataset.azPlacement){window.AZ_TRACK('social-'+a.dataset.azSocial+'-'+a.dataset.azPlacement,'Social: '+a.dataset.azSocial+' / '+a.dataset.azPlacement)}else if(new URL(a.href).hostname==='wa.me')window.AZ_TRACK('whatsapp-contact','WhatsApp: contact')}catch{}}},{capture:true});
+ document.addEventListener('click',e=>{const el=e.target instanceof Element?e.target:null;const theme=el?.closest('.az-theme-choice');if(theme)window.AZ_TRACK('theme-'+theme.dataset.theme,'Theme: '+theme.dataset.theme);const a=el?.closest('a[href]');if(a){try{if(a.dataset.azSocial==='whatsapp'){window.AZ_TRACK('whatsapp-contact','WhatsApp: '+a.dataset.azPlacement)}else if(a.dataset.azSocial&&a.dataset.azPlacement){window.AZ_TRACK('social-'+a.dataset.azSocial+'-'+a.dataset.azPlacement,'Social: '+a.dataset.azSocial+' / '+a.dataset.azPlacement)}else if(new URL(a.href).hostname==='wa.me')window.AZ_TRACK('whatsapp-contact','WhatsApp: contact')}catch{}}},{capture:true});
 })();
 </script>
 <script data-goatcounter="https://ahmedzidanvid.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="window.AZ_FLUSH_TRACK()"></script>
@@ -598,7 +598,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id)
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.8';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.9';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
@@ -644,13 +644,14 @@ $('#reelPlay').onclick=()=>openVideo({...c.showreel,title:'Showreel',ar:'مخت�
 const mediaPaths=[c.showreel?.video,...projects.map(p=>p.video)].filter(Boolean);const localOnly=mediaPaths.length>0&&mediaPaths.every(p=>{try{return new URL(p,location.href).origin===location.origin&&location.protocol!=='file:'}catch{return false}});
 v.addEventListener('playing',()=>{if(!current||trackedPlayback)return;trackedPlayback=true;let key='showreel';try{const u=new URL(current.video,location.href);key=u.pathname.split('/').pop().replace(/\.[a-z0-9]+$/i,'').toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,70)||'showreel'}catch{}window.AZ_TRACK?.('video-play-'+key,'Video: '+(current.title||'Showreel'))});
 if(localOnly&&!reduced)v.addEventListener('playing',()=>{try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx){audioCtx=new AC();analyser=audioCtx.createAnalyser();analyser.fftSize=128;source=audioCtx.createMediaElementSource(v);source.connect(analyser);analyser.connect(audioCtx.destination)}audioCtx.resume().catch(()=>{});meter.hidden=false;const data=new Uint8Array(analyser.frequencyBinCount);cancelAnimationFrame(raf);function draw(){if(v.paused||!d.open){hideMeter();return}analyser.getByteFrequencyData(data);Array.from(meter.children).forEach((bar,i)=>bar.style.height=Math.max(2,data[i*2]/255*25)+'px');raf=requestAnimationFrame(draw)}draw()}catch{hideMeter()}});v.addEventListener('pause',hideMeter);
-const contact=c.contact||{};[['Email','البريد الإلكتروني',contact.email?'mailto:'+contact.email:''],['WhatsApp','واتساب',contact.whatsapp],['Behance','بيهانس',contact.behance],['LinkedIn','لينكد إن',contact.linkedin],['Download CV','تحميل السيرة الذاتية',contact.cv]].forEach(([label,arab,href])=>{const u=safe(href,['https:','http:','mailto:','file:']);if(!u)return;const a=el('a','btn',label+' ↗');a.append(ar(arab));a.href=u;if(!u.startsWith('mailto:')){a.target='_blank';a.rel='noopener noreferrer'}$('#contactLinks').append(a);$('#contactPending').hidden=true});
+const contact=c.contact||{};[['Email','البريد الإلكتروني',contact.email?'mailto:'+contact.email:''],['Behance','بيهانس',contact.behance],['LinkedIn','لينكد إن',contact.linkedin],['Download CV','تحميل السيرة الذاتية',contact.cv]].forEach(([label,arab,href])=>{const u=safe(href,['https:','http:','mailto:','file:']);if(!u)return;const a=el('a','btn',label+' ↗');a.append(ar(arab));a.href=u;if(!u.startsWith('mailto:')){a.target='_blank';a.rel='noopener noreferrer'}$('#contactLinks').append(a);$('#contactPending').hidden=true});
 
-const socialProfiles=[['instagram','Instagram','إنستجرام',contact.instagram],['facebook','Facebook','فيسبوك',contact.facebook]];
+const socialProfiles=[['whatsapp','WhatsApp','واتساب',contact.whatsapp],['instagram','Instagram','إنستجرام',contact.instagram],['facebook','Facebook','فيسبوك',contact.facebook]];
 function socialIcon(kind){
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
  function shape(tag,attrs){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);svg.append(node)}
  if(kind==='instagram'){svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');shape('rect',{x:3,y:3,width:18,height:18,rx:5});shape('circle',{cx:12,cy:12,r:4});shape('circle',{cx:17.6,cy:6.6,r:1,fill:'currentColor',stroke:'none'})}
+ else if(kind==='whatsapp'){svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linejoin','round');shape('path',{d:'M20.8 11.7a8.8 8.8 0 0 1-13.1 7.7L3 20.8l1.4-4.6a8.8 8.8 0 1 1 16.4-4.5Z'});shape('path',{fill:'currentColor',stroke:'none',d:'M8.5 6.9c-.5 0-1.4.6-1.4 2 0 1.6 1.4 3.7 3.1 5.2 1.6 1.4 3.7 2.4 5 2.1 1-.2 1.7-1.3 1.7-1.8 0-.3-.3-.5-.7-.7l-1.9-.9c-.4-.2-.6-.1-.8.2l-.8.9c-.2.2-.4.2-.8 0-1.3-.6-2.6-1.8-3.1-2.8-.2-.4-.2-.5 0-.7l.7-.8c.2-.2.2-.5.1-.8l-.8-1.9c-.2-.4-.3-.5-.7-.5Z'})}
  else{svg.setAttribute('fill','currentColor');shape('path',{d:'M14 21v-8h2.8l.4-3H14V8.1c0-.9.3-1.6 1.6-1.6H17V3.8c-.3 0-1.3-.2-2.5-.2-2.6 0-4.4 1.6-4.4 4.5V10H7v3h3.1v8z'})}
  return svg
 }
