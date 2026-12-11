@@ -30,6 +30,27 @@
 @keyframes azBotLens{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
 @media(max-width:400px){#az-bot{gap:7px}#az-bot-message{max-width:215px}#az-bot-link{width:57px;height:57px}#az-bot-link svg{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){#az-bot,#az-bot-link,#az-bot-eye,#az-bot-lens{animation:none!important}}
+
+/* AZ 2.6 — subtle neon accents + interactive guide */
+.progress{box-shadow:0 0 8px #ec6b9a90}
+.mark b,.hero h1 span{ text-shadow:0 0 24px #ce427d35 }
+.portrait{box-shadow:0 0 25px #c8457b38,inset 0 0 18px #c8457b20}
+.portrait-wrap:after{filter:drop-shadow(0 0 5px #eb79a6a0)}
+.btn.primary{box-shadow:0 0 20px #cf44742a}
+.btn.primary:hover,.category:hover,.category[aria-pressed=true]{box-shadow:0 0 20px #d34d8030}
+.reel .play{box-shadow:0 0 22px #e46b993d}
+#az-bot-message{background:linear-gradient(145deg,#30202cf7,#1b141cf7);border-color:#a54b70;box-shadow:0 6px 28px #0009,0 0 18px #d94b7e35}
+#az-bot-message .az-bot-name{display:block;color:#ee8daf;font:9px var(--mono);letter-spacing:.12em;margin-bottom:7px}
+#az-bot-message a#az-bot-guide{display:inline-flex;flex-direction:column;align-items:flex-start;padding:5px 8px;border:1px solid #a94c70;border-radius:6px;background:#76344e44;min-height:38px}
+#az-bot-message a#az-bot-guide .ar{margin:0;font-size:11px}
+#az-bot-message a#az-bot-chat{font-size:11px}
+#az-bot-link{box-shadow:0 4px 24px #0009,0 0 18px #e2548b60;border-color:#e079a0}
+#az-bot.az-speaking #az-bot-message{animation:azSpeech .28s ease both}
+#az-bot.az-catching #az-bot-link{animation:azCatch .75s cubic-bezier(.2,.75,.3,1.15) both}
+@keyframes azSpeech{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes azCatch{0%{transform:translate(12px,-95px) rotate(-16deg)}65%{transform:translate(-5px,7px) rotate(10deg)}85%{transform:translateY(-4px) rotate(-4deg)}100%{transform:translate(0) rotate(0)}}
+@media(max-width:420px){#az-bot-message{max-width:min(232px,calc(100vw - 105px));padding:12px 28px 12px 12px}}
+@media(prefers-reduced-motion:reduce){#az-bot.az-speaking #az-bot-message,#az-bot.az-catching #az-bot-link{animation:none!important}}
 </style></head>
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
@@ -50,8 +71,9 @@
 <aside id="az-bot" aria-label="Project contact / التواصل بشأن المشاريع" hidden>
   <div id="az-bot-message">
     <button id="az-bot-close" type="button" aria-label="Dismiss greeting / إغلاق الترحيب">×</button>
-    <strong>Hey! Need help with your next project?</strong>
-    <span class="ar" lang="ar" dir="rtl">أهلًا! محتاج مساعدة في مشروعك الجاي؟</span>
+    <span class="az-bot-name">AZ BOT / YOUR CREATIVE GUIDE</span><strong id="az-bot-en" aria-live="polite">Hey! Need help with your next project?</strong>
+    <span id="az-bot-ar" class="ar" lang="ar" dir="rtl">أهلًا! محتاج مساعدة في مشروعك الجاي؟</span>
+    <a id="az-bot-guide" href="#work"><b>Explore projects ↓</b><span class="ar" lang="ar">استكشف الأعمال</span></a>
     <a id="az-bot-chat" href="#contact">Chat on WhatsApp ↗ <span class="ar" lang="ar">تواصل على واتساب</span></a>
   </div>
   <a id="az-bot-link" href="#contact" aria-label="Chat with Ahmed on WhatsApp / تواصل مع أحمد على واتساب">
@@ -66,7 +88,7 @@
     </svg>
   </a>
 </aside>
-<script src="content.js?v=2.5"></script>
+<script src="content.js?v=2.6"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -105,22 +127,57 @@ const ga=c.analytics?.measurementId;if(/^G-[A-Z0-9]+$/.test(ga||'')){const banne
 function scrollProgress(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'}window.addEventListener('scroll',scrollProgress,{passive:true});window.addEventListener('resize',scrollProgress);scrollProgress();
 if(!reduced){const intro=el('div','intro');intro.setAttribute('aria-hidden','true');const mark=el('b','','AZ');mark.append(el('span','','.'));intro.append(mark);try{if(!sessionStorage.getItem('az-intro')){document.body.append(intro);sessionStorage.setItem('az-intro','1');setTimeout(()=>intro.remove(),1200)}}catch{}if('IntersectionObserver'in window){document.body.classList.add('js-motion');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:0.06});document.querySelectorAll('.reveal').forEach(x=>io.observe(x))}}
 </script>
+
 <script>
 (function(){
   'use strict';
-  const bot=document.getElementById('az-bot'), msg=document.getElementById('az-bot-message'), link=document.getElementById('az-bot-link'), chat=document.getElementById('az-bot-chat');
+  const get=id=>document.getElementById(id), bot=get('az-bot'), msg=get('az-bot-message'), link=get('az-bot-link'), chat=get('az-bot-chat'), guide=get('az-bot-guide'), en=get('az-bot-en'), ar=get('az-bot-ar'), player=get('player');
+  if(!bot||!msg||!link||!chat||!guide||!en||!ar)return;
   let url;
-  try{url=new URL(window.AZ_CONTENT?.contact?.whatsapp||'');if(url.protocol!=='https:'||url.hostname!=='wa.me')return}catch{return}
+  try{url=new URL(window.AZ_CONTENT?.contact?.whatsapp||'');if(url.protocol!=='https:'||url.hostname!=='wa.me')throw Error()}catch{url=new URL('https://wa.me/201011045672?text=Hi%20Ahmed!%20I%20would%20like%20to%20discuss%20a%20video%20project.')}
   for(const a of [link,chat]){a.href=url.href;a.target='_blank';a.rel='noopener noreferrer'}
+  const work=get('work'), reviews=get('reviews'), contact=get('contact');
+  const scripts={
+    welcome:[
+      ["Hey! I’m AZ Bot. Scroll down and discover Ahmed’s work!","أهلًا! أنا AZ Bot. انزل تحت واكتشف أعمال أحمد!"],
+      ["Welcome to Ahmed’s portfolio! Let me show you around.","نورت بورتفليو أحمد! تعالى أفرّجك على الموقع."],
+      ["Ready for a little creative inspiration? Let’s explore!","جاهز لجرعة إلهام؟ يلا نتفرج على الأعمال!"]
+    ],
+    work:[
+      ["Here’s the good stuff. Explore the projects by category!","وصلنا للشغل! اختار المجال اللي يهمك وشوف المشاريع."],
+      ["Pick a category and see what Ahmed creates.","اختار تصنيف وشوف أحمد بيقدم إيه."]
+    ],
+    idle:[
+      ["Not in the mood for videos? Visit the client stories section.","مش حابب تتفرج على فيديوهات؟ انزل شوف قسم آراء العملاء."],
+      ["Prefer to hear from clients? Client stories are further down.","حابب تعرف تجارب العملاء؟ هتلاقي قسم الآراء تحت."]
+    ],
+    catchup:[
+      ["Caught up with you! Want to discuss your project? I’m one tap away.","لحقتك! لو حابب نتكلم عن مشروعك، الواتساب على بُعد ضغطة."],
+      ["There you are! Need a hand with your next video? Let’s chat.","أهو لحقتك! محتاج مساعدة في الفيديو الجاي؟ كلمني على واتساب."]
+    ],
+    reviews:[
+      ["You made it to client stories! Have something in mind? Let’s talk.","وصلنا لقسم آراء العملاء! عندك فكرة لمشروع؟ خلينا نتكلم."],
+      ["Still exploring? I’m here if you want to get in touch.","لسه بتتفرج؟ أنا موجود لو حابب تتواصل."]
+    ]
+  };
+  let visit=0;try{visit=(Number(localStorage.getItem('az-bot-visit'))||0)%300;localStorage.setItem('az-bot-visit',String(visit+1))}catch{visit=Math.floor(Math.random()*300)}
   let dismissed=false;try{dismissed=sessionStorage.getItem('az-bot-dismissed')==='1'}catch{}
-  msg.hidden=dismissed;
-  document.getElementById('az-bot-close').addEventListener('click',()=>{msg.hidden=true;try{sessionStorage.setItem('az-bot-dismissed','1')}catch{}link.focus({preventScroll:true})});
-  // Show on the first meaningful scroll, or after a short delay on touch/embedded browsers.
-  let shown=false;
-  function reveal(){if(shown)return;shown=true;bot.removeAttribute('hidden');window.removeEventListener('scroll',show,true);clearTimeout(fallback)}
-  function show(){const y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);if(y>=60)reveal()}
-  const fallback=window.setTimeout(reveal,3500);
-  window.addEventListener('scroll',show,{passive:true,capture:true});show();
+  let shown=false, idleSent=false, caught=false, lastStage='', lastTalk=0, lastInput=Date.now(), lastY=window.scrollY||0, idleY=0, idleTimer=0, hideTimer=0, motionTimer=0, scrollFrame=0, showTimer=0;
+  const stage=()=>{const line=innerHeight*.55;if(contact&&contact.getBoundingClientRect().top<=line)return 'contact';if(reviews&&reviews.getBoundingClientRect().top<=line)return 'reviews';if(work&&work.getBoundingClientRect().top<=line)return 'work';return 'welcome'};
+  function animate(cls){bot.classList.remove('az-speaking','az-catching');void bot.offsetWidth;bot.classList.add(cls);clearTimeout(motionTimer);motionTimer=setTimeout(()=>bot.classList.remove(cls),850)}
+  function setGuide(target){guide.hidden=!target;if(!target)return;guide.href=target;guide.querySelector('b').textContent=target==='#work'?'Explore projects ↓':'Client stories ↓';guide.querySelector('.ar').textContent=target==='#work'?'استكشف الأعمال':'آراء العملاء'}
+  function speak(kind,force=false){if(dismissed||document.hidden||player?.open||(!force&&Date.now()-lastTalk<4200))return false;const variants=scripts[kind], line=variants[visit%variants.length];en.textContent=line[0];ar.textContent=line[1];setGuide(kind==='welcome'?'#work':kind==='work'||kind==='idle'?'#reviews':null);msg.hidden=false;lastTalk=Date.now();animate(kind==='catchup'?'az-catching':'az-speaking');clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!msg.matches(':focus-within')&&!msg.matches(':hover'))msg.hidden=true},kind==='idle'?11000:10000);return true}
+  function armIdle(){clearTimeout(idleTimer);if(!shown||dismissed||idleSent||caught||document.hidden||player?.open||['reviews','contact'].includes(stage()))return;idleTimer=setTimeout(()=>{if(dismissed||document.hidden||player?.open||idleSent||caught||['reviews','contact'].includes(stage()))return;if(Date.now()-lastInput<4900){armIdle();return}if(speak('idle',true)){idleSent=true;idleY=window.scrollY||0}},Math.max(500,5000-(Date.now()-lastInput)))}
+  function reveal(){if(shown)return;shown=true;bot.hidden=false;clearTimeout(showTimer);lastInput=Date.now();lastStage=stage();if(!dismissed)speak(lastStage==='contact'?'catchup':lastStage,true);else msg.hidden=true;armIdle()}
+  function scroll(){const y=window.scrollY||document.documentElement.scrollTop||0;if(!shown&&y>=60){reveal();lastY=y;return}if(!shown)return;if(Math.abs(y-lastY)<3)return;lastInput=Date.now();lastY=y;const nowStage=stage();if(!dismissed&&!player?.open){if(!caught&&((idleSent&&y-idleY>90)||(nowStage==='contact'&&lastStage!=='contact')||(nowStage==='reviews'&&lastStage!=='reviews'&&lastStage!=='contact'))){caught=speak('catchup',true)||caught}else if(nowStage==='work'&&lastStage==='welcome'){speak('work')}}lastStage=nowStage;armIdle()}
+  function input(){lastInput=Date.now();armIdle()}
+  get('az-bot-close').addEventListener('click',()=>{dismissed=true;msg.hidden=true;clearTimeout(idleTimer);clearTimeout(hideTimer);try{sessionStorage.setItem('az-bot-dismissed','1')}catch{}link.focus({preventScroll:true})});
+  guide.addEventListener('click',()=>{msg.hidden=true;clearTimeout(hideTimer);input()});
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;scroll()})},{passive:true});
+  document.addEventListener('pointerdown',input,{passive:true});document.addEventListener('keydown',input);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(idleTimer);else input()});
+  if(player){const observe=new MutationObserver(()=>{bot.style.visibility=player.open?'hidden':'';if(player.open)clearTimeout(idleTimer);else input()});observe.observe(player,{attributes:true,attributeFilter:['open']})}
+  showTimer=setTimeout(reveal,3000);if((window.scrollY||0)>=60)reveal();
 })();
 </script>
 </body></html>
