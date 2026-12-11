@@ -278,12 +278,18 @@
   </button>
 <span id="az-bot-grip" aria-hidden="true">›</span><span id="az-bot-reaction" aria-hidden="true"></span>
 </aside>
-<script src="content.js?v=4.0"></script>
+<script>window.AZ_CONTENT_BACKUP={"portrait":"portrait.jpg","years":"8+","completed":"600+","available":true,"updated":"2026-12-11","showreel":{"video":"","poster":""},"contact":{"email":"","whatsapp":"https://wa.me/201011045672?text=Hi%20Ahmed!%20I%20would%20like%20to%20discuss%20a%20video%20project.","instagram":"","behance":"","linkedin":"","cv":""},"analytics":{"measurementId":"","publicCountUrl":""},"clients":[],"reviews":[],"projects":[{"category":"food","title":"Al Gamal — Coffee Commercial","ar":"إعلان مشروبات","client":"Al Gamal Rukn El Nile — Egypt (الجمل ركن النيل - مصر)","role":"Videography & Video Editing","roleAr":"تصوير ومونتاج","video":"food-01.mp4","poster":"food-01.jpg","aspect":"9/16","featured":true},{"category":"real-estate","title":"The Camp Academy — Location Showcase","ar":"فيديو توضيحي لموقع أكاديمية ذا كامب","client":"The Camp Academy — Kuwait (أكاديمية ذا كامب - الكويت)","role":"Video Editing & Motion Graphics","roleAr":"مونتاج وموشن جرافيك","video":"real-estate-01.mp4","poster":"real-estate-01.jpg","featured":true}]};</script>
+<script src="content.js?v=4.1-20261211"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
 const ar=t=>{const n=el('span','ar',t);n.lang='ar';return n};
-const c=window.AZ_CONTENT||{};const projects=Array.isArray(c.projects)?c.projects:[];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const backup=window.AZ_CONTENT_BACKUP||{},external=window.AZ_CONTENT||{};
+const c={...backup,...external};
+// The embedded publication snapshot repairs a missing or older cached manifest.
+const expected=Array.isArray(backup.projects)?backup.projects:[],received=Array.isArray(external.projects)?external.projects:[];
+const byVideo=new Map(expected.map(p=>[p.video,p]));for(const p of received)if(p&&p.video)byVideo.set(p.video,p);
+const projects=[...byVideo.values()];c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{const u=new URL(value,location.href);return allowed.includes(u.protocol)?u.href:''}catch{return ''}}
 function poster(img,src,done){const u=safe(src);if(!u)return;img.onload=()=>{img.hidden=false;done?.()};img.onerror=()=>{img.hidden=true};img.src=u}
 if(c.portrait&&c.portrait!=='portrait.jpg')poster($('#portrait'),c.portrait,()=>$('#portraitPlaceholder').hidden=true);poster($('#reelPoster'),c.showreel?.poster);
@@ -312,7 +318,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id)
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id);
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.1';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
@@ -342,6 +348,8 @@ cats.forEach(([id,en,arab],i)=>{
  const top=el('span','top');top.append(el('span','',String(i+1).padStart(2,'0')+' / '+countText(id)),el('span','folder-arrow','↗'));const label=el('div');label.append(el('strong','',en),ar(arab));b.append(top,label);b.onclick=()=>openGallery(id,b);$('#categories').append(b);buttons.set(id,b)
 });
 allButton.onclick=()=>openGallery('all',allButton);
+const requestedCategory=new URLSearchParams(location.search).get('category');
+if(labels.has(requestedCategory))window.addEventListener('load',()=>openGallery(requestedCategory,buttons.get(requestedCategory)||buttons.get('commercial')||allButton),{once:true});
 const clients=Array.isArray(c.clients)?c.clients:[];if(!clients.length)$('#clientGrid').append(empty('Client list coming soon.','قائمة العملاء قريبًا.'));else clients.forEach(x=>{const n=el('div','client',x.name||'');if(x.logo){const im=el('img');im.alt=x.name||'Client';im.hidden=true;poster(im,x.logo,()=>{n.replaceChildren(im)});}$('#clientGrid').append(n)});
 const reviews=Array.isArray(c.reviews)?c.reviews:[];const rt=$('#reviewsTrack');const rw=$('#reviewsWindow');function review(x){const n=el('article','review');const p=el('p','',x.en||'');if(x.ar)p.append(ar(x.ar));n.append(el('div','quote','“'),p,el('strong','',x.name||''),el('small','',x.company||''));return n}
 if(!reviews.length){rw.replaceChildren(empty('Client testimonials coming soon.','آراء العملاء قريبًا.'))}else{const group=el('div');group.style.cssText='display:flex;gap:12px;padding-right:12px;flex:none';reviews.forEach(x=>group.append(review(x)));rt.style.gap='0';rt.append(group);if(reviews.length>1&&!reduced){function reviewLayout(){const canScroll=group.scrollWidth>rw.clientWidth;if(canScroll&&!rt.classList.contains('moving')){const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');rt.append(clone);rt.classList.add('moving');rt.style.setProperty('--duration',Math.max(24,reviews.length*7)+'s');$('#pauseReviews').hidden=false}else if(!canScroll&&rt.classList.contains('moving')){rt.lastElementChild.remove();rt.classList.remove('moving');$('#pauseReviews').hidden=true}}requestAnimationFrame(reviewLayout);window.addEventListener('resize',reviewLayout);$('#pauseReviews').onclick=()=>{const paused=rw.classList.toggle('paused');$('#pauseReviews').setAttribute('aria-pressed',String(paused));$('#pauseReviews').replaceChildren(document.createTextNode(paused?'Resume':'Pause'),ar(paused?'استئناف الحركة':'إيقاف الحركة'))}}else rw.style.overflowX='auto'}
