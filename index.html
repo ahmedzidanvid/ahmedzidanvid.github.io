@@ -156,6 +156,20 @@
 @keyframes azStretch{0%,100%{transform:scale(1)}45%{transform:scale(.95,1.12)}}
 @keyframes azSway{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}65%{transform:rotate(-8deg)}}
 @media(prefers-reduced-motion:reduce){#az-bot.az-reacting #az-bot-link,#az-bot.az-reacting #az-bot-reaction{animation:none!important}#az-bot.az-reacting #az-bot-reaction{opacity:1}}
+
+/* AZ 3.3 — responsive neon interaction */
+:root{--az-neon:#f298b9;--az-neon-soft:#e65b9336}
+:where(.btn,.category,.filter,.thumb,.play,.close,.navlinks a){transition:background .25s ease,border-color .25s ease,box-shadow .4s ease,transform .25s ease,color .25s ease}
+.category[aria-pressed="true"],.filter[aria-pressed="true"]{box-shadow:0 0 12px #d95e9130,inset 0 0 10px #e65b9312}
+:where(.btn,.category,.filter,.thumb,.play,.close):focus-visible{outline-color:var(--az-neon);box-shadow:0 0 14px #ed83ac60}
+@media(hover:hover) and (pointer:fine){:where(.btn,.category,.filter,.thumb,.play,.close):hover{border-color:#e388ac;box-shadow:0 0 15px #e65b9340,inset 0 0 12px #e65b9310}.navlinks a:hover,.mark:hover{color:#f7b1cb;text-shadow:0 0 12px #e66b9e88}}
+:where(button,a[href],summary,[role="button"],[role="tab"]):not(:disabled):not([aria-disabled="true"]):active{outline:1px solid #f4a5c7;outline-offset:2px}
+.az-neon-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+.az-neon-pulse{position:fixed;pointer-events:none;box-sizing:border-box;border:1px solid #f4a5c7;box-shadow:0 0 7px #ff9fc5cc,0 0 22px #e4509290,inset 0 0 16px #f17fa42e;animation:azNeonPulse .95s cubic-bezier(.16,.65,.25,1) both}
+.az-neon-section{position:fixed;pointer-events:none;box-sizing:border-box;border:1px solid #ed85ad80;border-radius:8px;box-shadow:0 0 20px #e75c9636,inset 0 0 20px #e75c9618;animation:azNeonSection 1.25s ease-out both}
+@keyframes azNeonPulse{0%{opacity:.22;transform:scale(.99)}16%{opacity:1;transform:scale(1.015)}48%{opacity:.72;transform:scale(1.005)}100%{opacity:0;transform:scale(1)}}
+@keyframes azNeonSection{0%{opacity:0}25%{opacity:.75}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.az-neon-pulse,.az-neon-section{animation:none!important;opacity:.55;transform:none!important}}
 </style></head>
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
@@ -195,7 +209,7 @@
   </button>
 <span id="az-bot-grip" aria-hidden="true">›</span><span id="az-bot-reaction" aria-hidden="true"></span>
 </aside>
-<script src="content.js?v=3.2"></script>
+<script src="content.js?v=3.3"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -422,6 +436,51 @@ window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMotion();clearTimeout(reactionTimer);reactionTimer=0;clearTimeout(hideTimer);clearHold();msg.hidden=true;if(!quiet){bot.classList.remove('az-wake');face('neutral')}}else{if(!shown)reveal();if(peeking)putPeek(peekSide);lastY=yPos();lastStage=stage();input()}});
 if(player)new MutationObserver(()=>{bot.style.visibility=player.open?'hidden':'';if(player.open){stopMotion();clearTimeout(reactionTimer);reactionTimer=0;clearTimeout(hideTimer);msg.hidden=true;if(!quiet){bot.classList.remove('az-wake');face('neutral')}}else{if(!shown)reveal();if(peeking)putPeek(peekSide);lastY=yPos();lastStage=stage();input()}}).observe(player,{attributes:true,attributeFilter:['open']});
 showTimer=setTimeout(reveal,1800);if(yPos()>=60)reveal();
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const selector='button,a[href],summary,[role="button"],[role="tab"],[role="option"],input[type="checkbox"],input[type="radio"],select';
+const layer=document.createElement('div');layer.className='az-neon-layer';layer.setAttribute('aria-hidden','true');document.body.append(layer);
+let active=[],sectionTimer=0,raf=0;
+function align(){
+ raf=0;
+ for(const item of active){
+  if(!item.target.isConnected){item.node.remove();continue}
+  const r=item.target.getBoundingClientRect();
+  if(!r.width||!r.height||r.bottom<0||r.top>innerHeight){item.node.style.visibility='hidden';continue}
+  item.node.style.visibility='';item.node.style.left=(r.left-1)+'px';item.node.style.top=(r.top-1)+'px';item.node.style.width=(r.width+2)+'px';item.node.style.height=(r.height+2)+'px';
+ }
+ active=active.filter(item=>item.node.isConnected);
+}
+function refresh(){if(!raf)raf=requestAnimationFrame(align)}
+function pulse(target,section=false){
+ if(!target||!target.isConnected)return;
+ const r=target.getBoundingClientRect();if(!r.width||!r.height)return;
+ for(const item of active.filter(item=>item.target===target)){item.node.remove()}
+ active=active.filter(item=>item.node.isConnected);
+ while(active.length>=5){active.shift().node.remove()}
+ const node=document.createElement('span');node.className=section?'az-neon-section':'az-neon-pulse';
+ if(!section)node.style.borderRadius=getComputedStyle(target).borderRadius||'3px';
+ const host=target.closest('dialog[open]')||layer;host.append(node);
+ active.push({target,node});align();
+ setTimeout(()=>{node.remove();active=active.filter(item=>item.node!==node)},reduce.matches?250:section?1300:1000);
+}
+document.addEventListener('click',event=>{
+ if(!(event.target instanceof Element))return;
+ const target=event.target.closest(selector);
+ if(!target||target.matches(':disabled,[aria-disabled="true"]')||target.closest('#az-bot'))return;
+ pulse(target);
+ if(target.matches('a[href^="#"]')){
+  const id=target.getAttribute('href').slice(1);if(!id)return;
+  clearTimeout(sectionTimer);sectionTimer=setTimeout(()=>{const dest=document.getElementById(id);const head=dest?.querySelector('.sectionhead,h2');if(head&&head.getBoundingClientRect().top<innerHeight&&head.getBoundingClientRect().bottom>0)pulse(head,true)},reduce.matches?0:620);
+ }
+},{capture:true});
+document.addEventListener('change',event=>{if(event.target instanceof Element&&event.target.matches('select,input[type="checkbox"],input[type="radio"]'))pulse(event.target)});
+window.addEventListener('scroll',refresh,{passive:true,capture:true});window.addEventListener('resize',refresh,{passive:true});
 })();
 </script>
 </body></html>
