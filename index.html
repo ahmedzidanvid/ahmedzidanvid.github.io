@@ -170,6 +170,37 @@
 @keyframes azNeonPulse{0%{opacity:.22;transform:scale(.99)}16%{opacity:1;transform:scale(1.015)}48%{opacity:.72;transform:scale(1.005)}100%{opacity:0;transform:scale(1)}}
 @keyframes azNeonSection{0%{opacity:0}25%{opacity:.75}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.az-neon-pulse,.az-neon-section{animation:none!important;opacity:.55;transform:none!important}}
+
+/* AZ 3.7 — galleries nested inside their own category cards */
+#categories{align-items:start}
+.category-folder{min-width:0;align-self:start;border:1px solid transparent;transition:border-color .25s,background .25s,box-shadow .3s}
+.category-folder>.category{width:100%;min-height:150px}
+.category-folder.is-open{grid-column:1/-1;border-color:#a14c6c;background:linear-gradient(145deg,#251721,#171116);box-shadow:0 0 22px #d44c8030}
+.category-folder.is-open>.category{min-height:92px;gap:9px;border:0;border-bottom:1px solid #633247;transform:none;box-shadow:none}
+.category-folder.is-open>.category:before{opacity:.55}
+.folder-panel{padding:16px;min-width:0;animation:azFolderIn .38s cubic-bezier(.2,.7,.25,1) both}
+.folder-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--rose);font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.folder-meta .ar{font-size:11px}
+.folder-panel .gallery{grid-template-columns:repeat(auto-fill,minmax(145px,220px));gap:16px;justify-content:start;margin-top:12px}
+.folder-panel .thumb{aspect-ratio:9/16;border-radius:6px;background:#1a1218}
+.folder-panel .thumb img{object-fit:contain}
+.folder-panel .thumb:hover img{transform:scale(1.025)}
+.folder-panel .project{padding:7px;border:1px solid #3d2933;background:#1b141a;border-radius:7px}
+.folder-panel .project h3{font-size:15px;margin:9px 0 4px;overflow-wrap:anywhere}
+.folder-panel .project p{font-size:11px;overflow-wrap:anywhere}
+.folder-panel .empty{padding:19px;margin:0}
+.folder-subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.folder-sub{min-width:0;border:1px solid #5c3447}
+.folder-sub.is-open{grid-column:1/-1;border-color:#a14c6c}
+.folder-sub>.filter{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
+.folder-sub>.filter .ar{text-align:left;margin-top:3px}
+.folder-sub>.folder-panel{padding:12px;background:#1b131b}
+.folder-arrow{font-size:19px;line-height:1;transition:transform .25s}
+[aria-expanded="true"] .folder-arrow{transform:rotate(180deg)}
+@keyframes azFolderIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.category-folder>.category{min-height:120px}.category-folder.is-open>.category{min-height:84px}.folder-panel{padding:10px}.folder-panel .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.folder-subgrid{grid-template-columns:1fr}.folder-panel .project h3{font-size:13px}}
+@media(max-width:320px){.folder-panel .gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.folder-panel{animation:none}.folder-arrow{transition:none}}
 </style></head>
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
@@ -178,7 +209,7 @@
 <div class="livebar" aria-label="World clocks and session duration"><div class="clock"><div class="label">EGYPT / CAIRO</div><time id="cairo">--:--:--</time><span class="ar" lang="ar">مصر · القاهرة</span></div><div class="clock"><div class="label">KSA / RIYADH</div><time id="riyadh">--:--:--</time><span class="ar" lang="ar">السعودية · الرياض</span></div><div class="clock"><div class="label">GMT / UTC+0</div><time id="gmt">--:--:--</time><span class="ar" lang="ar">توقيت جرينتش</span></div><div class="clock session"><div class="label">SESSION / ELAPSED</div><time id="session">00:00:00</time><span class="ar" lang="ar">مدة الزيارة</span></div></div>
 <div class="stats"><div class="stat"><strong id="years">8+</strong><span class="mono">Years of experience</span><span class="ar" lang="ar">سنوات الخبرة</span></div><div class="stat"><strong id="completed">600+</strong><span class="mono">Completed projects</span><span class="ar" lang="ar">مشروع مكتمل</span></div><div class="stat"><strong id="visits">—</strong><span class="mono">Site visits</span><span class="ar" id="visitsAr" lang="ar">زيارات الموقع · غير مفعّل</span></div></div></section>
 <section class="reveal" aria-label="Showreel"><div class="reel"><img id="reelPoster" alt="" hidden><div class="reelhead mono"><span><span class="dot"></span> MASTER / SHOWREEL</span><span>AZ — 01</span></div><div class="reelcenter"><button class="play" id="reelPlay" aria-label="Play showreel / تشغيل الفيديو">▶</button><div class="reelword">SHOWREEL<span class="ar" lang="ar">مختارات من أعمالي</span><span id="reelStatus" class="mono muted" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.08em">VIDEO COMING SOON / قريبًا</span></div></div><div class="reelfoot mono"><span>PICTURE / SOUND / MOTION</span><span>25 FPS</span></div></div><div class="timeline" id="timeline" aria-hidden="true"></div></section>
-<section id="work" class="section reveal"><div class="sectionhead"><div><div class="mono rose">02 / THE WORK</div><h2>Selected work<span class="rose">.</span></h2><span class="ar" lang="ar">مختارات من الأعمال والمشاريع</span></div><button id="allProjects" class="filter" aria-pressed="true">All work<span class="ar" lang="ar">كل الأعمال</span></button></div><div class="category-grid" id="categories"></div><div class="subfilters" id="subfilters" hidden></div><div class="mono muted" id="projectCount" aria-live="polite"></div><div class="gallery" id="gallery"></div></section>
+<section id="work" class="section reveal"><div class="sectionhead"><div><div class="mono rose">02 / THE WORK</div><h2>Selected work<span class="rose">.</span></h2><span class="ar" lang="ar">مختارات من الأعمال والمشاريع</span></div><button id="allProjects" class="filter" aria-pressed="false">Expand all<span class="ar" lang="ar">عرض كل الأقسام</span></button></div><div class="category-grid" id="categories"></div></section>
 <section id="clients" class="section reveal"><div class="sectionhead"><div><div class="mono rose">03 / COLLABORATIONS</div><h2>Selected clients<span class="rose">.</span></h2><span class="ar" lang="ar">عملاء وشركاء مختارون</span></div></div><div class="client-grid" id="clientGrid"></div></section>
 <section id="reviews" class="section reveal"><div class="sectionhead"><div><div class="mono rose">04 / IN THEIR WORDS</div><h2>Client stories<span class="rose">.</span></h2><span class="ar" lang="ar">آراء وتجارب العملاء</span></div><button class="filter" id="pauseReviews" hidden aria-pressed="false">Pause<span class="ar" lang="ar">إيقاف الحركة</span></button></div><div class="reviews-window" id="reviewsWindow"><div class="reviews-track" id="reviewsTrack"></div></div></section>
 <section class="section reveal" id="tools"><div class="sectionhead"><div><div class="mono rose">05 / CREATIVE TOOLKIT</div><h2>Tools of the trade<span class="rose">.</span></h2><span class="ar" lang="ar">أدوات العمل الإبداعي</span></div></div><div class="toolkit"><div class="tool"><b>Pr</b><div>Premiere Pro<span class="ar" lang="ar">المونتاج</span></div></div><div class="tool"><b>Ae</b><div>After Effects<span class="ar" lang="ar">المؤثرات والموشن</span></div></div><div class="tool"><b>Ps</b><div>Photoshop<span class="ar" lang="ar">معالجة الصور</span></div></div><div class="tool"><b>AI</b><div>AI Visuals<span class="ar" lang="ar">تقنيات بصرية ذكية</span></div></div></div></section>
@@ -209,7 +240,7 @@
   </button>
 <span id="az-bot-grip" aria-hidden="true">›</span><span id="az-bot-reaction" aria-hidden="true"></span>
 </aside>
-<script src="content.js?v=3.6"></script>
+<script src="content.js?v=3.7"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n};
@@ -224,11 +255,67 @@ $('#year').textContent=new Date().getFullYear();if(c.updated){$('#updated').text
 for(let i=0;i<24;i++)$('#timeline').append(el('span'));
 let start=Date.now();try{const s=Number(sessionStorage.getItem('az-start'));if(s>0&&s<=start)start=s;else sessionStorage.setItem('az-start',String(start))}catch{}
 const fmt=zone=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const zones=[['cairo',fmt('Africa/Cairo')],['riyadh',fmt('Asia/Riyadh')],['gmt',fmt('UTC')]];const pad=n=>String(n).padStart(2,'0');const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')};function tick(){const now=new Date();zones.forEach(([id,f])=>$('#'+id).textContent=f.format(now));$('#session').textContent=hms(now-start)}tick();setInterval(tick,250);function tc(){const ms=Math.max(0,Date.now()-start);$('#timecode').textContent=hms(ms)+':'+pad(Math.floor(ms%1000/40))}tc();setInterval(tc,reduced?1000:40);
-const cats=[['commercial','Commercials','الإعلانات التجارية'],['sports','Sports & Fitness','الرياضة واللياقة البدنية'],['fashion','Fashion','الأزياء والموضة'],['real-estate','Real Estate','التسويق العقاري'],['weddings','Wedding Films','أفلام الزفاف'],['ai','AI & VFX','الذكاء الاصطناعي والمؤثرات البصرية']];const subs=[['food','Food & Beverage','المطاعم والمشروبات'],['education','Education','المحتوى التعليمي'],['medical','Medical & Healthcare','المحتوى الطبي والصحي']];const subids=subs.map(x=>x[0]);let active='all';const gallery=$('#gallery');const categoryButtons=[];const subButtons=[];
-function filterButton(id,en,arab){const b=el('button','filter',en);b.type='button';b.append(ar(arab));b.setAttribute('aria-pressed','false');b.onclick=()=>select(id,true);return b}
-cats.forEach(([id,en,arab],i)=>{const b=el('button','category'+(id==='commercial'?' commercial':''));b.type='button';b.setAttribute('aria-pressed','false');const top=el('span','top');top.append(el('span','',String(i+1).padStart(2,'0')+' / CATEGORY'),el('span','','↗'));const label=el('div');label.append(el('strong','',en),ar(arab));b.append(top,label);b.onclick=()=>select(id,true);$('#categories').append(b);categoryButtons.push([id,b])});subs.forEach(([id,en,arab])=>{const b=filterButton(id,en,arab);$('#subfilters').append(b);subButtons.push([id,b])});
+
+const cats=[['commercial','Commercials','الإعلانات التجارية'],['sports','Sports & Fitness','الرياضة واللياقة البدنية'],['fashion','Fashion','الأزياء والموضة'],['real-estate','Real Estate','التسويق العقاري'],['weddings','Wedding Films','أفلام الزفاف'],['ai','AI & VFX','الذكاء الاصطناعي والمؤثرات البصرية']];
+const subs=[['food','Food & Beverage','المطاعم والمشروبات'],['education','Education','المحتوى التعليمي'],['medical','Medical & Healthcare','المحتوى الطبي والصحي']];
+const subids=subs.map(x=>x[0]),folders=new Map(),subfolders=new Map(),allButton=$('#allProjects');
+let expandedAll=false;
 function empty(en,arab){const n=el('div','empty',en);n.append(ar(arab));return n}
-function select(id,notify=false){active=id;if(notify)document.dispatchEvent(new CustomEvent("az:category-selected",{detail:{id}}));$('#allProjects').setAttribute('aria-pressed',String(id==='all'));const commercial=id==='commercial'||subids.includes(id);$('#subfilters').hidden=!commercial;categoryButtons.forEach(([key,b])=>b.setAttribute('aria-pressed',String(key===id||key==='commercial'&&commercial)));subButtons.forEach(([key,b])=>b.setAttribute('aria-pressed',String(key===id)));const list=projects.filter(p=>id==='all'||id==='commercial'&&subids.includes(p.category)||p.category===id).sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));gallery.replaceChildren();$('#projectCount').textContent=String(list.length).padStart(2,'0')+' / PROJECTS ON DISPLAY';$('#projectCount').append(ar('المشاريع المعروضة'));if(!list.length){gallery.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));return}list.forEach(p=>{const a=el('article','project'),b=el('button','thumb');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));const img=el('img');img.alt='';img.hidden=true;img.loading='lazy';poster(img,p.poster);b.append(img,el('span','playmini','▶'));b.onclick=()=>openVideo(p);const h=el('h3','',p.title||'Project');if(p.ar)h.append(ar(p.ar));const d=el('p','',[p.client,p.role].filter(Boolean).join(' / '));if(p.roleAr)d.append(ar(p.roleAr));a.append(b,h,d);gallery.append(a)})}$('#allProjects').onclick=()=>select('all',true);select('all');
+function matching(id){return projects.filter(p=>id==='commercial'?subids.includes(p.category):p.category===id).sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))}
+function countText(id){return String(matching(id).length).padStart(2,'0')+' / PROJECTS'}
+function makeProject(p){
+ const a=el('article','project'),b=el('button','thumb');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));
+ if(typeof p.aspect==='string'&&/^\d+\s*\/\s*\d+$/.test(p.aspect))b.style.aspectRatio=p.aspect;
+ const img=el('img');img.alt='';img.hidden=true;img.loading='lazy';poster(img,p.poster);b.append(img,el('span','playmini','▶'));b.onclick=()=>openVideo(p);
+ const h=el('h3','',p.title||'Project');if(p.ar)h.append(ar(p.ar));const d=el('p','',[p.client,p.role].filter(Boolean).join(' / '));if(p.roleAr)d.append(ar(p.roleAr));a.append(b,h,d);return a
+}
+function renderFolder(folder){
+ if(folder.rendered||folder.id==='commercial')return;folder.rendered=true;
+ const list=matching(folder.id),meta=el('div','folder-meta');meta.append(el('span','',countText(folder.id)),ar('المشاريع المعروضة'));
+ const gallery=el('div','gallery');if(list.length)list.forEach(p=>gallery.append(makeProject(p)));else gallery.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));
+ folder.panel.append(meta,gallery)
+}
+function folderState(folder,open){
+ folder.open=open;folder.wrapper.classList.toggle('is-open',open);folder.button.setAttribute('aria-expanded',String(open));folder.button.setAttribute('aria-pressed',String(open));folder.panel.hidden=!open;if(open)renderFolder(folder)
+}
+function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
+function updateAll(){
+ expandedAll=[...folders.values(),...subfolders.values()].every(f=>f.open);
+ allButton.setAttribute('aria-pressed',String(expandedAll));allButton.replaceChildren(document.createTextNode(expandedAll?'Collapse all':'Expand all'),ar(expandedAll?'إغلاق كل الأقسام':'عرض كل الأقسام'))
+}
+function keepVisible(button){
+ requestAnimationFrame(()=>{const r=button.getBoundingClientRect(),header=document.querySelector('.header'),top=(header?.getBoundingClientRect().bottom||0)+8;if(r.top<top||r.top>innerHeight*.75)button.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'})})
+}
+function choose(id){
+ if(subfolders.has(id)){
+  const folder=subfolders.get(id),open=!folder.open;
+  for(const item of subfolders.values())folderState(item,item===folder&&open);
+  folderState(folders.get('commercial'),true);updateAll();if(open){notify(id);keepVisible(folder.button)}return
+ }
+ const folder=folders.get(id);if(!folder)return;const open=!folder.open;
+ for(const item of folders.values())folderState(item,item===folder&&open);
+ if(id!=='commercial'||!open)for(const item of subfolders.values())folderState(item,false);
+ updateAll();if(open){notify(id);keepVisible(folder.button)}
+}
+function buildFolder(id,en,arab,index,isSub=false){
+ const wrapper=el('div',isSub?'folder-sub':'category-folder'),button=el('button',isSub?'filter':'category'+(id==='commercial'?' commercial':''));
+ button.type='button';button.setAttribute('aria-expanded','false');button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','az-folder-'+id);
+ const panel=el('div','folder-panel');panel.id='az-folder-'+id;panel.hidden=true;
+ const arrow=el('span','folder-arrow','⌄');arrow.setAttribute('aria-hidden','true');
+ if(isSub){const label=el('div','',en);label.append(ar(arab),el('span','mono muted',countText(id)));button.append(label,arrow)}
+ else{const top=el('span','top');top.append(el('span','',String(index+1).padStart(2,'0')+' / '+countText(id)),arrow);const label=el('div');label.append(el('strong','',en),ar(arab));button.append(top,label)}
+ button.onclick=()=>choose(id);wrapper.append(button,panel);
+ const folder={id,wrapper,button,panel,open:false,rendered:false};(isSub?subfolders:folders).set(id,folder);return folder
+}
+cats.forEach(([id,en,arab],i)=>{
+ const folder=buildFolder(id,en,arab,i);$('#categories').append(folder.wrapper);
+ if(id==='commercial'){const grid=el('div','folder-subgrid');subs.forEach(([sid,sen,sar],j)=>grid.append(buildFolder(sid,sen,sar,j,true).wrapper));folder.panel.append(grid)}
+});
+allButton.onclick=()=>{
+ const open=!expandedAll;for(const f of folders.values())folderState(f,open);for(const f of subfolders.values())folderState(f,open);updateAll();if(open)notify('all')
+};
+updateAll();
+
 const clients=Array.isArray(c.clients)?c.clients:[];if(!clients.length)$('#clientGrid').append(empty('Client list coming soon.','قائمة العملاء قريبًا.'));else clients.forEach(x=>{const n=el('div','client',x.name||'');if(x.logo){const im=el('img');im.alt=x.name||'Client';im.hidden=true;poster(im,x.logo,()=>{n.replaceChildren(im)});}$('#clientGrid').append(n)});
 const reviews=Array.isArray(c.reviews)?c.reviews:[];const rt=$('#reviewsTrack');const rw=$('#reviewsWindow');function review(x){const n=el('article','review');const p=el('p','',x.en||'');if(x.ar)p.append(ar(x.ar));n.append(el('div','quote','“'),p,el('strong','',x.name||''),el('small','',x.company||''));return n}
 if(!reviews.length){rw.replaceChildren(empty('Client testimonials coming soon.','آراء العملاء قريبًا.'))}else{const group=el('div');group.style.cssText='display:flex;gap:12px;padding-right:12px;flex:none';reviews.forEach(x=>group.append(review(x)));rt.style.gap='0';rt.append(group);if(reviews.length>1&&!reduced){function reviewLayout(){const canScroll=group.scrollWidth>rw.clientWidth;if(canScroll&&!rt.classList.contains('moving')){const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');rt.append(clone);rt.classList.add('moving');rt.style.setProperty('--duration',Math.max(24,reviews.length*7)+'s');$('#pauseReviews').hidden=false}else if(!canScroll&&rt.classList.contains('moving')){rt.lastElementChild.remove();rt.classList.remove('moving');$('#pauseReviews').hidden=true}}requestAnimationFrame(reviewLayout);window.addEventListener('resize',reviewLayout);$('#pauseReviews').onclick=()=>{const paused=rw.classList.toggle('paused');$('#pauseReviews').setAttribute('aria-pressed',String(paused));$('#pauseReviews').replaceChildren(document.createTextNode(paused?'Resume':'Pause'),ar(paused?'استئناف الحركة':'إيقاف الحركة'))}}else rw.style.overflowX='auto'}
