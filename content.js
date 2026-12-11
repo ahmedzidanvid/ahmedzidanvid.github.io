@@ -18,6 +18,7 @@ window.AZ_CONTENT = {
     // {name: 'Client name', company: 'Brand / role', en: 'Approved client quote.', ar: 'الترجمة العربية المعتمدة.'},
   ],
   projects: [
+    {category:'real-estate', title:'Real Estate Showcase', ar:'فيديو تسويق عقاري', client:'', role:'Video Editing & Motion Graphics', roleAr:'مونتاج وموشن جرافيك', video:'real-estate-01.mp4', poster:'real-estate-01.jpg', featured:true},
     // Copy one line per real project; use category IDs: food, education, medical, sports, fashion, real-estate, weddings, ai.
     // {category:'food', title:'Project title', ar:'اسم المشروع', client:'Brand', role:'Editing', roleAr:'المونتاج', video:'project.mp4', poster:'project.jpg', featured:true},
   ]
