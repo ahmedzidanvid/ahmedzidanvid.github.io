@@ -364,6 +364,53 @@ html.az-enter-animation .stats{animation-delay:.48s}
 #welcomeSocial{justify-content:center;margin-top:14px}
 #welcomeSocial .az-social-link,#footerSocial .az-social-link{width:40px;padding:8px;min-height:40px}
 #contactLinks .az-social-link{min-height:46px}
+
+/* AZ 4.7 — collapsible feedback and local envelope-send choreography */
+#feedbackCard{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;transition:border-color .25s,box-shadow .3s}
+#feedbackCard:hover,#feedbackCard.is-open{border-color:var(--rose)}
+#feedbackCard .feedback-head{display:block;margin:0}
+#feedbackHeading{margin:0;font-size:inherit;letter-spacing:normal;line-height:normal}
+#feedbackToggle{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:22px;text-align:left;border:0;background:transparent;color:var(--ink)}
+#feedbackToggle:focus-visible{outline-offset:-4px;border-radius:16px}
+.feedback-heading-copy{display:grid;gap:6px;min-width:0}
+.feedback-title{font-size:clamp(30px,5.5vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.065em}
+#feedbackToggle .ar{text-align:left;font-size:14px}
+.feedback-toggle-hint{font-size:9px;margin-top:4px}
+.feedback-toggle-icon{display:flex;align-items:center;gap:12px;color:var(--rose);flex:none}
+.feedback-toggle-icon svg{width:28px;height:28px}
+.feedback-chevron{font-size:24px;line-height:1;transition:transform .32s}
+#feedbackToggle[aria-expanded=true] .feedback-chevron{transform:rotate(180deg)}
+#feedbackPanel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s cubic-bezier(.22,.8,.2,1),opacity .22s}
+#feedbackCard.is-open #feedbackPanel{grid-template-rows:1fr;opacity:1}
+.feedback-panel-inner{min-height:0;overflow:hidden}
+#feedbackPanel .feedback-shell{padding:4px 22px 22px}
+#feedbackReceipt{display:flex;align-items:center;gap:10px;margin:0 22px 16px;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--ink)}
+#feedbackReceipt>span{color:var(--rose);font-size:20px}
+#feedbackReceipt .ar{text-align:left}
+#feedbackEnvelope{position:fixed;left:var(--az-mail-x,50%);top:var(--az-mail-y,50%);width:154px;height:112px;z-index:10001;pointer-events:none;transform:translate(-50%,-50%);color:var(--ink)}
+.feedback-envelope-body{position:relative;width:154px;height:98px;margin-top:4px;border:1px solid var(--rose);border-radius:9px;background:var(--panel);perspective:400px;box-shadow:0 10px 30px #0003,0 0 20px var(--az-neon-soft)}
+.feedback-envelope-paper{position:absolute;left:14px;right:14px;bottom:13px;height:106px;border:1px solid var(--line);border-radius:5px;background:var(--bg);display:grid;align-content:start;gap:7px;padding:11px;color:var(--ink);transform-origin:bottom}
+.feedback-paper-mark{font-weight:800;font-size:19px;letter-spacing:-.1em}
+.feedback-paper-mark span{color:var(--rose)}
+.feedback-envelope-paper i{height:2px;width:90%;background:var(--line)}
+.feedback-envelope-paper i:last-child{width:62%}
+.feedback-envelope-front{position:absolute;inset:0;border-radius:8px;background:var(--panel);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-bottom:1px solid var(--rose)}
+.feedback-envelope-front:after{content:'';position:absolute;inset:0;background:var(--rose);opacity:.16;clip-path:polygon(0 100%,50% 43%,100% 100%,100% 100%)}
+.feedback-envelope-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 61%);background:var(--rose);transform-origin:top;transform:rotateX(180deg);z-index:3}
+.feedback-envelope-seal{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) scale(0);border-radius:50%;display:grid;place-items:center;width:28px;height:28px;background:var(--bg);color:var(--rose);border:1px solid var(--rose);font-size:11px;font-weight:800;z-index:4}
+.feedback-envelope-caption{display:block;text-align:center;font-size:9px;color:var(--rose);margin-top:8px}
+#feedbackEnvelope.is-flying{animation:azMailFlight 1.65s cubic-bezier(.25,.6,.35,1) both}
+#feedbackEnvelope.is-flying .feedback-envelope-paper{animation:azMailPaper 1.65s ease both}
+#feedbackEnvelope.is-flying .feedback-envelope-flap{animation:azMailFlap 1.65s ease both}
+#feedbackEnvelope.is-flying .feedback-envelope-seal{animation:azMailSeal 1.65s ease both}
+#feedbackCard.is-mailing .feedback-panel-inner{animation:azFeedbackFold .62s cubic-bezier(.25,.7,.4,1) both;transform-origin:50% 100%;pointer-events:none}
+@keyframes azFeedbackFold{0%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(.22,.05);filter:blur(2px)}}
+@keyframes azMailPaper{0%,18%{transform:translateY(-38px) scale(.9);opacity:0}26%{opacity:1}55%,100%{transform:translateY(13px) scale(.92);opacity:1}}
+@keyframes azMailFlap{0%,47%{transform:rotateX(180deg)}65%,100%{transform:rotateX(0)}}
+@keyframes azMailSeal{0%,60%{transform:translate(-50%,-50%) scale(0)}72%,100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes azMailFlight{0%{opacity:0;transform:translate(-50%,-50%) scale(.58)}19%{opacity:1;transform:translate(-50%,-50%) scale(1)}72%{opacity:1;transform:translate(-50%,-56%) scale(1)}100%{opacity:0;transform:translate(42vw,-35vh) rotate(-18deg) scale(.26)}}
+@media(max-width:650px){#feedbackToggle{padding:16px}#feedbackPanel .feedback-shell{padding:3px 13px 14px}#feedbackReceipt{margin:0 13px 13px}.feedback-toggle-icon{gap:6px}}
+@media(prefers-reduced-motion:reduce){#feedbackPanel,.feedback-chevron{transition:none!important}#feedbackEnvelope.is-flying,#feedbackEnvelope.is-flying *,#feedbackCard.is-mailing .feedback-panel-inner{animation:none!important}}
 </style><script>try{const t=localStorage.getItem('az-theme');if(['burgundy','gold','white','black','blue'].includes(t))document.documentElement.dataset.azTheme=t}catch{}</script>
 <script>
 window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
@@ -393,7 +440,7 @@ window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
 <section class="section reveal" id="about"><div class="sectionhead"><div><div class="mono rose">06 / BEHIND THE FRAME</div><h2>About me<span class="rose">.</span></h2><span class="ar" lang="ar">نبذة عني</span></div></div><div class="about-grid"><p>I'm Ahmed Zidan, a videographer and video editor based in Egypt. My work spans commercial content, sports, fashion, real estate and creative post-production. I bring together storytelling, rhythm, camera work and emerging visual tools to create videos tailored to each brand and audience. I collaborate remotely across markets, including Egypt and the Gulf.</p><p lang="ar">أنا أحمد زيدان، مصور ومونتير فيديو من مصر. يمتد عملي إلى الإعلانات والمحتوى الرياضي والأزياء والعقارات وما بعد الإنتاج الإبداعي. أجمع بين السرد البصري والإيقاع والتصوير والأدوات الحديثة لصناعة فيديوهات تناسب هوية كل علامة تجارية وجمهورها. أتعاون عن بُعد مع عملاء في أسواق مختلفة، من بينها مصر والخليج.</p></div></section>
 <section id="contact" class="section contact reveal"><div class="mono rose">07 / NEXT PROJECT</div><h2>Let's create<br><span>together.</span></h2><span class="ar" lang="ar" style="text-align:left;font-size:18px">لنصنع شيئًا مميزًا معًا.</span><p>Have a project in mind? Let's talk about your next video.<span class="ar" lang="ar">هل لديك مشروع في ذهنك؟ لنتحدث عن فيديوك القادم.</span></p><div class="actions" id="contactLinks"></div><p id="contactPending" class="mono muted">CONTACT DETAILS COMING SOON<span class="ar" lang="ar">وسائل التواصل قريبًا</span></p></section>
 <section id="feedback" class="section reveal" aria-labelledby="feedbackHeading">
-<div class="sectionhead"><div><div class="mono rose">08 / YOUR VOICE</div><h2 id="feedbackHeading">Feedback<span class="rose">.</span></h2><span class="ar" lang="ar">آراء ومقترحات الزوار</span></div></div>
+<div id="feedbackCard"><div class="sectionhead feedback-head"><h2 id="feedbackHeading"><button id="feedbackToggle" type="button" aria-expanded="false" aria-controls="feedbackPanel"><span class="feedback-heading-copy"><span class="mono rose">08 / YOUR VOICE</span><span class="feedback-title">Feedback<span class="rose">.</span></span><span class="ar" lang="ar">آراء ومقترحات الزوار</span><span class="feedback-toggle-hint mono muted" id="feedbackToggleHint">TAP TO OPEN / اضغط للفتح</span></span><span class="feedback-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="feedback-chevron">⌄</span></span></button></h2></div><div id="feedbackPanel" inert aria-hidden="true"><div class="feedback-panel-inner">
 <div class="feedback-shell"><div class="feedback-intro"><h3>Your opinion matters.</h3><p>Enjoyed the work? Have an idea for the site? I'd love to hear what you think.</p><span class="ar" lang="ar">رأيك يفرق معايا. سواء عندك تعليق على الأعمال أو اقتراح لتطوير الموقع، يسعدني أسمع منك.</span><p class="mono">PRIVATE MESSAGE / رسالة خاصة</p></div>
 <form id="feedbackForm" action="https://formspree.io/f/xnpvpbaj" method="POST">
 <fieldset><legend>Rate your experience (optional)<span class="ar" lang="ar">قيّم تجربتك (اختياري)</span></legend><div class="feedback-stars" id="feedbackStars"><label class="feedback-star" aria-label="1 out of 5 / 1 من 5"><input type="radio" name="rating" value="1" aria-label="1 out of 5"><span aria-hidden="true">☆</span></label><label class="feedback-star" aria-label="2 out of 5 / 2 من 5"><input type="radio" name="rating" value="2" aria-label="2 out of 5"><span aria-hidden="true">☆</span></label><label class="feedback-star" aria-label="3 out of 5 / 3 من 5"><input type="radio" name="rating" value="3" aria-label="3 out of 5"><span aria-hidden="true">☆</span></label><label class="feedback-star" aria-label="4 out of 5 / 4 من 5"><input type="radio" name="rating" value="4" aria-label="4 out of 5"><span aria-hidden="true">☆</span></label><label class="feedback-star" aria-label="5 out of 5 / 5 من 5"><input type="radio" name="rating" value="5" aria-label="5 out of 5"><span aria-hidden="true">☆</span></label></div></fieldset>
@@ -404,7 +451,7 @@ window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
 <input type="hidden" name="_subject" value="New AZ Portfolio Feedback">
 <p id="feedbackPrivacy">Your message and any name you choose to include will be sent privately through Formspree. Nothing is posted publicly.<span class="ar" lang="ar">رسالتك والاسم لو اخترت تضيفه هيوصلوا بشكل خاص عن طريق Formspree، ومش هيظهروا للزوار.</span></p>
 <button id="feedbackSubmit" class="btn primary" type="submit">Send feedback ↗<span class="ar" lang="ar">إرسال رأيك</span></button><div id="feedbackStatus" role="status" aria-live="polite" hidden><span id="feedbackStatusEn"></span><span id="feedbackStatusAr" class="ar" lang="ar"></span></div>
-</form></div></section>
+</form></div></div></div><div id="feedbackReceipt" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><div>Feedback sent. Thank you!<span class="ar" lang="ar">تم إرسال رسالتك، شكرًا ليك!</span></div></div></div><div id="feedbackEnvelope" hidden aria-hidden="true"><div class="feedback-envelope-body"><div class="feedback-envelope-paper"><span class="feedback-paper-mark">AZ<span>.</span></span><i></i><i></i><i></i></div><div class="feedback-envelope-front"></div><div class="feedback-envelope-flap"></div><div class="feedback-envelope-seal">AZ.</div></div><span class="feedback-envelope-caption mono">SENT / تم الإرسال</span></div></section>
 <footer class="footer mono muted"><span>© <span id="year"></span> AHMED ZIDAN<span class="ar" lang="ar">جميع الحقوق محفوظة</span></span><span id="updated" hidden></span><div class="az-socials" id="footerSocial" aria-label="Social profiles / حسابات التواصل" hidden></div><a href="#feedback">FEEDBACK<span class="ar" lang="ar">شارك رأيك</span></a><a href="#top">BACK TO TOP ↑<span class="ar" lang="ar">العودة للأعلى</span></a></footer></main>
 <dialog id="azWelcome" aria-labelledby="azWelcomeTitle"><div id="azWelcomeCard"><span class="mark" aria-label="Ahmed Zidan">AZ<b>.</b></span><div class="mono rose">AHMED ZIDAN / VISUAL PORTFOLIO</div><h2 id="azWelcomeTitle">Welcome to my world.</h2><span class="ar" lang="ar">أهلًا بيك في عالمي البصري.</span><p>Make yourself at home.<span class="ar" lang="ar">اختار تجربتك بالطريقة اللي تحبها.</span></p><div id="azVisitNumber" aria-live="polite">WELCOME, CREATIVE VISITOR</div><form id="azWelcomeForm"><label for="azVisitorName">Your name (optional) / اسمك لو حابب</label><input id="azVisitorName" maxlength="40" placeholder="Your name / اسمك" autocomplete="off"><label>Choose your theme / اختار لونك</label><div class="az-theme-list" id="azWelcomeThemes" role="group" aria-label="Choose theme"></div><button type="submit" class="btn primary" id="azEnter">Let's explore ↗<span class="ar" lang="ar">يلا نبدأ</span></button><p id="azPrivacyNote">Your name stays in this session. Anonymous visit statistics. / اسمك محفوظ في الزيارة دي فقط، والإحصائيات بدون اسمك.</p></form><div class="az-socials" id="welcomeSocial" aria-label="Social profiles / حسابات التواصل" hidden></div><div id="azWelcomeBot" aria-hidden="true"></div></div></dialog><dialog id="azThemePicker" aria-labelledby="azThemeTitle"><div id="azThemePickerHead"><h2 id="azThemeTitle">Your theme<span class="ar" lang="ar">اختار لون الموقع</span></h2><button type="button" id="azThemeClose" class="close" aria-label="Close / إغلاق">×</button></div><div class="az-theme-list" id="azPickerThemes" role="group" aria-label="Choose theme"></div></dialog>
 <dialog id="workGallery" aria-labelledby="galleryTitle"><div class="gallery-modal-head"><div><div class="mono rose" id="galleryCount"></div><h2 id="galleryTitle"></h2><span class="ar" id="galleryAr" lang="ar"></span></div><div class="gallery-modal-actions"><button type="button" class="filter" id="galleryBack" hidden>‹ Back<span class="ar" lang="ar">رجوع</span></button><button type="button" class="close" id="galleryClose" aria-label="Close gallery / إغلاق المعرض">×</button></div></div><div id="galleryGuide" hidden><span id="galleryGuideMark" aria-hidden="true">AZ</span><div><span id="galleryGuideEn"></span><span class="ar" lang="ar" id="galleryGuideAr"></span></div></div><div id="galleryBody"></div></dialog>
@@ -469,7 +516,21 @@ if(!entered){
 (function(){
 'use strict';
 const get=id=>document.getElementById(id),form=get('feedbackForm'),submit=get('feedbackSubmit'),status=get('feedbackStatus'),name=get('feedbackName'),stars=[...form.querySelectorAll('input[name="rating"]')];
-let sending=false;
+let sending=false,mailing=false;
+const card=get('feedbackCard'),toggle=get('feedbackToggle'),panel=get('feedbackPanel'),receipt=get('feedbackReceipt'),envelope=get('feedbackEnvelope'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function setOpen(open){card.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));get('feedbackToggleHint').textContent=open?'TAP TO CLOSE / اضغط للإغلاق':'TAP TO OPEN / اضغط للفتح';}
+toggle.addEventListener('click',()=>{if(sending||mailing)return;const open=toggle.getAttribute('aria-expanded')!=='true';if(open)receipt.hidden=true;setOpen(open)});
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function animateSent(){
+ mailing=true;const r=submit.getBoundingClientRect(),w=window.innerWidth,h=window.innerHeight;envelope.style.setProperty('--az-mail-x',Math.max(85,Math.min(w-85,r.left+r.width/2))+'px');envelope.style.setProperty('--az-mail-y',Math.max(125,Math.min(h-110,r.top+r.height/2-48))+'px');
+ if(!reduce.matches){
+  envelope.hidden=false;envelope.classList.add('is-flying');card.classList.add('is-mailing');await wait(620);
+ }
+ setOpen(false);receipt.hidden=false;if(document.activeElement&&form.contains(document.activeElement))toggle.focus({preventScroll:true});
+ if(!reduce.matches){await wait(1030);}
+ envelope.hidden=true;envelope.classList.remove('is-flying');card.classList.remove('is-mailing');mailing=false;
+}
+
 function fillName(){if(!name.value&&window.AZ_VISITOR_NAME)name.value=String(window.AZ_VISITOR_NAME).slice(0,80)}
 fillName();document.addEventListener('az:entered',fillName);
 function paintStars(){const n=Number(form.querySelector('input[name="rating"]:checked')?.value||0);stars.forEach((r,i)=>{const l=r.closest('label');l.classList.toggle('is-rated',i<n);l.querySelector('span').textContent=i<n?'★':'☆'})}
@@ -477,16 +538,16 @@ stars.forEach(r=>r.addEventListener('change',paintStars));paintStars();
 function show(state,en,ar){status.hidden=false;status.dataset.state=state;get('feedbackStatusEn').textContent=en;get('feedbackStatusAr').textContent=ar}
 function label(en,ar){submit.firstChild.nodeValue=en;submit.querySelector('.ar').textContent=ar}
 form.addEventListener('submit',async e=>{
- e.preventDefault();if(sending)return;const message=get('feedbackMessage');if(!message.value.trim()){message.setCustomValidity('Please enter a message / اكتب رسالتك');message.reportValidity();return}
- sending=true;submit.disabled=true;label('Sending…','جارٍ الإرسال…');show('pending','Sending your feedback…','جاري إرسال رأيك…');
+ e.preventDefault();if(sending||mailing)return;const message=get('feedbackMessage');if(!message.value.trim()){message.setCustomValidity('Please enter a message / اكتب رسالتك');message.reportValidity();return}
+ sending=true;submit.disabled=true;toggle.disabled=true;label('Sending…','جارٍ الإرسال…');show('pending','Sending your feedback…','جاري إرسال رأيك…');
  try{
   const data=new FormData(form);const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
   let result={};try{result=await response.json()}catch{}
-  if(response.ok&&result.ok===true){form.reset();paintStars();fillName();show('success','Thank you! Your feedback was sent.','شكرًا ليك! رسالتك اتبعتت بنجاح.');document.dispatchEvent(new CustomEvent('az:feedback-sent'))}
+  if(response.ok&&result.ok===true){show('success','Thank you! Your feedback was sent.','شكرًا ليك! رسالتك اتبعتت بنجاح.');await animateSent();form.reset();paintStars();fillName();status.hidden=true;document.dispatchEvent(new CustomEvent('az:feedback-sent'))}
   else if(response.status===429)show('error','Too many submissions. Please try again later.','عدد الرسائل كبير حاليًا. جرّب مرة تانية بعد شوية.');
   else show('error','Your message could not be sent. Please try again.','تعذر إرسال الرسالة. جرّب مرة تانية.');
  }catch{show('error','Connection problem. Your message is still here; please retry.','في مشكلة في الاتصال. رسالتك لسه موجودة، حاول تاني.')}
- finally{sending=false;submit.disabled=false;label('Send feedback ↗','إرسال رأيك')}
+ finally{sending=false;toggle.disabled=false;submit.disabled=false;label('Send feedback ↗','إرسال رأيك')}
 });
 get('feedbackMessage').addEventListener('input',e=>e.target.setCustomValidity(''));
 })();
@@ -537,7 +598,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id)
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.6';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V4.7';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
