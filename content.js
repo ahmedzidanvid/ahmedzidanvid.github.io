@@ -7,9 +7,9 @@ window.AZ_CONTENT = {
   years: '8+',
   completed: '600+',
   available: true,
-  updated: '', // e.g. '2026-12-11' — set after real content changes
+  updated: '2026-12-11', // e.g. '2026-12-11' — set after real content changes
   showreel: {video: '', poster: ''}, // e.g. 'showreel.mp4', 'showreel.jpg'
-  contact: {email: '', whatsapp: '', instagram: '', behance: '', linkedin: '', cv: ''},
+  contact: {email: '', whatsapp: 'https://wa.me/201011045672?text=Hi%20Ahmed!%20I%20would%20like%20to%20discuss%20a%20video%20project.', instagram: '', behance: '', linkedin: '', cv: ''},
   analytics: {measurementId: '', publicCountUrl: ''}, // optional GA4 G-... ID; optional HTTPS JSON endpoint returning {"count":123}. Endpoint must support CORS. It should count visits server-side, never expose private credentials.
   clients: [
     // {name: 'Brand name', logo: 'brand.jpg'},
