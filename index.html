@@ -439,6 +439,36 @@ html.az-enter-animation .stats{animation-delay:.48s}
 #galleryBody .project-wide .thumb{aspect-ratio:16/9}
 @media(max-width:900px){#galleryBody .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:420px){#galleryBody .gallery{gap:8px}#galleryBody .project{padding:6px}#galleryBody .project h3{font-size:12px}}
+
+/* AZ 5.4 — interactive camera controls below the portrait */
+.portrait-wrap{margin-bottom:106px}
+.portrait-wrap.az-camera-open{margin-bottom:222px}
+#azCameraControls{top:calc(100% + 8px);bottom:auto;right:50%;transform:translateX(50%);width:min(100%,330px);padding:8px 9px;border-radius:10px;background:var(--panel);z-index:5;letter-spacing:.02em;box-shadow:0 5px 20px #0002}
+.az-camera-top,.az-camera-note,.az-camera-dial-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.az-camera-top{color:var(--muted);font-size:9px;line-height:1;margin-bottom:6px}
+.az-camera-top .dot{width:5px;height:5px;margin-right:4px}
+#azCameraReset,#azCameraClose{border:0;background:transparent;color:var(--rose);font-size:18px;min-width:28px;min-height:26px;line-height:1;padding:2px}
+.az-camera-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.az-camera-settings button{display:grid;gap:4px;justify-items:center;min-height:42px;padding:5px 1px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--muted);font-family:var(--mono);font-size:8px;letter-spacing:0}
+.az-camera-settings button strong{color:var(--ink);font-size:clamp(12px,1.5vw,16px);font-weight:700;white-space:nowrap}
+.az-camera-settings button[aria-expanded=true],.az-camera-settings button:hover{border-color:var(--rose);color:var(--rose)}
+.az-camera-settings button[aria-expanded=true] strong{color:var(--rose)}
+.az-camera-note{font-size:8px;color:var(--muted);margin-top:7px}
+#azCameraEV{color:var(--rose);font-variant-numeric:tabular-nums}
+#azCameraDial{margin:8px 0 0;border-top:1px solid var(--line);padding-top:7px}
+.az-camera-dial-head{font-size:10px;color:var(--muted)}
+#azCameraDialValue{color:var(--rose);font-size:14px;font-weight:700;margin-left:auto}
+.az-camera-adjust{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:5px;align-items:center;margin-top:4px}
+.az-camera-adjust button{border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);min-height:32px;font-size:17px;padding:0}
+.az-camera-adjust button:disabled{opacity:.35}
+#azCameraRange{width:100%;min-width:0;height:32px;accent-color:var(--rose);cursor:ew-resize;margin:0;touch-action:pan-y}
+#azCameraHint{font-size:10px;line-height:1.45;margin-top:4px;text-align:right}
+.portrait #portrait{filter:brightness(var(--az-camera-brightness,1)) blur(var(--az-camera-motion,0px));transition:filter .16s ease}
+.az-portrait-dof,.az-portrait-grain{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
+.az-portrait-dof{backdrop-filter:blur(var(--az-camera-dof,0px));-webkit-backdrop-filter:blur(var(--az-camera-dof,0px));mask-image:radial-gradient(ellipse at 50% 43%,transparent 27%,#000 88%);-webkit-mask-image:radial-gradient(ellipse at 50% 43%,transparent 27%,#000 88%);opacity:var(--az-camera-dof-opacity,0);transition:opacity .16s ease}
+.az-portrait-grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:96px 96px;mix-blend-mode:overlay;opacity:var(--az-camera-grain,0);transition:opacity .16s}
+@media(max-width:650px){.portrait-wrap{margin-bottom:106px}.portrait-wrap.az-camera-open{margin-bottom:230px}#azCameraControls{width:100%;padding:7px}.az-camera-settings button{font-size:7px}.az-camera-settings button strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.portrait #portrait,.az-portrait-dof,.az-portrait-grain{transition:none}}
 </style><script>try{const t=localStorage.getItem('az-theme');if(['burgundy','gold','white','black','blue'].includes(t))document.documentElement.dataset.azTheme=t}catch{}</script>
 <script>
 window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
@@ -457,7 +487,12 @@ window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
 <body><a class="skip" href="#work">Skip to work / الانتقال للأعمال</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header class="header"><nav class="wrap nav" aria-label="Main navigation"><a class="mark" href="#top" aria-label="Ahmed Zidan home">AZ<b>.</b></a><div class="navlinks"><a href="#work">Work<span class="ar" lang="ar">الأعمال</span></a><a href="#about">About<span class="ar" lang="ar">نبذة</span></a><a href="#reviews">Reviews<span class="ar" lang="ar">الآراء</span></a></div><button id="azThemeButton" type="button" aria-label="Change theme / تغيير الألوان" title="Change theme / تغيير الألوان">◐<span class="ar" lang="ar">الألوان</span></button><a class="btn primary" href="#contact">Hire me ↗<span class="ar" lang="ar">تواصل معي</span></a></nav></header>
 <main class="wrap" id="top">
-<section class="hero" aria-labelledby="name"><div class="slate mono"><span><span class="dot" id="statusDot"></span><span id="status">AVAILABLE FOR PROJECTS</span><span class="ar" lang="ar" id="statusAr">متاح للمشاريع</span></span><span class="muted">EGYPT / REMOTE<span class="ar" lang="ar">مصر / العمل عن بُعد</span></span></div><div class="hero-grid"><div><div class="mono rose">INDEPENDENT CREATIVE<span class="ar" lang="ar" style="text-align:left">صانع محتوى بصري مستقل</span></div><h1 id="name">Ahmed<span>Zidan.</span></h1><div class="name-ar" lang="ar">أحمد زيدان</div><p class="role">Creative Director · Videographer &amp; Video Editor<span class="ar" lang="ar">مدير إبداعي · مصور ومونتير فيديو</span></p><p class="bio">Over 8 years of creative experience across creative direction, video production, editing, visual storytelling, motion graphics and AI-assisted visuals.<span class="ar" lang="ar">أكثر من 8 سنوات من الخبرة الإبداعية في التوجيه الإبداعي وإنتاج الفيديو والمونتاج والسرد البصري والموشن جرافيك والتقنيات البصرية المدعومة بالذكاء الاصطناعي.</span></p><div class="actions"><a class="btn primary" href="#work">Explore work ↘<span class="ar" lang="ar">استكشف الأعمال</span></a><a class="btn" href="#contact">Get in touch ↗<span class="ar" lang="ar">تواصل معي</span></a></div></div><div class="portrait-wrap"><div class="portrait"><img id="portrait" alt="Ahmed Zidan | أحمد زيدان" hidden onload="this.hidden=false;const p=document.getElementById('portraitPlaceholder');if(p)p.hidden=true" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://raw.githubusercontent.com/ahmedzidanvid/ahmedzidanvid.github.io/main/portrait.jpg'}else{this.hidden=true}" src="./portrait.jpg?v=2.5"><div class="portrait-placeholder" id="portraitPlaceholder"><b>AZ.</b><span class="mono">PORTRAIT PENDING</span><span class="ar" lang="ar">الصورة الشخصية قريبًا</span></div></div><div class="focus" aria-hidden="true"></div><div class="portrait-tag mono"><span class="dot"></span> LIVE TIMECODE <span id="timecode">00:00:00:00</span><span class="ar" lang="ar">كود زمني حي · 25 إطارًا/ث</span></div></div><figure id="heroMotion" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture></video><video muted playsinline loop preload="none" disablepictureinpicture></video></figure><button id="heroMotionToggle" type="button" aria-label="Pause background motion / إيقاف حركة الخلفية" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="mono">MOTION</span></button></div>
+<section class="hero" aria-labelledby="name"><div class="slate mono"><span><span class="dot" id="statusDot"></span><span id="status">AVAILABLE FOR PROJECTS</span><span class="ar" lang="ar" id="statusAr">متاح للمشاريع</span></span><span class="muted">EGYPT / REMOTE<span class="ar" lang="ar">مصر / العمل عن بُعد</span></span></div><div class="hero-grid"><div><div class="mono rose">INDEPENDENT CREATIVE<span class="ar" lang="ar" style="text-align:left">صانع محتوى بصري مستقل</span></div><h1 id="name">Ahmed<span>Zidan.</span></h1><div class="name-ar" lang="ar">أحمد زيدان</div><p class="role">Creative Director · Videographer &amp; Video Editor<span class="ar" lang="ar">مدير إبداعي · مصور ومونتير فيديو</span></p><p class="bio">Over 8 years of creative experience across creative direction, video production, editing, visual storytelling, motion graphics and AI-assisted visuals.<span class="ar" lang="ar">أكثر من 8 سنوات من الخبرة الإبداعية في التوجيه الإبداعي وإنتاج الفيديو والمونتاج والسرد البصري والموشن جرافيك والتقنيات البصرية المدعومة بالذكاء الاصطناعي.</span></p><div class="actions"><a class="btn primary" href="#work">Explore work ↘<span class="ar" lang="ar">استكشف الأعمال</span></a><a class="btn" href="#contact">Get in touch ↗<span class="ar" lang="ar">تواصل معي</span></a></div></div><div class="portrait-wrap"><div class="portrait"><img id="portrait" alt="Ahmed Zidan | أحمد زيدان" hidden onload="this.hidden=false;const p=document.getElementById('portraitPlaceholder');if(p)p.hidden=true" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://raw.githubusercontent.com/ahmedzidanvid/ahmedzidanvid.github.io/main/portrait.jpg'}else{this.hidden=true}" src="./portrait.jpg?v=2.5"><div class="portrait-placeholder" id="portraitPlaceholder"><b>AZ.</b><span class="mono">PORTRAIT PENDING</span><span class="ar" lang="ar">الصورة الشخصية قريبًا</span></div><div class="az-portrait-dof" aria-hidden="true"></div><div class="az-portrait-grain" aria-hidden="true"></div></div><div class="focus" aria-hidden="true"></div><div class="portrait-tag mono" id="azCameraControls" aria-label="Interactive camera simulator / محاكاة إعدادات الكاميرا">
+<div class="az-camera-top"><span><span class="dot"></span>MANUAL MODE</span><button id="azCameraReset" type="button" aria-label="Reset camera settings / إعادة ضبط الإعدادات" title="Reset / إعادة ضبط">↺</button></div>
+<div class="az-camera-settings" role="group" aria-label="Exposure settings"><button type="button" data-camera="shutter" aria-expanded="false" aria-controls="azCameraDial"><span>SHUTTER</span><strong id="azShutterValue">1/125</strong></button><button type="button" data-camera="iso" aria-expanded="false" aria-controls="azCameraDial"><span>ISO</span><strong id="azIsoValue">400</strong></button><button type="button" data-camera="aperture" aria-expanded="false" aria-controls="azCameraDial"><span>APERTURE</span><strong id="azApertureValue">f/4</strong></button></div>
+<div id="azCameraDial" hidden><div class="az-camera-dial-head"><label for="azCameraRange" id="azCameraDialLabel">SHUTTER</label><output id="azCameraDialValue" for="azCameraRange">1/125</output><button type="button" id="azCameraClose" aria-label="Close adjustment / إغلاق التحكم">×</button></div><div class="az-camera-adjust"><button type="button" id="azCameraPrev" aria-label="Previous value / القيمة السابقة">−</button><input id="azCameraRange" type="range" min="0" max="14" step="1" value="9"><button type="button" id="azCameraNext" aria-label="Next value / القيمة التالية">+</button></div><div id="azCameraHint" class="ar" lang="ar"></div></div>
+<div class="az-camera-note"><span id="azCameraEV">EV +0.0</span><span>SIM / محاكاة</span></div>
+</div></div><figure id="heroMotion" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture></video><video muted playsinline loop preload="none" disablepictureinpicture></video></figure><button id="heroMotionToggle" type="button" aria-label="Pause background motion / إيقاف حركة الخلفية" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="mono">MOTION</span></button></div>
 <div class="livebar" aria-label="World clocks and session duration"><div class="clock"><div class="label">EGYPT / CAIRO</div><time id="cairo">--:--:--</time><span class="ar" lang="ar">مصر · القاهرة</span></div><div class="clock"><div class="label">KSA / RIYADH</div><time id="riyadh">--:--:--</time><span class="ar" lang="ar">السعودية · الرياض</span></div><div class="clock"><div class="label">GMT / UTC+0</div><time id="gmt">--:--:--</time><span class="ar" lang="ar">توقيت جرينتش</span></div><div class="clock session"><div class="label">SESSION / ELAPSED</div><time id="session">00:00:00</time><span class="ar" lang="ar">مدة الزيارة</span></div></div>
 <div class="stats"><div class="stat"><strong id="years">8+</strong><span class="mono">Years of experience</span><span class="ar" lang="ar">سنوات الخبرة</span></div><div class="stat"><strong id="completed">600+</strong><span class="mono">Completed projects</span><span class="ar" lang="ar">مشروع مكتمل</span></div><div class="stat"><strong id="visits">—</strong><span class="mono">Site visits</span><span class="ar" id="visitsAr" lang="ar">في انتظار بيانات العداد</span></div></div></section>
 <section class="reveal" aria-label="Showreel"><div class="reel"><img id="reelPoster" alt="" hidden><div class="reelhead mono"><span><span class="dot"></span> MASTER / SHOWREEL</span><span>AZ — 01</span></div><div class="reelcenter"><button class="play" id="reelPlay" aria-label="Play showreel / تشغيل الفيديو">▶</button><div class="reelword">SHOWREEL<span class="ar" lang="ar">مختارات من أعمالي</span><span id="reelStatus" class="mono muted" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.08em">VIDEO COMING SOON / قريبًا</span></div></div><div class="reelfoot mono"><span>PICTURE / SOUND / MOTION</span><span>25 FPS</span></div></div><div class="timeline" id="timeline" aria-hidden="true"></div></section>
@@ -662,7 +697,42 @@ if(c.available===false){$('#status').textContent='CURRENTLY BOOKED';$('#statusAr
 $('#year').textContent=new Date().getFullYear();if(c.updated){$('#updated').textContent='UPDATED / '+c.updated;$('#updated').append(ar('آخر تحديث'));$('#updated').hidden=false}
 for(let i=0;i<24;i++)$('#timeline').append(el('span'));
 let start=Date.now();try{const s=Number(sessionStorage.getItem('az-start'));if(s>0&&s<=start)start=s;else sessionStorage.setItem('az-start',String(start))}catch{}
-const fmt=zone=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const zones=[['cairo',fmt('Africa/Cairo')],['riyadh',fmt('Asia/Riyadh')],['gmt',fmt('UTC')]];const pad=n=>String(n).padStart(2,'0');const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')};function tick(){const now=new Date();zones.forEach(([id,f])=>$('#'+id).textContent=f.format(now));$('#session').textContent=hms(now-start)}tick();setInterval(tick,250);function tc(){const ms=Math.max(0,Date.now()-start);$('#timecode').textContent=hms(ms)+':'+pad(Math.floor(ms%1000/40))}tc();setInterval(tc,reduced?1000:40);
+const fmt=zone=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const zones=[['cairo',fmt('Africa/Cairo')],['riyadh',fmt('Asia/Riyadh')],['gmt',fmt('UTC')]];const pad=n=>String(n).padStart(2,'0');const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')};function tick(){const now=new Date();zones.forEach(([id,f])=>$('#'+id).textContent=f.format(now));$('#session').textContent=hms(now-start)}tick();setInterval(tick,250);
+/* Interactive exposure preview — affects the portrait only, never gallery media. */
+(function initPortraitCamera(){
+ const dock=$('#azCameraControls'),photo=$('#portrait'),frame=photo?.closest('.portrait'),wrap=photo?.closest('.portrait-wrap');if(!dock||!photo||!frame||!wrap)return;
+ const modes={
+ shutter:{label:'SHUTTER',values:[1,1/2,1/4,1/8,1/15,1/30,1/50,1/60,1/100,1/125,1/250,1/500,1/1000,1/2000,1/4000],display:['1s','1/2','1/4','1/8','1/15','1/30','1/50','1/60','1/100','1/125','1/250','1/500','1/1000','1/2000','1/4000'],initial:9,output:$('#azShutterValue'),hint:'الشاتر الأبطأ يزيد الإضاءة ويحاكي ضبابية الحركة.'},
+ iso:{label:'ISO',values:[50,100,200,400,800,1600,3200,6400,12800,25600],initial:3,output:$('#azIsoValue'),hint:'الآيزو الأعلى يزيد الإضاءة والتحبّب في الصورة.'},
+ aperture:{label:'APERTURE',values:[1.4,1.8,2,2.8,4,5.6,8,11,16,22],initial:4,output:$('#azApertureValue'),hint:'الفتحة الأوسع تزيد الإضاءة وتحاكي العزل على أطراف الصورة.'}
+ };
+ const state={shutter:9,iso:3,aperture:4},dial=$('#azCameraDial'),range=$('#azCameraRange'),prev=$('#azCameraPrev'),next=$('#azCameraNext'),buttons=[...dock.querySelectorAll('[data-camera]')];let active=null;
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+ function display(k){const m=modes[k],i=state[k];return m.display?m.display[i]:k==='aperture'?'f/'+m.values[i]:String(m.values[i])}
+ function apply(){
+  const shutter=modes.shutter.values[state.shutter],iso=modes.iso.values[state.iso],ap=modes.aperture.values[state.aperture];
+  const ev=Math.log2(shutter/(1/125))+Math.log2(iso/400)+2*Math.log2(4/ap);
+  const exposure=clamp(Math.pow(2,ev*.48),.12,3.5),motion=clamp(Math.log2(shutter/(1/125))-.6,0,7)*.65,grain=clamp(Math.log2(iso/400),0,6)*.095,dof=clamp(Math.log2(4/ap),0,2)*4;
+  frame.style.setProperty('--az-camera-brightness',exposure.toFixed(3));frame.style.setProperty('--az-camera-motion',motion.toFixed(2)+'px');frame.style.setProperty('--az-camera-grain',grain.toFixed(3));frame.style.setProperty('--az-camera-dof',dof.toFixed(2)+'px');frame.style.setProperty('--az-camera-dof-opacity',dof>0?'1':'0');
+  Object.keys(modes).forEach(k=>modes[k].output.textContent=display(k));$('#azCameraEV').textContent='EV '+(ev>=-.00001?'+':'')+(Math.abs(ev)<.00001?0:ev).toFixed(1);
+  if(active){const m=modes[active],i=state[active];range.value=String(i);range.setAttribute('aria-valuetext',display(active));$('#azCameraDialValue').textContent=display(active);prev.disabled=i===0;next.disabled=i===m.values.length-1}
+ }
+ function choose(k){
+  active=k;dial.hidden=!k;wrap.classList.toggle('az-camera-open',!!k);buttons.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.camera===k)));
+  if(k){const m=modes[k];$('#azCameraDialLabel').textContent=m.label;range.min='0';range.max=String(m.values.length-1);$('#azCameraHint').textContent=m.hint}apply();
+ }
+ function step(n){if(!active)return;state[active]=clamp(state[active]+n,0,modes[active].values.length-1);apply()}
+ buttons.forEach(b=>b.addEventListener('click',()=>choose(active===b.dataset.camera?null:b.dataset.camera)));
+ range.addEventListener('input',()=>{if(active){state[active]=Number(range.value);apply()}});
+ prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+ range.addEventListener('wheel',e=>{if(!active||!e.deltaY)return;e.preventDefault();step(e.deltaY<0?1:-1)},{passive:false});
+ $('#azCameraClose').addEventListener('click',()=>{const b=buttons.find(x=>x.dataset.camera===active);choose(null);b?.focus({preventScroll:true})});
+ $('#azCameraReset').addEventListener('click',()=>{Object.keys(modes).forEach(k=>state[k]=modes[k].initial);apply()});
+ document.addEventListener('pointerdown',e=>{if(active&&!dock.contains(e.target))choose(null)});
+ dock.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.stopPropagation();const b=buttons.find(x=>x.dataset.camera===active);choose(null);b?.focus({preventScroll:true})}});
+ apply();
+})();
+
 
 
 const cats=[['commercial','Commercials','الإعلانات التجارية'],['sports','Sports & Fitness','الرياضة واللياقة البدنية'],['fashion','Fashion','الأزياء والموضة'],['real-estate','Real Estate','التسويق العقاري'],['weddings','Wedding Films','أفلام الزفاف'],['ai','AI & VFX','الذكاء الاصطناعي والمؤثرات البصرية']];
@@ -696,7 +766,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGall
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.3';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.4';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
