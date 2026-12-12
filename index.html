@@ -430,6 +430,15 @@ html.az-enter-animation .stats{animation-delay:.48s}
 :root[data-az-theme="white"] #heroMotion video.is-visible{opacity:.27}
 @media(max-width:650px){#heroMotion{inset:0 -9px}#heroMotion:after{background:linear-gradient(180deg,var(--bg),transparent 16%,color-mix(in srgb,var(--bg) 55%,transparent) 35%,color-mix(in srgb,var(--bg) 85%,transparent) 68%,var(--bg))}#heroMotionToggle{top:4px}}
 @media(prefers-reduced-motion:reduce){#heroMotion,#heroMotionToggle{display:none!important}}
+
+/* AZ 5.3 — balanced two-column units; widescreen projects span two portrait tracks */
+#galleryBody .gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;justify-content:start;align-items:stretch;gap:17px}
+#galleryBody .gallery>.project{min-width:0}
+#galleryBody .gallery>.project-wide{grid-column:span 2}
+#galleryBody .gallery>.empty{grid-column:1/-1}
+#galleryBody .project-wide .thumb{aspect-ratio:16/9}
+@media(max-width:900px){#galleryBody .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:420px){#galleryBody .gallery{gap:8px}#galleryBody .project{padding:6px}#galleryBody .project h3{font-size:12px}}
 </style><script>try{const t=localStorage.getItem('az-theme');if(['burgundy','gold','white','black','blue'].includes(t))document.documentElement.dataset.azTheme=t}catch{}</script>
 <script>
 window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
@@ -661,19 +670,33 @@ const subs=[['food','Food & Beverage','المطاعم والمشروبات'],['e
 const subids=subs.map(x=>x[0]),labels=new Map([...cats,...subs,['all','All work','كل الأعمال']].map(x=>[x[0],x]));
 const modal=$('#workGallery'),body=$('#galleryBody'),allButton=$('#allProjects'),buttons=new Map();let galleryId='all',galleryOrigin=null,closeTimer=0,closing=false,previousOverflow='';
 function empty(en,arab){const n=el('div','empty',en);n.append(ar(arab));return n}
-function matching(id){return projects.filter(p=>id==='all'||(id==='commercial'?subids.includes(p.category):p.category===id)).sort((a,b)=>Number(!!b.featured)-Number(!!a.featured))}
+function matching(id){return projects.filter(p=>id==='all'||(id==='commercial'?subids.includes(p.category):p.category===id))}
+const galleryRotationMs=2*60*60*1000;
+function isLandscape(p){const m=String(p.aspect||'9/16').match(/^(\d+)\s*\/\s*(\d+)$/);return !!m&&Number(m[1])>Number(m[2])}
+function seededGalleryShuffle(items,key){
+ let seed=2166136261;for(let i=0;i<key.length;i++)seed=Math.imul(seed^key.charCodeAt(i),16777619)>>>0;
+ const arr=items.slice();for(let i=arr.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=Math.floor(seed/4294967296*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr
+}
+function rotatingGalleryOrder(id,items,slot=Math.floor(Date.now()/galleryRotationMs)){
+ const portrait=seededGalleryShuffle(items.filter(p=>!isLandscape(p)),id+'|portrait|'+slot);
+ const landscape=items.filter(isLandscape).map(p=>[p]);
+ const units=landscape.slice();for(let i=0;i+1<portrait.length;i+=2)units.push(portrait.slice(i,i+2));
+ const packed=seededGalleryShuffle(units,id+'|rows|'+slot).flat();
+ if(portrait.length%2)packed.push(portrait[portrait.length-1]);
+ return packed;
+}
 function countText(id){return String(matching(id).length).padStart(2,'0')+' / PROJECTS'}
 function makeProject(p){
- const a=el('article','project'),b=el('button','thumb');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));
+ const a=el('article','project'),b=el('button','thumb');if(isLandscape(p))a.classList.add('project-wide');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));
  if(typeof p.aspect==='string'&&/^\d+\s*\/\s*\d+$/.test(p.aspect))b.style.aspectRatio=p.aspect;
  const img=el('img');img.alt=p.title||'Project thumbnail';img.loading='eager';img.decoding='async';img.width=720;img.height=1280;img.style.opacity='0';b.append(img,el('span','playmini','▶'));const posterUrl=safe(p.poster);if(posterUrl){img.onload=()=>{img.style.opacity='1'};img.onerror=()=>{img.style.opacity='0'};img.src=posterUrl;}else img.hidden=true;b.onclick=()=>openVideo(p);
  const h=el('h3','',p.title||'Project');if(p.ar)h.append(ar(p.ar));const d=el('p','',[p.client,p.role].filter(Boolean).join(' / '));if(p.roleAr)d.append(ar(p.roleAr));a.append(b,h,d);if(p.description||p.descriptionAr){const desc=el('p','project-description',p.description||'');if(p.descriptionAr)desc.append(ar(p.descriptionAr));a.append(desc)}return a
 }
-function appendGallery(host,id){const grid=el('div','gallery'),list=matching(id);if(list.length)list.forEach(p=>grid.append(makeProject(p)));else grid.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));host.append(grid)}
+function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGalleryOrder(id,matching(id));if(list.length)list.forEach(p=>grid.append(makeProject(p)));else grid.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));host.append(grid)}
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.1';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.3';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
