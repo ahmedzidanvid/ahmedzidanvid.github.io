@@ -668,7 +668,21 @@ const c={...backup,...external};
 // The embedded publication snapshot repairs a missing or older cached manifest.
 const expected=Array.isArray(backup.projects)?backup.projects:[],received=Array.isArray(external.projects)?external.projects:[];
 const manifestOK=Array.isArray(external.projects)&&external.projects.every(p=>p&&typeof p.video==='string'&&typeof p.category==='string');
-const projects=manifestOK?received:expected;c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Keep the ten highlighted projects available even if the browser receives a legacy manifest during publication.
+function reconcilePortfolio(embedded,remote,valid){
+ const snapshot=embedded.filter(p=>p.selectedWork===true);
+ if(!valid)return embedded.slice();
+ const byVideo=new Map(snapshot.map(p=>[p.video,p]));
+ const seen=new Set();
+ const merged=remote.map(p=>{
+  const known=byVideo.get(p.video);seen.add(p.video);
+  if(!known)return p;
+  return p.category==='selected'||p.selectedWork!==true?{...p,...known}:p;
+ });
+ for(const p of snapshot)if(!seen.has(p.video))merged.push(p);
+ return merged;
+}
+const projects=reconcilePortfolio(expected,received,manifestOK);c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{const u=new URL(value,location.href);return allowed.includes(u.protocol)?u.href:''}catch{return ''}}
 
 /* Background playback is independent from the gallery player and analytics. */
@@ -802,7 +816,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGall
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V6.0';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V6.0.2';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
