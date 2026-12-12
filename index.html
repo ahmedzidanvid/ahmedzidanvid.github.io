@@ -470,16 +470,15 @@ html.az-enter-animation .stats{animation-delay:.48s}
 @media(max-width:650px){.portrait-wrap{margin-bottom:106px}.portrait-wrap.az-camera-open{margin-bottom:230px}#azCameraControls{width:100%;padding:7px}.az-camera-settings button{font-size:7px}.az-camera-settings button strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.portrait #portrait,.az-portrait-dof,.az-portrait-grain{transition:none}}
 
-/* AZ 5.6 — native stacked slide scrolling, no scroll hijacking */
-html.az-stacked body{overflow-x:clip}
-html.az-stacked #top{width:100%;max-width:none;margin:0;isolation:isolate}
-html.az-stacked #top>.az-slide-marker{display:block;height:0;margin:0;padding:0;pointer-events:none}
-html.az-stacked #top>.az-slide{position:sticky;top:var(--az-slide-top,var(--az-header-height,75px));min-height:var(--az-slide-height,calc(100dvh - 75px));z-index:var(--az-slide-z,1);padding-inline:max(32px,calc((100% - 1180px)/2));padding-bottom:32px;background:var(--bg);background-image:radial-gradient(ellipse at 85% 0%,var(--az-c8,#5d20312b),transparent 65%);overflow:visible;opacity:1!important;transform:none!important;transition:none!important;scroll-margin-top:0;filter:var(--az-slide-filter,none)}
-html.az-stacked #top>.az-slide:not(.hero){padding-top:clamp(24px,5vh,54px)}
-html.az-stacked #top>.az-slide.az-slide-covered{pointer-events:none}
-html.az-stacked #top>.footer{position:relative;z-index:12;background:var(--bg);padding-inline:max(32px,calc((100% - 1180px)/2));margin:0}
-@media(max-width:650px){html.az-stacked #top>.az-slide,html.az-stacked #top>.footer{padding-inline:16px}html.az-stacked #top>.az-slide{padding-bottom:24px}}
-@media(prefers-reduced-motion:reduce){html.az-stacked #top>.az-slide{position:relative;top:auto;filter:none!important;min-height:0}}
+/* AZ 5.7 — only the introduction has a stacked exit. The rest is normal page flow. */
+html.az-hero-stack body{overflow-x:clip}
+html.az-hero-stack #top{isolation:isolate}
+html.az-hero-stack #top>.hero{position:sticky;top:var(--az-hero-top,75px);z-index:1;filter:var(--az-intro-filter,none)}
+html.az-hero-stack #top>.hero.az-slide-covered{visibility:hidden;pointer-events:none}
+html.az-hero-stack .az-after-intro{position:relative;z-index:2;min-width:0}
+html.az-hero-stack .az-after-intro.az-intro-crossing:before{content:'';position:absolute;inset:0 calc((100% - 100vw)/2);background:var(--bg);pointer-events:none;z-index:-1}
+html.az-hero-stack .az-after-intro.az-intro-crossing>.az-intro-reel{opacity:1!important;transform:none!important;transition:none!important;filter:var(--az-reel-filter,none)}
+@media(prefers-reduced-motion:reduce){html.az-hero-stack #top>.hero{position:relative;top:auto;filter:none!important;visibility:visible;pointer-events:auto}}
 </style><script>try{const t=localStorage.getItem('az-theme');if(['burgundy','gold','white','black','blue'].includes(t))document.documentElement.dataset.azTheme=t}catch{}</script>
 <script>
 window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
@@ -777,7 +776,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGall
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.6';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.7';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
@@ -1116,81 +1115,39 @@ window.addEventListener('scroll',refresh,{passive:true,capture:true});window.add
 })();
 
 
-/* A slide remains sticky after its full content has been read.
-   The next slide enters naturally with the finger/wheel and covers it. */
-(function initStackedSlides(){
- const root=document.documentElement,main=document.getElementById('top'),header=document.querySelector('.header');
- if(!main||!header||!('ResizeObserver'in window)||!CSS.supports('position','sticky'))return;
- const panels=[...main.children].filter(n=>n.tagName==='SECTION'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
- if(panels.length<2)return;
- const markers=panels.map((p,i)=>{const m=document.createElement('div');m.className='az-slide-marker';m.setAttribute('aria-hidden','true');p.before(m);p.classList.add('az-slide');p.style.setProperty('--az-slide-z',String(i+1));return m});
- // The feedback envelope must remain viewport-fixed even when its slide is blurred.
- const envelope=document.getElementById('feedbackEnvelope');if(envelope)document.body.append(envelope);
- let enabled=false,head=0,vh=0,raf=0,settle=0,lastY=window.scrollY,direction=0,touching=false,navigatingUntil=0,heroCovered=false,initialized=false;
- const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const blur=(p)=>Math.round(6*clamp(p,0,1)*10)/10;
+/* One cover transition from the introduction into the showreel, then native scrolling. */
+(function initIntroStack(){
+ const root=document.documentElement,main=document.getElementById('top'),header=document.querySelector('.header'),hero=main?.querySelector(':scope > .hero'),reel=hero?.nextElementSibling;
+ if(!main||!header||!hero||!reel||reel.getAttribute('aria-label')!=='Showreel'||!('ResizeObserver'in window)||!CSS.supports('position','sticky'))return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),rest=document.createElement('div');
+ rest.className='az-after-intro';reel.before(rest);while(rest.nextSibling)rest.append(rest.nextSibling);reel.classList.add('az-intro-reel');
+ let enabled=false,head=0,vh=0,raf=0,timer=0,lastY=window.scrollY,direction=0,touching=false,covered=false,settling=false;
+ const clamp=n=>Math.max(0,Math.min(1,n)),blur=n=>(Math.round(6*clamp(n)*10)/10);
  function busy(){return !window.AZ_WELCOME_ENTERED||document.hidden||!!document.querySelector('dialog[open]')||!!document.activeElement?.closest('input,textarea,select,[contenteditable="true"]')}
- function measure(){
-  if(!enabled)return;
-  head=header.getBoundingClientRect().height;vh=Math.max(1,window.innerHeight-head);
-  main.style.setProperty('--az-header-height',head+'px');main.style.setProperty('--az-slide-height',vh+'px');
-  panels.forEach(p=>{const top=head-Math.max(0,p.offsetHeight-vh);p.style.setProperty('--az-slide-top',top+'px')});
-  draw();
- }
+ function progress(){return clamp((head+vh-rest.getBoundingClientRect().top)/vh)}
  function draw(){
   raf=0;if(!enabled)return;
-  const tops=markers.map(m=>m.getBoundingClientRect().top),values=panels.map(()=>0);
-  let covered=0;for(let i=1;i<tops.length;i++)if(tops[i]<=head+0.5)covered=i;
-  for(let i=1;i<tops.length;i++){const p=clamp((head+vh-tops[i])/vh,0,1);if(p>0&&p<1){values[i]=Math.max(values[i],blur(1-p));values[i-1]=Math.max(values[i-1],blur(p));}}
-  panels.forEach((p,i)=>{const hidden=i<covered;p.classList.toggle('az-slide-covered',hidden);p.style.setProperty('--az-slide-filter',hidden||values[i]===0?'none':'blur('+values[i]+'px)')});
-  const coveredNow=covered>0;if(coveredNow!==heroCovered){heroCovered=coveredNow;document.dispatchEvent(new CustomEvent('az:slide-visibility'))}
+  const p=progress(),hidden=p>=1,crossing=p>0&&p<1;
+  rest.classList.toggle('az-intro-crossing',crossing);
+  hero.style.setProperty('--az-intro-filter',crossing?'blur('+blur(p)+'px)':'none');
+  reel.style.setProperty('--az-reel-filter',crossing?'blur('+blur(1-p)+'px)':'none');
+  if(hidden)reel.classList.add('shown');
+  hero.classList.toggle('az-slide-covered',hidden);
+  if(hidden!==covered){covered=hidden;document.dispatchEvent(new CustomEvent('az:slide-visibility'))}
  }
- function requestDraw(){if(!raf)raf=requestAnimationFrame(draw)}
- function absoluteY(m){return m.getBoundingClientRect().top+window.scrollY}
- function go(y,smooth=true){navigatingUntil=Date.now()+1300;window.scrollTo({top:Math.max(0,y),behavior:smooth&&!reduce.matches?'smooth':'instant'})}
+ function measure(){if(!enabled)return;head=header.getBoundingClientRect().height;vh=Math.max(1,innerHeight-head);hero.style.setProperty('--az-hero-top',(head-Math.max(0,hero.offsetHeight-vh))+'px');draw()}
  function snap(){
-  if(!enabled||touching||busy()||Date.now()<navigatingUntil||!direction)return;
-  for(let i=1;i<markers.length;i++){
-   const top=markers[i].getBoundingClientRect().top,p=(head+vh-top)/vh;
-   if(p>0&&p<1){
-    if(direction>0&&p>=.75)go(absoluteY(markers[i])-head);
-    else if(direction<0&&p<=.25)go(absoluteY(markers[i])-(head+vh));
-    return;
-   }
-  }
+  if(!enabled||touching||busy()||settling||!direction)return;
+  const p=progress();if(p<=0||p>=1)return;
+  if(direction>0&&p>=.75||direction<0&&p<=.25){const y=rest.getBoundingClientRect().top+window.scrollY-(direction>0?head:head+vh);settling=true;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});setTimeout(()=>settling=false,800)}
  }
- function onScroll(){const y=window.scrollY;if(Math.abs(y-lastY)>.5)direction=y>lastY?1:-1;lastY=y;requestDraw();clearTimeout(settle);settle=setTimeout(snap,180)}
- function findPanel(target){return panels.findIndex(p=>p===target||p.contains(target))}
- function navigateHash(hash,smooth=true){
-  if(!enabled)return false;let id;try{id=decodeURIComponent(hash.slice(1))}catch{return false}
-  if(id==='top'){go(0,smooth);return true}
-  const dest=document.getElementById(id);if(!dest)return false;const i=findPanel(dest);if(i<0)return false;
-  go(absoluteY(markers[i])-head,smooth);return true;
- }
- document.addEventListener('click',e=>{
-  if(!enabled||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!(e.target instanceof Element))return;
-  const a=e.target.closest('a[href^="#"]');if(!a||a.closest('dialog'))return;const hash=a.getAttribute('href');if(!hash||hash==='#'||!navigateHash(hash))return;
-  e.preventDefault();if(location.hash!==hash)history.pushState(null,'',hash);
- });
- window.addEventListener('hashchange',()=>navigateHash(location.hash,false));
- document.addEventListener('focusin',e=>{
-  if(!enabled||busy()||!(e.target instanceof Element))return;
-  const i=findPanel(e.target);if(i>=0&&panels[i].classList.contains('az-slide-covered'))go(absoluteY(markers[i])-head,false);
- });
- window.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('resize',measure,{passive:true});
- window.addEventListener('touchstart',()=>{touching=true;clearTimeout(settle)},{passive:true});
- const releaseTouch=()=>{touching=false;clearTimeout(settle);settle=setTimeout(snap,180)};
- window.addEventListener('touchend',releaseTouch,{passive:true});window.addEventListener('touchcancel',releaseTouch,{passive:true});
- const ro=new ResizeObserver(measure);ro.observe(header);panels.forEach(p=>ro.observe(p));
- function configure(){
-  enabled=!reduce.matches;root.classList.toggle('az-stacked',enabled);
-  if(enabled){measure();if(!initialized&&location.hash&&window.AZ_WELCOME_ENTERED)requestAnimationFrame(()=>navigateHash(location.hash,false));}
-  else{clearTimeout(settle);panels.forEach(p=>{p.classList.remove('az-slide-covered');p.style.removeProperty('--az-slide-filter')});heroCovered=false;document.dispatchEvent(new CustomEvent('az:slide-visibility'))}
-  initialized=true;
- }
- document.addEventListener('az:entered',()=>{measure();if(location.hash)requestAnimationFrame(()=>navigateHash(location.hash,false))});
- reduce.addEventListener?.('change',configure);configure();
+ function onScroll(){const y=window.scrollY;if(Math.abs(y-lastY)>.5)direction=y>lastY?1:-1;lastY=y;if(!enabled)return;if(!raf)raf=requestAnimationFrame(draw);clearTimeout(timer);timer=setTimeout(snap,180)}
+ function touchEnd(){touching=false;clearTimeout(timer);timer=setTimeout(snap,180)}
+ window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',measure,{passive:true});
+ window.addEventListener('touchstart',()=>{touching=true;clearTimeout(timer)},{passive:true});window.addEventListener('touchend',touchEnd,{passive:true});window.addEventListener('touchcancel',touchEnd,{passive:true});
+ const ro=new ResizeObserver(measure);ro.observe(header);ro.observe(hero);
+ function configure(){enabled=!reduce.matches;root.classList.toggle('az-hero-stack',enabled);if(enabled)measure();else{clearTimeout(timer);hero.classList.remove('az-slide-covered');rest.classList.remove('az-intro-crossing');hero.style.removeProperty('--az-intro-filter');reel.style.removeProperty('--az-reel-filter');covered=false;document.dispatchEvent(new CustomEvent('az:slide-visibility'))}}
+ document.addEventListener('az:entered',measure);reduce.addEventListener?.('change',configure);configure();
 })();
 
 }
