@@ -819,7 +819,7 @@ function rotatingGalleryOrder(id,items,slot=Math.floor(Date.now()/galleryRotatio
  if(portrait.length%2)packed.push(portrait[portrait.length-1]);
  return packed;
 }
-function countText(id){return String(matching(id).length).padStart(2,'0')+' / PROJECTS'}
+function countText(id){const n=matching(id).length;return n+(n===1?' PROJECT':' PROJECTS')}
 function makeProject(p){
  const a=el('article','project'),b=el('button','thumb');if(isLandscape(p))a.classList.add('project-wide');b.type='button';b.setAttribute('aria-label','Play '+(p.title||'project'));
  if(typeof p.aspect==='string'&&/^\d+\s*\/\s*\d+$/.test(p.aspect))b.style.aspectRatio=p.aspect;
@@ -830,7 +830,7 @@ function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGall
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V6.1.2';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id);
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
