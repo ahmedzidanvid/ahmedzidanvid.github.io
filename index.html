@@ -479,6 +479,29 @@ html.az-hero-stack .az-after-intro{position:relative;z-index:2;min-width:0}
 html.az-hero-stack .az-after-intro.az-intro-crossing:before{content:'';position:absolute;inset:0 calc((100% - 100vw)/2);background:var(--bg);pointer-events:none;z-index:-1}
 html.az-hero-stack .az-after-intro.az-intro-crossing>.az-intro-reel{opacity:1!important;transform:none!important;transition:none!important;filter:var(--az-reel-filter,none)}
 @media(prefers-reduced-motion:reduce){html.az-hero-stack #top>.hero{position:relative;top:auto;filter:none!important;visibility:visible;pointer-events:auto}}
+
+/* AZ 5.9 — live cinematic project strip */
+#selectedWorks{padding-top:26px}
+.az-filmstrip-head{align-items:flex-end;gap:12px;margin-bottom:16px}
+.az-filmstrip-head h2{font-size:clamp(32px,5vw,64px)}
+.az-filmstrip-actions{display:flex;gap:7px;flex-shrink:0}
+.az-filmstrip{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;touch-action:pan-x pan-y;border-block:1px solid var(--line);padding:10px 0;outline-offset:3px}
+.az-filmstrip::-webkit-scrollbar{display:none}
+.az-filmstrip-track{display:flex;width:max-content;gap:0;align-items:stretch}
+.az-filmstrip-group{display:flex;flex:none;gap:12px;padding-right:12px}
+.az-film-card{width:clamp(255px,34vw,440px);flex:none;display:block;text-align:left;min-width:0;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.az-film-card:hover,.az-film-card:focus-visible{border-color:var(--rose)}
+.az-film-preview{aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate;background:#100e11}
+.az-film-preview img,.az-film-preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.az-film-preview video{opacity:0;transition:opacity .28s ease;pointer-events:none}
+.az-film-preview video.az-preview-playing{opacity:1}
+.az-film-play{position:absolute;z-index:2;right:9px;bottom:9px;border-radius:50%;width:32px;height:32px;background:#0009;color:#fff;display:grid;place-items:center;font-size:12px}
+.az-film-caption{display:grid;gap:4px;padding:9px 11px}
+.az-film-caption strong{font-size:12px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.az-film-caption small{font-size:10px;color:var(--muted);line-height:1.4}
+.az-filmstrip-foot{display:flex;align-items:center;justify-content:space-between;font-size:9px;gap:8px;padding:10px 0}
+@media(max-width:650px){.az-filmstrip-head{align-items:flex-start}.az-film-card{width:min(78vw,355px)}.az-filmstrip-group{gap:9px;padding-right:9px}.az-filmstrip-actions .filter{font-size:10px;min-height:38px;padding:6px 8px}.az-filmstrip-foot{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.az-film-preview video{transition:none}}
 </style><script>try{const t=localStorage.getItem('az-theme');if(['burgundy','gold','white','black','blue'].includes(t))document.documentElement.dataset.azTheme=t}catch{}</script>
 <script>
 window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
@@ -505,9 +528,12 @@ window.goatcounter={path:'/',title:'Ahmed Zidan — Portfolio'};
 </div></div><figure id="heroMotion" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture></video><video muted playsinline loop preload="none" disablepictureinpicture></video></figure><button id="heroMotionToggle" type="button" aria-label="Pause background motion / إيقاف حركة الخلفية" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span><span class="mono">MOTION</span></button></div>
 <div class="livebar" aria-label="World clocks and session duration"><div class="clock"><div class="label">EGYPT / CAIRO</div><time id="cairo">--:--:--</time><span class="ar" lang="ar">مصر · القاهرة</span></div><div class="clock"><div class="label">KSA / RIYADH</div><time id="riyadh">--:--:--</time><span class="ar" lang="ar">السعودية · الرياض</span></div><div class="clock"><div class="label">GMT / UTC+0</div><time id="gmt">--:--:--</time><span class="ar" lang="ar">توقيت جرينتش</span></div><div class="clock session"><div class="label">SESSION / ELAPSED</div><time id="session">00:00:00</time><span class="ar" lang="ar">مدة الزيارة</span></div></div>
 <div class="stats"><div class="stat"><strong id="years">8+</strong><span class="mono">Years of experience</span><span class="ar" lang="ar">سنوات الخبرة</span></div><div class="stat"><strong id="completed">600+</strong><span class="mono">Completed projects</span><span class="ar" lang="ar">مشروع مكتمل</span></div><div class="stat"><strong id="visits">—</strong><span class="mono">Site visits</span><span class="ar" id="visitsAr" lang="ar">في انتظار بيانات العداد</span></div></div></section>
-<section class="reveal" aria-label="Showreel"><div class="reel"><img id="reelPoster" alt="" hidden><div class="reelhead mono"><span><span class="dot"></span> MASTER / SHOWREEL</span><span>AZ — 01</span></div><div class="reelcenter"><button class="play" id="reelPlay" aria-label="Play showreel / تشغيل الفيديو">▶</button><div class="reelword">SHOWREEL<span class="ar" lang="ar">مختارات من أعمالي</span><span id="reelStatus" class="mono muted" style="display:block;margin-top:10px;font-size:10px;letter-spacing:.08em">VIDEO COMING SOON / قريبًا</span></div></div><div class="reelfoot mono"><span>PICTURE / SOUND / MOTION</span><span>25 FPS</span></div></div><div class="timeline" id="timeline" aria-hidden="true"></div></section>
-<section id="work" class="section reveal"><div class="sectionhead"><div><div class="mono rose">THE WORK</div><h2>Selected work<span class="rose">.</span></h2><span class="ar" lang="ar">مختارات من الأعمال والمشاريع</span></div><button id="allProjects" class="filter" aria-haspopup="dialog" aria-controls="workGallery">All work<span class="ar" lang="ar">كل الأعمال</span></button></div><div class="category-grid" id="categories"></div></section>
-<section id="clients" class="section reveal"><div class="sectionhead"><div><div class="mono rose">COLLABORATIONS</div><h2>Selected clients<span class="rose">.</span></h2><span class="ar" lang="ar">عملاء وشركاء مختارون</span></div></div><div class="client-grid" id="clientGrid"></div></section>
+<section class="reveal" id="selectedWorks" aria-label="Selected Works">
+<div class="sectionhead az-filmstrip-head"><div><div class="mono rose">FEATURED PROJECTS</div><h2>Selected Works<span class="rose">.</span></h2><span class="ar" lang="ar">أعمال مختارة</span></div><div class="az-filmstrip-actions"><button class="filter" id="azStripPause" type="button" aria-pressed="false">Ⅱ Pause<span class="ar" lang="ar">إيقاف الحركة</span></button><button class="filter" id="azStripAll" type="button">View all ↗<span class="ar" lang="ar">عرض الكل</span></button></div></div>
+<div id="azFilmstrip" class="az-filmstrip" aria-label="Selected project previews" tabindex="0"><div id="azFilmstripTrack" class="az-filmstrip-track"></div></div>
+<div class="az-filmstrip-foot mono muted"><span><span class="dot"></span>PICTURE / SOUND / MOTION</span><span>SWIPE · TAP TO PLAY</span></div>
+</section>
+<section id="work" class="section reveal"><div class="sectionhead"><div><div class="mono rose">THE WORK</div><h2>Explore the portfolio<span class="rose">.</span></h2><span class="ar" lang="ar">تصفح الأعمال حسب التصنيف</span></div><button id="allProjects" class="filter" aria-haspopup="dialog" aria-controls="workGallery">All work<span class="ar" lang="ar">كل الأعمال</span></button></div><div class="category-grid" id="categories"></div></section>
 <section id="reviews" class="section reveal"><div class="sectionhead"><div><div class="mono rose">IN THEIR WORDS</div><h2>Client stories<span class="rose">.</span></h2><span class="ar" lang="ar">آراء وتجارب العملاء</span></div><button class="filter" id="pauseReviews" hidden aria-pressed="false">Pause<span class="ar" lang="ar">إيقاف الحركة</span></button></div><div class="reviews-window" id="reviewsWindow"><div class="reviews-track" id="reviewsTrack"></div></div></section>
 <section class="section reveal" id="tools"><div class="sectionhead"><div><div class="mono rose">CREATIVE TOOLKIT</div><h2>Tools of the trade<span class="rose">.</span></h2><span class="ar" lang="ar">أدوات العمل الإبداعي</span></div></div><div class="toolkit"><div class="tool"><b>Pr</b><div>Premiere Pro<span class="ar" lang="ar">المونتاج</span></div></div><div class="tool"><b>Ae</b><div>After Effects<span class="ar" lang="ar">المؤثرات والموشن</span></div></div><div class="tool"><b>Ps</b><div>Photoshop<span class="ar" lang="ar">معالجة الصور</span></div></div><div class="tool"><b>AI</b><div>AI Visuals<span class="ar" lang="ar">تقنيات بصرية ذكية</span></div></div></div></section>
 <section class="section reveal" id="about"><div class="sectionhead"><div><div class="mono rose">BEHIND THE FRAME</div><h2>About me<span class="rose">.</span></h2><span class="ar" lang="ar">نبذة عني</span></div></div><div class="about-grid"><p>I'm Ahmed Zidan, a creative director, videographer and video editor based in Egypt. Across many projects, I shape the creative concept, define the visual direction and translate ideas into compelling videos, from initial concept through filming and final edit. My work spans commercial content, sports, fashion, real estate and creative post-production. I combine storytelling, camera work, editing and emerging visual tools to deliver content aligned with each brand and audience. I collaborate remotely with clients across Egypt and the Gulf.</p><p lang="ar">أنا أحمد زيدان، مدير إبداعي ومصور ومونتير فيديو من مصر. أتولى في العديد من المشاريع تطوير الفكرة وتحديد التوجه البصري وتحويلها إلى محتوى مرئي، من التصور الأولي مرورًا بالتصوير وصولًا إلى المونتاج النهائي. يمتد عملي إلى الإعلانات والمحتوى الرياضي والأزياء والعقارات وما بعد الإنتاج الإبداعي. أجمع بين السرد البصري والتصوير والمونتاج والأدوات الحديثة لصناعة محتوى يعكس هوية كل علامة تجارية ويناسب جمهورها. أتعاون عن بُعد مع عملاء في مصر والخليج.</p></div></section>
@@ -631,7 +657,7 @@ get('feedbackMessage').addEventListener('input',e=>e.target.setCustomValidity(''
 (function(){
 'use strict';
 let started=false,timeout;
-async function boot(){
+function boot(){
  if(started)return;started=true;clearTimeout(timeout);
  
 'use strict';
@@ -642,7 +668,7 @@ const c={...backup,...external};
 // The embedded publication snapshot repairs a missing or older cached manifest.
 const expected=Array.isArray(backup.projects)?backup.projects:[],received=Array.isArray(external.projects)?external.projects:[];
 const manifestOK=Array.isArray(external.projects)&&external.projects.every(p=>p&&typeof p.video==='string'&&typeof p.category==='string');
-const catalog=manifestOK?received:expected;const selectedReady=new Set();const pending=catalog.filter(p=>p.category==='selected');if(pending.length){const controller=new AbortController();const limit=setTimeout(()=>controller.abort(),4500);try{await Promise.all(pending.map(async p=>{try{const results=await Promise.all([p.video,p.poster].map(async path=>{const u=new URL(path,location.href);if(u.origin!==location.origin)return false;const res=await fetch(u.href,{method:'HEAD',signal:controller.signal,cache:'no-cache'});return res.ok&&!String(res.headers.get('content-type')||'').includes('text/html')}));if(results.every(Boolean))selectedReady.add(p.video)}catch{}}))}finally{clearTimeout(limit)}}const projects=catalog.filter(p=>p.category!=='selected'||selectedReady.has(p.video));c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const projects=manifestOK?received:expected;c.projects=projects;window.AZ_CONTENT=c;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{const u=new URL(value,location.href);return allowed.includes(u.protocol)?u.href:''}catch{return ''}}
 
 /* Background playback is independent from the gallery player and analytics. */
@@ -701,11 +727,11 @@ function safe(value,allowed=['https:','http:','file:']){if(!value)return '';try{
 })();
 
 function poster(img,src,done){const u=safe(src);if(!u)return;img.onload=()=>{img.hidden=false;done?.()};img.onerror=()=>{img.hidden=true};img.src=u}
-if(c.portrait&&c.portrait!=='portrait.jpg')poster($('#portrait'),c.portrait,()=>$('#portraitPlaceholder').hidden=true);poster($('#reelPoster'),c.showreel?.poster);
-if(c.showreel?.video)$('#reelStatus').textContent='PRESS PLAY / اضغط للتشغيل';$('#years').textContent=c.years||'8+';$('#completed').textContent=c.completed||'600+';
+if(c.portrait&&c.portrait!=='portrait.jpg')poster($('#portrait'),c.portrait,()=>$('#portraitPlaceholder').hidden=true);
+$('#years').textContent=c.years||'8+';$('#completed').textContent=c.completed||'600+';
 if(c.available===false){$('#status').textContent='CURRENTLY BOOKED';$('#statusAr').textContent='مشغول حاليًا';$('#statusDot').hidden=true}
 $('#year').textContent=new Date().getFullYear();if(c.updated){$('#updated').textContent='UPDATED / '+c.updated;$('#updated').append(ar('آخر تحديث'));$('#updated').hidden=false}
-for(let i=0;i<24;i++)$('#timeline').append(el('span'));
+
 let start=Date.now();try{const s=Number(sessionStorage.getItem('az-start'));if(s>0&&s<=start)start=s;else sessionStorage.setItem('az-start',String(start))}catch{}
 const fmt=zone=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});const zones=[['cairo',fmt('Africa/Cairo')],['riyadh',fmt('Asia/Riyadh')],['gmt',fmt('UTC')]];const pad=n=>String(n).padStart(2,'0');const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':')};function tick(){const now=new Date();zones.forEach(([id,f])=>$('#'+id).textContent=f.format(now));$('#session').textContent=hms(now-start)}tick();setInterval(tick,250);
 /* Interactive exposure preview — affects the portrait only, never gallery media. */
@@ -772,11 +798,11 @@ function makeProject(p){
  const img=el('img');img.alt=p.title||'Project thumbnail';img.loading='eager';img.decoding='async';img.width=720;img.height=1280;img.style.opacity='0';b.append(img,el('span','playmini','▶'));const posterUrl=safe(p.poster);if(posterUrl){img.onload=()=>{img.style.opacity='1'};img.onerror=()=>{img.style.opacity='0'};img.src=posterUrl;}else img.hidden=true;b.onclick=()=>openVideo(p);
  const h=el('h3','',p.title||'Project');if(p.ar)h.append(ar(p.ar));const d=el('p','',[p.client,p.role].filter(Boolean).join(' / '));if(p.roleAr)d.append(ar(p.roleAr));a.append(b,h,d);if(p.description||p.descriptionAr){const desc=el('p','project-description',p.description||'');if(p.descriptionAr)desc.append(ar(p.descriptionAr));a.append(desc)}return a
 }
-function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGalleryOrder(id,matching(id));if(list.length)list.forEach(p=>grid.append(makeProject(p)));else grid.append(id==='selected'&&pending.length?empty('New projects are being published.','الأعمال المختارة قيد النشر.'):empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));host.append(grid)}
+function appendGallery(host,id){const grid=el('div','gallery'),list=rotatingGalleryOrder(id,matching(id));if(list.length)list.forEach(p=>grid.append(makeProject(p)));else grid.append(empty('Selected projects will appear here.','ستُضاف مختارات الأعمال هنا قريبًا.'));host.append(grid)}
 function notify(id){document.dispatchEvent(new CustomEvent('az:category-selected',{detail:{id}}))}
 function renderGallery(id){
  if(!labels.has(id))return;galleryId=id;const [,en,arab]=labels.get(id);
- $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.8';
+ $('#galleryTitle').textContent=en;$('#galleryAr').textContent=arab;$('#galleryCount').textContent=countText(id)+' · V5.9';
  $('#galleryBack').hidden=!subids.includes(id);$('#galleryGuide').hidden=true;body.replaceChildren();
  if(id==='commercial'){
   const grid=el('div','folder-subgrid');for(const [sid,sen,sar] of subs){
@@ -808,7 +834,7 @@ cats.forEach(([id,en,arab],i)=>{
 allButton.onclick=()=>openGallery('all',allButton);
 const requestedCategory=new URLSearchParams(location.search).get('category');
 if(labels.has(requestedCategory)){const openRequested=()=>openGallery(requestedCategory,buttons.get(requestedCategory)||buttons.get('commercial')||allButton);if(window.AZ_WELCOME_ENTERED)setTimeout(openRequested,0);else document.addEventListener('az:entered',()=>setTimeout(openRequested,1000),{once:true})}
-const clients=Array.isArray(c.clients)?c.clients:[];if(!clients.length)$('#clientGrid').append(empty('Client list coming soon.','قائمة العملاء قريبًا.'));else clients.forEach(x=>{const n=el('div','client',x.name||'');if(x.logo){const im=el('img');im.alt=x.name||'Client';im.hidden=true;poster(im,x.logo,()=>{n.replaceChildren(im)});}$('#clientGrid').append(n)});
+
 const reviews=Array.isArray(c.reviews)?c.reviews:[];const rt=$('#reviewsTrack');const rw=$('#reviewsWindow');function review(x){const n=el('article','review');const p=el('p','',x.en||'');if(x.ar)p.append(ar(x.ar));n.append(el('div','quote','“'),p,el('strong','',x.name||''),el('small','',x.company||''));return n}
 if(!reviews.length){rw.replaceChildren(empty('Client testimonials coming soon.','آراء العملاء قريبًا.'))}else{const group=el('div');group.style.cssText='display:flex;gap:12px;padding-right:12px;flex:none';reviews.forEach(x=>group.append(review(x)));rt.style.gap='0';rt.append(group);if(reviews.length>1&&!reduced){function reviewLayout(){const canScroll=group.scrollWidth>rw.clientWidth;if(canScroll&&!rt.classList.contains('moving')){const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');rt.append(clone);rt.classList.add('moving');rt.style.setProperty('--duration',Math.max(24,reviews.length*7)+'s');$('#pauseReviews').hidden=false}else if(!canScroll&&rt.classList.contains('moving')){rt.lastElementChild.remove();rt.classList.remove('moving');$('#pauseReviews').hidden=true}}requestAnimationFrame(reviewLayout);window.addEventListener('resize',reviewLayout);$('#pauseReviews').onclick=()=>{const paused=rw.classList.toggle('paused');$('#pauseReviews').setAttribute('aria-pressed',String(paused));$('#pauseReviews').replaceChildren(document.createTextNode(paused?'Resume':'Pause'),ar(paused?'استئناف الحركة':'إيقاف الحركة'))}}else rw.style.overflowX='auto'}
 const d=$('#player'),v=$('#video'),notice=$('#notice'),meter=$('#meter');let current=null,previousFocus=null,audioCtx,analyser,source,raf;for(let i=0;i<18;i++)meter.append(el('i'));
@@ -816,7 +842,55 @@ function hideMeter(){cancelAnimationFrame(raf);meter.hidden=true}
 function noVideo(en='Video coming soon.',arab='الفيديو قريبًا.'){v.hidden=true;notice.hidden=false;notice.replaceChildren(document.createTextNode(en),ar(arab));hideMeter()}
 let trackedPlayback=false;
 function openVideo(p){trackedPlayback=false;current=p;previousFocus=document.activeElement;$('#playerTitle').textContent=p.title||'Showreel';$('#playerAr').textContent=p.ar||'مختارات الأعمال';$('#playerFoot').textContent=[p.client,p.role,p.roleAr].filter(Boolean).join(' / ');notice.hidden=true;v.hidden=false;d.showModal();document.body.style.overflow='hidden';const u=safe(p.video);if(!u){noVideo();return}v.src=u;v.load();v.play().catch(()=>{})}
-$('#reelPlay').onclick=()=>openVideo({...c.showreel,title:'Showreel',ar:'مختارات من أعمالي'});$('#closePlayer').onclick=()=>d.close();v.addEventListener('error',()=>{if(current&&d.open)noVideo('Video could not be loaded.','تعذر تحميل الفيديو.')});d.addEventListener('close',()=>{current=null;v.pause();v.removeAttribute('src');v.load();hideMeter();document.body.style.overflow=$('#workGallery').open?'hidden':'';previousFocus?.focus({preventScroll:true})});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+
+/* Native swipe plus a continuously moving filmstrip. */
+(function initSelectedFilmstrip(){
+ const host=$('#azFilmstrip'),track=$('#azFilmstripTrack'),pause=$('#azStripPause'),all=$('#azStripAll');
+ if(!host||!track||!pause||!all)return;
+ const list=rotatingGalleryOrder('selected',matching('selected')),reduce=matchMedia('(prefers-reduced-motion: reduce)'),connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ all.onclick=()=>openGallery('selected',all);
+ if(!list.length){host.append(empty('Selected films coming soon.','الأعمال المختارة قريبًا.'));pause.hidden=true;return}
+ const cards=[],first=el('div','az-filmstrip-group'),second=el('div','az-filmstrip-group');
+ second.setAttribute('aria-hidden','true');
+ function add(group,p,duplicate){
+  const card=el('button','az-film-card');card.type='button';card.setAttribute('aria-label','Play '+p.title);if(duplicate)card.tabIndex=-1;
+  const preview=el('div','az-film-preview'),im=el('img'),media=el('video');im.alt='';im.loading='lazy';im.src=safe(p.poster);media.muted=true;media.defaultMuted=true;media.playsInline=true;media.loop=true;media.preload='none';media.disablePictureInPicture=true;media.setAttribute('aria-hidden','true');media.setAttribute('muted','');media.setAttribute('playsinline','');
+  media.addEventListener('playing',()=>media.classList.add('az-preview-playing'));media.addEventListener('pause',()=>media.classList.remove('az-preview-playing'));media.addEventListener('error',()=>media.classList.remove('az-preview-playing'));
+  preview.append(im,media,el('span','az-film-play','▶'));const info=el('div','az-film-caption');info.append(el('strong','',p.title),el('small','',p.client||''));card.append(preview,info);card.onclick=()=>openVideo(p);group.append(card);cards.push({card,media,p,active:false,failed:false});
+ }
+ list.forEach(p=>add(first,p,false));list.forEach(p=>add(second,p,true));track.append(first,second);
+ let paused=reduce.matches,visible=false,hover=false,touching=false,lastInput=0,raf=0,last=0,check=0,carry=0;
+ const dialogs=[...document.querySelectorAll('dialog')];
+ function allowed(){return visible&&!paused&&!reduce.matches&&!document.hidden&&window.AZ_WELCOME_ENTERED&&!dialogs.some(x=>x.open)&&!connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType)}
+ function stop(item){if(!item.active)return;item.active=false;item.media.pause();item.media.classList.remove('az-preview-playing');item.media.removeAttribute('src');item.media.load()}
+ function play(item){if(item.active||item.failed)return;const url=safe(item.p.video);if(!url)return;item.active=true;item.media.src=url;item.media.play().catch(()=>{if(item.active){item.failed=true;stop(item)}})}
+ function updateVideos(){
+  if(!allowed()){cards.forEach(stop);return}
+  const r=host.getBoundingClientRect();const candidates=cards.map(item=>{const c=item.card.getBoundingClientRect();return {item,area:Math.max(0,Math.min(r.right,c.right)-Math.max(r.left,c.left))/Math.max(1,c.width)}}).filter(x=>x.area>.18).sort((a,b)=>b.area-a.area).slice(0,innerWidth<700?2:3);
+  const active=new Set(candidates.map(x=>x.item));cards.forEach(item=>{if(active.has(item))play(item);else stop(item)})
+ }
+ function tick(t){
+  raf=0;if(!allowed()){last=0;cards.forEach(stop);return}
+  const dt=last?Math.min(50,t-last):0;last=t;
+  if(!hover&&!touching&&Date.now()-lastInput>900&&first.offsetWidth>0){carry+=dt*.035;const step=Math.floor(carry);carry-=step;if(step)host.scrollLeft+=step;if(host.scrollLeft>=first.offsetWidth)host.scrollLeft-=first.offsetWidth}
+  if(t-check>220){check=t;updateVideos()}raf=requestAnimationFrame(tick)
+ }
+ function sync(){if(allowed()){if(!raf){last=0;raf=requestAnimationFrame(tick)}updateVideos()}else{cancelAnimationFrame(raf);raf=0;last=0;cards.forEach(stop)}}
+ function showPause(){pause.setAttribute('aria-pressed',String(paused));pause.replaceChildren(document.createTextNode(paused?'▶ Resume':'Ⅱ Pause'),ar(paused?'استئناف الحركة':'إيقاف الحركة'))}
+ pause.onclick=()=>{paused=!paused;cards.forEach(x=>x.failed=false);showPause();sync()};
+ host.addEventListener('mouseenter',()=>hover=true);host.addEventListener('mouseleave',()=>hover=false);
+ host.addEventListener('pointerdown',()=>{touching=true;lastInput=Date.now()},{passive:true});
+ window.addEventListener('pointerup',()=>{touching=false;lastInput=Date.now()},{passive:true});
+ window.addEventListener('pointercancel',()=>{touching=false;lastInput=Date.now()},{passive:true});
+ host.addEventListener('wheel',()=>lastInput=Date.now(),{passive:true});
+ host.addEventListener('focusin',()=>hover=true);host.addEventListener('focusout',e=>{if(!host.contains(e.relatedTarget))hover=false});
+ if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.05}).observe(host);else{visible=true;sync()}
+ const mo=new MutationObserver(sync);dialogs.forEach(x=>mo.observe(x,{attributes:true,attributeFilter:['open']}));
+ document.addEventListener('visibilitychange',sync);document.addEventListener('az:entered',sync);window.addEventListener('pagehide',()=>{visible=false;sync()});window.addEventListener('pageshow',()=>{const r=host.getBoundingClientRect();visible=r.bottom>0&&r.top<innerHeight;sync()});
+ reduce.addEventListener?.('change',()=>{paused=reduce.matches;showPause();sync()});connection?.addEventListener?.('change',sync);showPause();
+})();
+
+$('#closePlayer').onclick=()=>d.close();v.addEventListener('error',()=>{if(current&&d.open)noVideo('Video could not be loaded.','تعذر تحميل الفيديو.')});d.addEventListener('close',()=>{current=null;v.pause();v.removeAttribute('src');v.load();hideMeter();document.body.style.overflow=$('#workGallery').open?'hidden':'';previousFocus?.focus({preventScroll:true})});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
 // Real audio analyser for same-origin video only. Keep external media playback independent.
 // A MediaElementAudioSource cannot be detached, so no analyser is attached when mixed-origin projects are configured.
 const mediaPaths=[c.showreel?.video,...projects.map(p=>p.video)].filter(Boolean);const localOnly=mediaPaths.length>0&&mediaPaths.every(p=>{try{return new URL(p,location.href).origin===location.origin&&location.protocol!=='file:'}catch{return false}});
@@ -869,10 +943,10 @@ const get=id=>document.getElementById(id),bot=get('az-bot'),msg=get('az-bot-mess
 if(!bot||!msg||!link||!en||!ar||!eye||!mouth||!brows)return;
 let url;try{url=new URL(window.AZ_CONTENT?.contact?.whatsapp||'');if(url.protocol!=='https:'||url.hostname!=='wa.me')throw Error()}catch{url=new URL('https://wa.me/201011045672?text=Hi%20Ahmed!%20I%20would%20like%20to%20discuss%20a%20video%20project.')}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const sections=[['welcome',document.querySelector('.hero')],['showreel',document.querySelector('section[aria-label="Showreel"]')],['work',get('work')],['clients',get('clients')],['reviews',get('reviews')],['tools',get('tools')],['about',get('about')],['contact',get('contact')],['feedback',get('feedback')]].filter(x=>x[1]);
+const sections=[['welcome',document.querySelector('.hero')],['showreel',get('selectedWorks')],['work',get('work')],['clients',get('clients')],['reviews',get('reviews')],['tools',get('tools')],['about',get('about')],['contact',get('contact')],['feedback',get('feedback')]].filter(x=>x[1]);
 const words={
  welcome:[['Welcome! I’m AZ Bot.','نورت! أنا AZ Bot.'],['Ready to explore?','جاهز تتفرج؟']],
- showreel:[['The showreel is here.','هنا مختارات الشغل.']],
+ showreel:[['Explore the selected films.','هنا مختارات الشغل.']],
  work:[['Pick your favorite category!','اختار المجال اللي يعجبك.']],
  clients:[['Meet Ahmed’s clients.','هنا عملاء أحمد.']],
  reviews:[['Hear from the clients.','هنا آراء العملاء.']],
@@ -901,7 +975,7 @@ const words={
 
 Object.assign(words,{
  welcome:[['Welcome! I’m AZ Bot.','نورت! أنا AZ Bot.'],['8+ years of creative experience.','أكتر من 8 سنين خبرة إبداعية.'],['Explore Ahmed’s visual world.','اكتشف عالم أحمد البصري.']],
- showreel:[['A quick look at Ahmed’s style.','نظرة سريعة على ستايل أحمد.'],['One reel. Many creative approaches.','شوريل واحد بأفكار وأساليب مختلفة.'],['Look for rhythm, framing and story.','ركز في الإيقاع والكادر والحكاية.']],
+ showreel:[['A quick look at Ahmed’s style.','نظرة سريعة على ستايل أحمد.'],['Different films, different creative approaches.','أفلام مختلفة بأفكار وأساليب متنوعة.'],['Look for rhythm, framing and story.','ركز في الإيقاع والكادر والحكاية.']],
  work:[['Pick the category that fits your brand.','اختار المجال المناسب لبراندك.'],['600+ projects completed.','أكتر من 600 مشروع مكتمل.'],['Food, education, healthcare and more.','فود وتعليم وطب ومجالات تانية.'],['From fashion to sports and real estate.','من الفاشون للرياضة والعقارات.'],['Different industries, different visual styles.','كل مجال ليه أسلوب بصري يناسبه.'],['Your brief deserves its own visual identity.','مشروعك يستاهل هوية بصرية خاصة بيه.']],
  clients:[['Experience in Egypt and the Gulf.','خبرة في مصر والخليج.'],['Remote collaboration is part of his workflow.','التعاون عن بُعد جزء من شغله.'],['Experience with brands in Saudi Arabia and Kuwait.','خبرة مع براندات في السعودية والكويت.']],
  reviews:[['Client feedback matters.','رأي العميل مهم جدًا.'],['This is where client stories belong.','هنا مكان تجارب العملاء.'],['Good work starts with listening.','الشغل الكويس بيبدأ بفهم العميل.']],
@@ -1118,7 +1192,7 @@ window.addEventListener('scroll',refresh,{passive:true,capture:true});window.add
 /* One cover transition from the introduction into the showreel, then native scrolling. */
 (function initIntroStack(){
  const root=document.documentElement,main=document.getElementById('top'),header=document.querySelector('.header'),hero=main?.querySelector(':scope > .hero'),reel=hero?.nextElementSibling;
- if(!main||!header||!hero||!reel||reel.getAttribute('aria-label')!=='Showreel'||!('ResizeObserver'in window)||!CSS.supports('position','sticky'))return;
+ if(!main||!header||!hero||!reel||reel.id!=='selectedWorks'||!('ResizeObserver'in window)||!CSS.supports('position','sticky'))return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),rest=document.createElement('div');
  rest.className='az-after-intro';reel.before(rest);while(rest.nextSibling)rest.append(rest.nextSibling);reel.classList.add('az-intro-reel');
  let enabled=false,head=0,vh=0,raf=0,timer=0,lastY=window.scrollY,direction=0,touching=false,covered=false,settling=false;
